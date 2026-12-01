@@ -747,15 +747,16 @@
         width: auto;
       }
 
-      #teacherDashboard th:nth-child(1) { width: 34px; }   /* # */
-      #teacherDashboard th:nth-child(2) { width: 24%; }    /* NAMA PELAJAR */
-      #teacherDashboard th:nth-child(3) { width: 88px; }   /* KELAS */
-      #teacherDashboard th:nth-child(4) { width: 128px; }  /* NO. MYKID / IC */
-      #teacherDashboard th:nth-child(5) { width: 108px; }  /* NO. TELEFON */
-      #teacherDashboard th:nth-child(6) { width: 72px; }   /* JUMLAH */
-      #teacherDashboard th:nth-child(7) { width: 92px; }   /* DITERIMA */
-      #teacherDashboard th:nth-child(8) { width: 68px; }   /* BAKI */
-      #teacherDashboard th:nth-child(9) { width: 175px; }  /* TINDAKAN */
+      #teacherDashboard th:nth-child(1) { width: 32px; }   /* SELECT */
+      #teacherDashboard th:nth-child(2) { width: 32px; }   /* # */
+      #teacherDashboard th:nth-child(3) { width: 20%; }    /* NAMA PELAJAR */
+      #teacherDashboard th:nth-child(4) { width: 86px; }   /* KELAS */
+      #teacherDashboard th:nth-child(5) { width: 122px; }  /* NO. MYKID / IC */
+      #teacherDashboard th:nth-child(6) { width: 102px; }  /* NO. TELEFON */
+      #teacherDashboard th:nth-child(7) { width: 68px; }   /* JUMLAH */
+      #teacherDashboard th:nth-child(8) { width: 86px; }   /* DITERIMA */
+      #teacherDashboard th:nth-child(9) { width: 64px; }   /* BAKI */
+      #teacherDashboard th:nth-child(10) { width: 220px; } /* TINDAKAN */
 
       #teacherDashboard .inline-input {
         min-height: 34px !important;
@@ -769,6 +770,57 @@
         padding: 4px 8px;
         font-size: 0.76rem;
       }
+    }
+
+    /* Butang Bayaran Bulanan Feb - Dis 2027 (RM30/bulan) */
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    @media (min-width: 640px) {
+      .month-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+    .month-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1.5px solid var(--slate-300);
+      background: #ffffff;
+      color: var(--slate-700);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .month-btn.paid {
+      background: var(--green-100);
+      border-color: var(--green-700);
+      color: var(--green-900);
+    }
+    .month-pill-readonly {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      color: var(--slate-500);
+    }
+    .month-pill-readonly.paid {
+      background: var(--green-100);
+      border-color: var(--green-600);
+      color: var(--green-900);
     }
   </style>
 </head>
@@ -788,11 +840,12 @@
         <h1 class="school-name">SAR KAFA UBUDIAH AL JARIAH</h1>
         <p class="school-meta">
           LORONG KARYAWAN 20, TAMAN GURU 25150, KUANTAN, PAHANG DARUL MAKMUR<br />
-          Tel: 014-8229441 / 019-9509137 &bull; E-mel: sarkafa.alubudiahaljariah@gmail.com
+          Tel: 014-8229441 / 019-9509137 &bull; E-mel: sarkafa.alubudiahaljariah@gmail.com<br />
+          Ketua Guru: <strong id="hdrKetuaGuru">USTAZAH ASANAH BINTI MOHAMED RASHID</strong>
         </p>
       </div>
 
-      <div class="main-banner-title">SEMAKAN YURAN DAN HARGA BUKU 2027</div>
+      <div class="main-banner-title" id="mainBannerTitle">SEMAKAN YURAN DAN HARGA BUKU SESI 2027</div>
     </div>
   </header>
 
@@ -896,9 +949,18 @@
           </table>
         </div>
 
+        <div style="margin: 14px 0; padding: 12px 14px; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+            <strong style="font-size:0.86rem; color:var(--green-900);">📅 Rekod Yuran Bulanan 2027 (Februari – Disember • RM 30.00 / bulan)</strong>
+            <span id="stMonthlySummary" style="font-size:0.82rem; font-weight:800; color:var(--green-800);">0/11 Bulan (RM 0.00)</span>
+          </div>
+          <div id="stMonthlyGrid" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+        </div>
+
         <div style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:12px; padding:12px; font-size:0.84rem; color:var(--slate-700);">
           <div><strong>Catatan Guru:</strong> <span id="stNote">-</span></div>
           <div style="margin-top:4px;"><strong>Nama Guru, Tandatangan &amp; Tarikh:</strong> <span id="stTeacherSign">-</span></div>
+          <div style="margin-top:4px;"><strong>Ketua Guru:</strong> <span id="stKetuaGuru">USTAZAH ASANAH BINTI MOHAMED RASHID</span></div>
         </div>
 
         <div class="statement-actions no-print">
@@ -935,6 +997,7 @@
               <span id="syncStatusPill" class="badge badge-paid" style="font-size:0.74rem;">⚡ Mod Pantas (Lokal)</span>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openSettingsModal()">⚙️ Tetapan Sesi &amp; Guru</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="openSyncModal()">☁️ Segerak Server</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="changeTeacherPassword()">🔑 Tukar Kata Laluan</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="lockTeacherPanel()">🔒 Kunci Panel</button>
@@ -974,12 +1037,21 @@
 
           <div id="classTeacherBanner" style="margin-bottom:10px; padding:8px 12px; background:var(--green-50, #f0fdf4); border:1px solid var(--green-200, #bbf7d0); border-radius:8px; font-size:0.85rem; color:var(--green-900, #14532d); display:none;"></div>
 
+          <div id="bulkActionBar" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; padding:8px 12px; background:var(--slate-50); border:1px solid var(--slate-200); border-radius:10px;">
+            <span id="selectedCountLabel" style="font-size:0.83rem; font-weight:700; color:var(--slate-700);">0 murid dipilih (tanda kotak ☑ untuk pindah kelas atau padam)</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold btn-sm" id="bulkMoveBtn" onclick="openMoveClassModal()" disabled>🔀 Pindah Kelas</button>
+              <button type="button" class="btn btn-danger btn-sm" id="bulkDeleteBtn" onclick="deleteSelectedStudents()" disabled>🗑️ Padam Dipilih</button>
+            </div>
+          </div>
+
           <!-- Jadual Rekod Pelajar Boleh Diedit -->
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th style="width:42px;">#</th>
+                  <th style="width:34px;" class="text-center"><input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAllVisible(this.checked)" title="Pilih semua murid pada halaman ini" style="width:18px; height:18px; cursor:pointer; accent-color:var(--gold-400);" /></th>
+                  <th style="width:34px;">#</th>
                   <th style="min-width:190px;">NAMA PELAJAR (EDIT)</th>
                   <th style="min-width:130px;">KELAS (EDIT)</th>
                   <th style="min-width:145px;">NO. MYKID / IC</th>
@@ -1101,6 +1173,100 @@
     </div>
   </div>
 
+  <!-- MODAL BAYARAN BULANAN FEB - DIS 2027 (RM30/BULAN) -->
+  <div id="monthlyModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0; font-size:1.05rem; color:var(--green-900);" id="monthlyModalTitle">Bayaran Bulanan 2027</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeMonthlyModal()">✕ Tutup</button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--slate-600); margin:0 0 10px;">
+        Klik butang bulan di bawah untuk menanda bayaran bulanan <strong>RM 30.00 / bulan</strong> (Februari – Disember 2027):
+      </p>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; padding:8px 12px; background:var(--green-50); border:1px solid var(--green-200, #bbf7d0); border-radius:10px;">
+        <strong id="monthlyModalSummary" style="font-size:0.88rem; color:var(--green-900);">0 / 11 Bulan • RM 0.00</strong>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="setAllMonthly(true)">✔ Semua (Feb–Dis)</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="setAllMonthly(false)">Kosongkan</button>
+        </div>
+      </div>
+      <div id="monthlyButtonsGrid" class="month-grid"></div>
+      <div style="display:flex; gap:8px; margin-top:16px;">
+        <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveMonthlyModal()">Simpan Bayaran Bulanan</button>
+        <button type="button" class="btn btn-outline" onclick="closeMonthlyModal()">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TETAPAN SESI, KETUA GURU & GURU KELAS -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0; font-size:1.05rem; color:var(--green-900);">⚙️ Tetapan Sesi, Ketua Guru &amp; Guru Kelas</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeSettingsModal()">✕ Tutup</button>
+      </div>
+      <form onsubmit="saveSettingsModal(event)">
+        <div style="display:grid; grid-template-columns:1fr 2fr; gap:10px; margin-bottom:12px;">
+          <div>
+            <label for="setSesiYear">Sesi / Tahun</label>
+            <input type="text" id="setSesiYear" placeholder="2027" required />
+          </div>
+          <div>
+            <label for="setKetuaGuru">Nama Ketua Guru</label>
+            <input type="text" id="setKetuaGuru" required />
+          </div>
+        </div>
+        <div style="border-top:1px dashed var(--slate-200); padding-top:10px; margin-bottom:12px;">
+          <strong style="font-size:0.86rem; color:var(--green-900); display:block; margin-bottom:8px;">Senarai Guru Kelas (Boleh Diedit)</strong>
+          <div style="display:grid; grid-template-columns:1fr; gap:8px;">
+            <div><label for="setGt1">Guru Kelas Tahun 1</label><input type="text" id="setGt1" /></div>
+            <div><label for="setGt2">Guru Kelas Tahun 2</label><input type="text" id="setGt2" /></div>
+            <div><label for="setGt3">Guru Kelas Tahun 3</label><input type="text" id="setGt3" /></div>
+            <div><label for="setGt4">Guru Kelas Tahun 4</label><input type="text" id="setGt4" /></div>
+            <div><label for="setGt5">Guru Kelas Tahun 5</label><input type="text" id="setGt5" /></div>
+            <div><label for="setGt6">Guru Kelas Tahun 6</label><input type="text" id="setGt6" /></div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">Simpan Tetapan</button>
+          <button type="button" class="btn btn-outline" onclick="closeSettingsModal()">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PINDAH KELAS -->
+  <div id="moveClassModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:440px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0; font-size:1.05rem; color:var(--green-900);">🔀 Pindah Kelas Murid</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeMoveClassModal()">✕ Tutup</button>
+      </div>
+      <p id="moveClassDesc" style="font-size:0.85rem; color:var(--slate-600); margin:0 0 12px;"></p>
+      <form onsubmit="confirmMoveClass(event)">
+        <div style="margin-bottom:10px;">
+          <label for="moveTargetTahun">Tahun Baharu</label>
+          <select id="moveTargetTahun" onchange="autoFillMoveClassName()">
+            <option value="1">Tahun 1</option>
+            <option value="2">Tahun 2</option>
+            <option value="3">Tahun 3</option>
+            <option value="4">Tahun 4</option>
+            <option value="5">Tahun 5</option>
+            <option value="6">Tahun 6</option>
+          </select>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label for="moveTargetClassName">Nama Kelas Baharu</label>
+          <input type="text" id="moveTargetClassName" placeholder="Contoh: 3 TAQWA" required />
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">Pindah Sekarang</button>
+          <button type="button" class="btn btn-outline" onclick="closeMoveClassModal()">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL SEGERAK SERVER (ANTI-SESAK / MULTI-PENGGUNA) -->
   <div id="syncModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
@@ -1156,14 +1322,68 @@
     const STORAGE_KEY = "kafa_ubudiah_students_2027_v5";
     const PASS_KEY = "kafa_ubudiah_teacher_pass_v2";
     const PAGE_SIZE = 25;
+    const MONTHS_2027 = [
+      { code: "FEB", label: "Februari" },
+      { code: "MAC", label: "Mac" },
+      { code: "APR", label: "April" },
+      { code: "MEI", label: "Mei" },
+      { code: "JUN", label: "Jun" },
+      { code: "JUL", label: "Julai" },
+      { code: "OGO", label: "Ogos" },
+      { code: "SEP", label: "September" },
+      { code: "OKT", label: "Oktober" },
+      { code: "NOV", label: "November" },
+      { code: "DIS", label: "Disember" }
+    ];
+    const MONTHLY_FEE_RM = 30.00;
+    let monthlyStudentId = null;
+    let tempMonthlySet = new Set();
 
-    const CLASS_TEACHERS = {
-      1: "NORHAYATI BINTI MOHD AYUB",
-      2: "HUSNAL HUDA BINTI MUHAMMAD ZIN",
-      3: "ASANAH BINTI MOHAMMED RASHID",
-      4: "NUR AUNI SYAMIMI BINTI MOHD TAIB",
-      5: "SAIDATUL NAIM BINTI ABDUL SANI"
+
+    const SETTINGS_KEY = "kafa_ubudiah_settings_v1";
+    const DEFAULT_SETTINGS = {
+      sesiYear: "2027",
+      ketuaGuru: "USTAZAH ASANAH BINTI MOHAMED RASHID",
+      classTeachers: {
+        1: "NORHAYATI BINTI MOHD AYUB",
+        2: "HUSNAL HUDA BINTI MUHAMMAD ZIN",
+        3: "ASANAH BINTI MOHAMMED RASHID",
+        4: "NUR AUNI SYAMIMI BINTI MOHD TAIB",
+        5: "SAIDATUL NAIM BINTI ABDUL SANI",
+        6: "-"
+      }
     };
+    let schoolSettings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+    let CLASS_TEACHERS = schoolSettings.classTeachers;
+    let selectedStudentIds = new Set();
+
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(SETTINGS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          schoolSettings = {
+            sesiYear: parsed.sesiYear || DEFAULT_SETTINGS.sesiYear,
+            ketuaGuru: parsed.ketuaGuru || DEFAULT_SETTINGS.ketuaGuru,
+            classTeachers: { ...DEFAULT_SETTINGS.classTeachers, ...(parsed.classTeachers || {}) }
+          };
+        }
+      } catch (e) {}
+      CLASS_TEACHERS = schoolSettings.classTeachers;
+      applySettingsToUI();
+    }
+
+    function applySettingsToUI() {
+      const yr = schoolSettings.sesiYear || "2027";
+      const kg = schoolSettings.ketuaGuru || "USTAZAH ASANAH BINTI MOHAMED RASHID";
+      const bannerEl = document.getElementById("mainBannerTitle");
+      if (bannerEl) bannerEl.textContent = `SEMAKAN YURAN DAN HARGA BUKU SESI ${yr}`;
+      const hdrKg = document.getElementById("hdrKetuaGuru");
+      if (hdrKg) hdrKg.textContent = kg;
+      const stKg = document.getElementById("stKetuaGuru");
+      if (stKg) stKg.textContent = kg;
+      document.title = `SEMAKAN YURAN DAN HARGA BUKU SESI ${yr} - SAR KAFA UBUDIAH AL JARIAH`;
+    }
 
     const DEFAULT_STUDENTS = [
   {
@@ -3058,6 +3278,15 @@
       `;
 
       document.getElementById("statementTableBody").innerHTML = html;
+
+      const paidMonths = new Set(Array.isArray(student.monthlyPaid) ? student.monthlyPaid : []);
+      const mCount = paidMonths.size;
+      const mTotal = mCount * MONTHLY_FEE_RM;
+      document.getElementById("stMonthlySummary").textContent = `${mCount}/11 Bulan (RM ${mTotal.toFixed(2)} / RM 330.00)`;
+      document.getElementById("stMonthlyGrid").innerHTML = MONTHS_2027.map(m => {
+        const isPaid = paidMonths.has(m.code);
+        return `<span class="month-pill-readonly ${isPaid ? "paid" : ""}">${isPaid ? "✔" : "•"} ${m.code} (RM30)</span>`;
+      }).join("");
     }
 
     async function shareStatement() {
@@ -3197,8 +3426,14 @@
       let html = "";
       slice.forEach((s, idx) => {
         const totals = computeStudentTotals(s);
+        const isChecked = selectedStudentIds.has(s.id);
         html += `
           <tr>
+            <td class="text-center">
+              <input type="checkbox" class="row-select-cb" ${isChecked ? "checked" : ""}
+                onchange="toggleSelectStudent('${s.id}', this.checked)"
+                style="width:18px; height:18px; cursor:pointer; accent-color:var(--green-700);" />
+            </td>
             <td class="text-center">${startIdx + idx + 1}</td>
             <td>
               <input type="text" class="inline-input" value="${escapeHtml(s.name)}"
@@ -3230,6 +3465,7 @@
             </td>
             <td class="text-center" style="white-space:nowrap;">
               <button type="button" class="btn btn-primary btn-sm" onclick="markFullPaid('${s.id}')">Lunas</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="openMonthlyModal('${s.id}')" title="Bayaran Bulanan RM30 (Feb–Dis)">📅 ${(Array.isArray(s.monthlyPaid) ? s.monthlyPaid.length : 0)}/11</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="openFeeModal('${s.id}')">Edit Yuran</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')">🗑️</button>
             </td>
@@ -3238,20 +3474,26 @@
       });
 
       if (!html) {
-        html = `<tr><td colspan="9" class="text-center" style="padding:20px; color:var(--slate-500);">Tiada rekod pelajar ditemui.</td></tr>`;
+        html = `<tr><td colspan="10" class="text-center" style="padding:20px; color:var(--slate-500);">Tiada rekod pelajar ditemui.</td></tr>`;
       }
 
       document.getElementById("adminTableBody").innerHTML = html;
       const banner = document.getElementById("classTeacherBanner");
       if (banner) {
-        const gt = currentClassFilter !== "ALL" ? CLASS_TEACHERS[Number(currentClassFilter)] : null;
-        if (gt) {
-          banner.innerHTML = `👩‍🏫 <strong>Guru Kelas Tahun ${currentClassFilter}:</strong> ${escapeHtml(gt)}`;
+        if (currentClassFilter !== "ALL") {
+          const gt = CLASS_TEACHERS[Number(currentClassFilter)] || "-";
+          banner.innerHTML = `
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+              <span>👩‍🏫 <strong>Guru Kelas Tahun ${currentClassFilter}:</strong> ${escapeHtml(gt)}</span>
+              <button type="button" class="btn btn-outline btn-sm" style="min-height:30px; padding:3px 10px;" onclick="editSingleClassTeacher(${Number(currentClassFilter)})">✏️ Edit Guru Kelas</button>
+            </div>
+          `;
           banner.style.display = "block";
         } else {
           banner.style.display = "none";
         }
       }
+      updateBulkBar(slice);
       document.getElementById("adminPageInfo").textContent =
         `Menunjukkan ${slice.length} daripada ${filtered.length} rekod (Halaman ${adminPage}/${totalPages})`;
       document.getElementById("prevPageBtn").disabled = adminPage <= 1;
@@ -3266,8 +3508,15 @@
     function updateStudentField(id, field, value) {
       const s = students.find(x => x.id === id);
       if (!s) return;
-      if (field === "name" || field === "className") {
-        s[field] = value.trim().toUpperCase();
+      if (field === "name") {
+        s.name = value.trim().toUpperCase();
+      } else if (field === "className") {
+        s.className = value.trim().toUpperCase();
+        const mYr = s.className.match(/^([1-6])\b/);
+        if (mYr) {
+          s.tahun = Number(mYr[1]);
+          s.teacherSign = CLASS_TEACHERS[s.tahun] || s.teacherSign;
+        }
       } else if (field === "ic") {
         s.ic = normalizeIc(value);
       } else if (field === "phone") {
@@ -3299,6 +3548,60 @@
       enqueueDelta("delete", { id });
       renderAdminTable();
       showToast("Rekod pelajar dipadam.");
+    }
+
+    // Modal Bayaran Bulanan (Feb - Dis 2027, RM30/bulan)
+    function openMonthlyModal(id) {
+      const s = students.find(x => x.id === id);
+      if (!s) return;
+      monthlyStudentId = id;
+      tempMonthlySet = new Set(Array.isArray(s.monthlyPaid) ? s.monthlyPaid : []);
+      document.getElementById("monthlyModalTitle").textContent = `Bayaran Bulanan — ${s.name}`;
+      renderMonthlyModalGrid();
+      document.getElementById("monthlyModal").classList.add("open");
+    }
+
+    function closeMonthlyModal() {
+      document.getElementById("monthlyModal").classList.remove("open");
+      monthlyStudentId = null;
+    }
+
+    function renderMonthlyModalGrid() {
+      const count = tempMonthlySet.size;
+      const total = count * MONTHLY_FEE_RM;
+      document.getElementById("monthlyModalSummary").textContent = `${count} / 11 Bulan • RM ${total.toFixed(2)} (daripada RM 330.00)`;
+      document.getElementById("monthlyButtonsGrid").innerHTML = MONTHS_2027.map(m => {
+        const active = tempMonthlySet.has(m.code);
+        return `
+          <button type="button" class="month-btn ${active ? "paid" : ""}" onclick="toggleMonthBtn('${m.code}')">
+            <span>${active ? "✔ " : ""}${m.code}</span>
+            <span style="font-size:0.7rem; font-weight:700; margin-top:2px;">RM 30.00</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function toggleMonthBtn(code) {
+      if (tempMonthlySet.has(code)) tempMonthlySet.delete(code);
+      else tempMonthlySet.add(code);
+      renderMonthlyModalGrid();
+    }
+
+    function setAllMonthly(checked) {
+      if (checked) tempMonthlySet = new Set(MONTHS_2027.map(m => m.code));
+      else tempMonthlySet.clear();
+      renderMonthlyModalGrid();
+    }
+
+    function saveMonthlyModal() {
+      const s = students.find(x => x.id === monthlyStudentId);
+      if (!s) return;
+      s.monthlyPaid = MONTHS_2027.map(m => m.code).filter(c => tempMonthlySet.has(c));
+      saveStudents();
+      enqueueDelta("upsert", s);
+      closeMonthlyModal();
+      renderAdminTable();
+      showToast(`Bayaran bulanan ${s.name} dikemas kini (${s.monthlyPaid.length}/11 bulan).`);
     }
 
     // Modal Edit Yuran
@@ -3725,7 +4028,142 @@
       }
     }
 
+
+    // ==================== TETAPAN SESI, KETUA GURU & GURU KELAS ====================
+    function openSettingsModal() {
+      document.getElementById("setSesiYear").value = schoolSettings.sesiYear || "2027";
+      document.getElementById("setKetuaGuru").value = schoolSettings.ketuaGuru || "";
+      for (let y = 1; y <= 6; y++) {
+        document.getElementById("setGt" + y).value = CLASS_TEACHERS[y] || "";
+      }
+      document.getElementById("settingsModal").classList.add("open");
+    }
+
+    function closeSettingsModal() {
+      document.getElementById("settingsModal").classList.remove("open");
+    }
+
+    function saveSettingsModal(e) {
+      e.preventDefault();
+      schoolSettings.sesiYear = document.getElementById("setSesiYear").value.trim() || "2027";
+      schoolSettings.ketuaGuru = document.getElementById("setKetuaGuru").value.trim().toUpperCase();
+      for (let y = 1; y <= 6; y++) {
+        schoolSettings.classTeachers[y] = document.getElementById("setGt" + y).value.trim().toUpperCase() || "-";
+      }
+      CLASS_TEACHERS = schoolSettings.classTeachers;
+      try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(schoolSettings)); } catch (err) {}
+      applySettingsToUI();
+      closeSettingsModal();
+      renderAdminTable();
+      showToast("Tetapan sesi, Ketua Guru dan Guru Kelas disimpan.");
+    }
+
+    function editSingleClassTeacher(tahun) {
+      const current = CLASS_TEACHERS[tahun] || "";
+      const updated = prompt(`Masukkan nama Guru Kelas Tahun ${tahun}:`, current === "-" ? "" : current);
+      if (updated === null) return;
+      schoolSettings.classTeachers[tahun] = updated.trim().toUpperCase() || "-";
+      CLASS_TEACHERS = schoolSettings.classTeachers;
+      try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(schoolSettings)); } catch (err) {}
+      renderAdminTable();
+      showToast(`Guru Kelas Tahun ${tahun} dikemas kini.`);
+    }
+
+    // ==================== PILIH (SELECT), PINDAH KELAS & PADAM PUKAL ====================
+    function toggleSelectStudent(id, checked) {
+      if (checked) selectedStudentIds.add(id);
+      else selectedStudentIds.delete(id);
+      updateBulkBar();
+    }
+
+    function toggleSelectAllVisible(checked) {
+      const filtered = getFilteredStudents();
+      const startIdx = (adminPage - 1) * PAGE_SIZE;
+      const slice = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+      slice.forEach(s => {
+        if (checked) selectedStudentIds.add(s.id);
+        else selectedStudentIds.delete(s.id);
+      });
+      renderAdminTable();
+    }
+
+    function updateBulkBar(currentSlice) {
+      const count = selectedStudentIds.size;
+      const label = document.getElementById("selectedCountLabel");
+      const moveBtn = document.getElementById("bulkMoveBtn");
+      const delBtn = document.getElementById("bulkDeleteBtn");
+      if (label) {
+        label.textContent = count > 0
+          ? `${count} murid dipilih`
+          : "0 murid dipilih (tanda kotak ☑ untuk pindah kelas atau padam)";
+      }
+      if (moveBtn) moveBtn.disabled = count === 0;
+      if (delBtn) {
+        delBtn.disabled = count === 0;
+        delBtn.textContent = count > 0 ? `🗑️ Padam Dipilih (${count})` : "🗑️ Padam Dipilih";
+      }
+      const allCb = document.getElementById("selectAllCheckbox");
+      if (allCb && Array.isArray(currentSlice)) {
+        allCb.checked = currentSlice.length > 0 && currentSlice.every(s => selectedStudentIds.has(s.id));
+      }
+    }
+
+    function openMoveClassModal() {
+      const count = selectedStudentIds.size;
+      if (count === 0) return;
+      document.getElementById("moveClassDesc").textContent = `Pindahkan ${count} orang murid yang dipilih ke tahun dan kelas baharu:`;
+      autoFillMoveClassName();
+      document.getElementById("moveClassModal").classList.add("open");
+    }
+
+    function closeMoveClassModal() {
+      document.getElementById("moveClassModal").classList.remove("open");
+    }
+
+    function autoFillMoveClassName() {
+      const thn = document.getElementById("moveTargetTahun").value;
+      document.getElementById("moveTargetClassName").value = `${thn} TAQWA`;
+    }
+
+    function confirmMoveClass(e) {
+      e.preventDefault();
+      const targetTahun = Number(document.getElementById("moveTargetTahun").value) || 2;
+      const targetClass = document.getElementById("moveTargetClassName").value.trim().toUpperCase();
+      if (!targetClass) return;
+
+      const moved = [];
+      students.forEach(s => {
+        if (selectedStudentIds.has(s.id)) {
+          s.tahun = targetTahun;
+          s.className = targetClass;
+          s.teacherSign = CLASS_TEACHERS[targetTahun] || s.teacherSign;
+          moved.push(s);
+        }
+      });
+
+      saveStudents();
+      moved.forEach(s => enqueueDelta("upsert", s));
+      selectedStudentIds.clear();
+      closeMoveClassModal();
+      renderAdminTable();
+      showToast(`${moved.length} murid dipindahkan ke ${targetClass}.`);
+    }
+
+    function deleteSelectedStudents() {
+      const count = selectedStudentIds.size;
+      if (count === 0) return;
+      if (!confirm(`Padam ${count} rekod murid yang dipilih?`)) return;
+      const ids = Array.from(selectedStudentIds);
+      students = students.filter(s => !selectedStudentIds.has(s.id));
+      selectedStudentIds.clear();
+      saveStudents();
+      ids.forEach(id => enqueueDelta("delete", { id }));
+      renderAdminTable();
+      showToast(`${count} rekod murid telah dipadam.`);
+    }
+
     // Mula
+    loadSettings();
     loadStudents();
     updateSyncStatusPill();
     if (getSyncUrl()) {
