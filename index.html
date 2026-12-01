@@ -827,14 +827,6 @@
             <button type="button" class="btn btn-outline" onclick="clearSearch()">Padam</button>
           </div>
         </form>
-
-        <div class="demo-chips">
-          <span class="demo-label">Contoh Carian Pantas:</span>
-          <button type="button" class="chip" onclick="quickLookup('190323060893')">Tahun 2</button>
-          <button type="button" class="chip" onclick="quickLookup('180220060410')">Tahun 3</button>
-          <button type="button" class="chip" onclick="quickLookup('171128060042')">Tahun 4</button>
-          <button type="button" class="chip" onclick="quickLookup('160828060162')">Tahun 5</button>
-        </div>
       </div>
 
       <!-- Tiada Rekod Ditemui -->
@@ -925,14 +917,11 @@
       <div id="teacherLoginCard" class="card" style="max-width:440px; margin:16px auto;">
         <div class="card-title">🔒 Log Masuk Panel Guru</div>
         <p style="font-size:0.86rem; color:var(--slate-600); margin:0 0 14px;">
-          Sila masukkan kata laluan guru untuk mengurus senarai kelas, nama pelajar, No. IC, dan rekod bayaran yuran 2027.
+          Sila masukkan <strong>No. Kad Pengenalan Guru</strong> yang berdaftar untuk mengurus senarai kelas, nama pelajar, No. IC, dan rekod bayaran yuran 2027.
         </p>
         <form onsubmit="handleTeacherLogin(event)">
-          <label for="teacherPassInput">Kata Laluan Guru</label>
-          <input type="password" id="teacherPassInput" placeholder="Masukkan kata laluan" required />
-          <div style="font-size:0.78rem; color:var(--slate-500); margin-top:6px;">
-            Kata laluan lalai: <strong>kafa2027</strong>
-          </div>
+          <label for="teacherPassInput">No. Kad Pengenalan Guru (Kata Laluan)</label>
+          <input type="password" id="teacherPassInput" inputmode="numeric" autocomplete="off" placeholder="Masukkan No. Kad Pengenalan Guru" required />
           <button type="submit" class="btn btn-primary" style="width:100%; margin-top:14px;">Buka Panel Guru</button>
         </form>
       </div>
@@ -3119,22 +3108,33 @@
       }
     }
 
-    function getTeacherPass() {
-      return localStorage.getItem(PASS_KEY) || "kafa2027";
-    }
+    const TEACHER_ICS = {
+      "871027035670": "Pentadbir / Guru",
+      "950203065496": "ASANAH",
+      "841023065090": "NUR AUNI SYAMIMI",
+      "920105065444": "HUSNAL HUDA",
+      "780508065164": "SAIDATUL NAIM",
+      "950607065740": "NOR LAILA",
+      "861219335441": "NOR HAYATI"
+    };
 
     function handleTeacherLogin(e) {
       e.preventDefault();
-      const val = document.getElementById("teacherPassInput").value;
-      if (val === getTeacherPass()) {
+      const raw = document.getElementById("teacherPassInput").value.trim();
+      const icNorm = normalizeIc(raw);
+      const customPass = localStorage.getItem(PASS_KEY);
+      const teacherName = TEACHER_ICS[icNorm];
+      const isAuthorized = Boolean(teacherName) || (customPass && raw === customPass);
+
+      if (isAuthorized) {
         isTeacherUnlocked = true;
         document.getElementById("teacherPassInput").value = "";
         document.getElementById("teacherLoginCard").classList.add("hidden");
         document.getElementById("teacherDashboard").classList.remove("hidden");
         renderAdminTable();
-        showToast("Log masuk Panel Guru berjaya.");
+        showToast(teacherName ? `Selamat datang, ${teacherName}.` : "Log masuk Panel Guru berjaya.");
       } else {
-        showToast("Kata laluan salah. Sila cuba lagi.");
+        showToast("No. Kad Pengenalan guru tidak sah. Sila cuba lagi.");
       }
     }
 
