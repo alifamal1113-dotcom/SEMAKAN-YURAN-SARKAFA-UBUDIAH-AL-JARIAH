@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#14532d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Yuran KAFA 2027" />
+  <title>SEMAKAN YURAN DAN HARGA BUKU 2027 - SAR KAFA UBUDIAH AL JARIAH</title>
+  <style>
+    :root {
+      --green-950: #052e16;
+      --green-900: #14532d;
+      --green-800: #166534;
+      --green-700: #15803d;
+      --green-600: #16a34a;
+      --green-100: #dcfce7;
+      --green-50: #f0fdf4;
+      --gold-500: #eab308;
+      --gold-400: #facc15;
+      --gold-200: #fef08a;
+      --gold-100: #fef9c3;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --red-700: #b91c1c;
+      --red-100: #fee2e2;
+      --amber-800: #92400e;
+      --amber-100: #fef3c7;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f3f6f4;
+      color: var(--slate-900);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding-bottom: calc(84px + var(--safe-bottom));
+    }
+
+    /* Header Rasmi Sekolah */
+    .school-header {
+      background: linear-gradient(155deg, var(--green-950) 0%, var(--green-900) 55%, var(--green-800) 100%);
+      color: #ffffff;
+      padding: calc(18px + var(--safe-top)) 16px 26px;
+      border-bottom: 4px solid var(--gold-400);
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .crest-wrap {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 3px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+      flex-shrink: 0;
+    }
+
+    .jawi-title {
+      font-family: "Traditional Arabic", "Scheherazade New", "Amiri", "Geeza Pro", serif;
+      font-size: clamp(1.35rem, 4.5vw, 1.85rem);
+      font-weight: 700;
+      color: var(--gold-200);
+      line-height: 1.3;
+      margin: 2px 0 0;
+      direction: rtl;
+    }
+
+    .school-name {
+      font-size: clamp(1.05rem, 3.2vw, 1.3rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      margin: 0;
+      color: #ffffff;
+    }
+
+    .school-meta {
+      font-size: 0.8rem;
+      color: #dcfce7;
+      margin: 0;
+      max-width: 600px;
+    }
+
+    .main-banner-title {
+      margin: 10px 0 0;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      border-radius: 14px;
+      font-size: clamp(1.35rem, 5.2vw, 2.05rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+      color: #ffffff;
+      text-transform: uppercase;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      width: 100%;
+    }
+
+    /* Container Utama */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Kad */
+    .card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--green-900);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Input & Butang Mesra Android/iOS */
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    select {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 14px;
+      font-size: 16px; /* Anti auto-zoom iOS Safari */
+      font-family: inherit;
+      color: var(--slate-900);
+      background: #ffffff;
+      border: 2px solid var(--slate-300);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--green-700);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+    }
+
+    .ic-input-group {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .ic-input-field {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-align: center;
+      font-size: 18px !important;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 48px;
+      padding: 10px 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      font-family: inherit;
+      border-radius: var(--radius-md);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.08s ease, background-color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--green-800);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(22, 101, 52, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-900);
+    }
+
+    .btn-gold {
+      background: var(--gold-400);
+      color: var(--green-950);
+      font-weight: 800;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--slate-700);
+      border-color: var(--slate-300);
+    }
+
+    .btn-outline:hover {
+      background: var(--slate-50);
+    }
+
+    .btn-danger {
+      background: var(--red-100);
+      color: var(--red-700);
+      border-color: #fecaca;
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .search-actions {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .demo-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--slate-200);
+      align-items: center;
+    }
+
+    .demo-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--slate-500);
+      margin-right: 4px;
+    }
+
+    .chip {
+      min-height: 36px;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 999px;
+      border: 1px solid var(--green-600);
+      background: var(--green-50);
+      color: var(--green-900);
+      cursor: pointer;
+    }
+
+    .chip:active {
+      background: var(--green-100);
+    }
+
+    /* Status Pill */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-paid {
+      background: var(--green-100);
+      color: var(--green-900);
+    }
+
+    .badge-partial {
+      background: var(--amber-100);
+      color: var(--amber-800);
+    }
+
+    .badge-unpaid {
+      background: var(--red-100);
+      color: var(--red-700);
+    }
+
+    /* Paparan Penyata Murid */
+    .student-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--slate-200);
+      margin-bottom: 14px;
+    }
+
+    .student-banner h2 {
+      margin: 0 0 4px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .student-sub {
+      font-size: 0.86rem;
+      color: var(--slate-600);
+      font-weight: 600;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .summary-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .stat-box.highlight {
+      background: var(--green-50);
+      border-color: var(--green-600);
+    }
+
+    .stat-box.balance {
+      background: var(--amber-100);
+      border-color: #f59e0b;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--slate-600);
+      text-transform: uppercase;
+    }
+
+    .stat-val {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--slate-900);
+      margin-top: 2px;
+    }
+
+    /* Jadual Penyata */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--slate-200);
+      text-align: left;
+    }
+
+    th {
+      background: var(--green-900);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .section-row td {
+      background: var(--gold-100);
+      color: var(--green-950);
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    .subtotal-row td {
+      background: var(--slate-100);
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .grandtotal-row td {
+      background: var(--green-100);
+      font-weight: 900;
+      color: var(--green-950);
+      font-size: 0.94rem;
+    }
+
+    .text-right {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .item-excluded {
+      color: var(--slate-400);
+      text-decoration: line-through;
+    }
+
+    .statement-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .statement-actions {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* Butang Kelas & Panel Guru */
+    .class-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .class-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--slate-300);
+      background: #ffffff;
+      color: var(--slate-700);
+      font-weight: 800;
+      font-size: 0.86rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .class-btn.active {
+      background: var(--green-800);
+      color: #ffffff;
+      border-color: var(--green-800);
+      box-shadow: 0 3px 10px rgba(22, 101, 52, 0.25);
+    }
+
+    .inline-input {
+      min-height: 40px !important;
+      padding: 6px 9px !important;
+      font-size: 15px !important;
+      border-radius: 8px !important;
+    }
+
+    .admin-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pagination-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--slate-600);
+    }
+
+    /* Bottom Navigation Bar (Android & iOS) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--slate-200);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 6px 12px calc(6px + var(--safe-bottom));
+      z-index: 40;
+    }
+
+    .nav-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 52px;
+      border: none;
+      background: transparent;
+      color: var(--slate-500);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      color: var(--green-900);
+      background: var(--green-50);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+      padding: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .fee-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .fee-toggle-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--green-700);
+      flex-shrink: 0;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      top: calc(16px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-120px);
+      background: var(--slate-900);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      z-index: 100;
+      transition: transform 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .mask-print-only {
+      display: none;
+    }
+
+    /* Cetakan A4 Rasmi */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .bottom-nav,
+      .no-print,
+      #searchCard,
+      #adminSection {
+        display: none !important;
+      }
+      .school-header {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-bottom: 2px solid #000000;
+        box-shadow: none;
+        padding: 8px 0 12px;
+      }
+      .jawi-title, .school-name, .school-meta, .main-banner-title {
+        color: #000000 !important;
+        text-shadow: none !important;
+        background: none !important;
+        border: none !important;
+      }
+      .main-banner-title {
+        font-size: 16pt !important;
+        padding: 4px 0 !important;
+      }
+      .card {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+      th {
+        background: #e5e7eb !important;
+        color: #000000 !important;
+        border: 1px solid #000000;
+      }
+      td {
+        border: 1px solid #000000;
+        padding: 5px 8px;
+        font-size: 9.5pt;
+      }
+      .mask-screen-only {
+        display: none !important;
+      }
+      .mask-print-only {
+        display: inline !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- HEADER RASMI SEKOLAH -->
+  <header class="school-header">
+    <div class="header-inner">
+      <div class="crest-wrap" aria-hidden="true">
+        <svg viewBox="0 0 200 200" width="100%" height="100%">
+          <circle cx="100" cy="100" r="97" fill="#1e5631" />
+          <circle cx="100" cy="94" r="84" fill="#facc15" />
+          <path id="jawiArc" d="M 27,98 A 73,73 0 1,1 173,98" fill="none" />
+          <text font-size="11.2" font-weight="bold" fill="#991b1b" font-family="Traditional Arabic, Amiri, serif">
+            <textPath href="#jawiArc" startOffset="50%" text-anchor="middle">
+              سكوله اكام رعية العبودية الجارية تامن كورو كوانتن فهغ دار المعمور
+            </textPath>
+          </text>
+          <!-- Kaligrafi Alif Lam Lam Ha & 'Ain Ba Wau Dal -->
+          <g fill="#111827">
+            <rect x="91" y="34" width="7" height="72" rx="1.5" />
+            <rect x="103" y="34" width="7" height="72" rx="1.5" />
+            <path d="M74 86 Q82 78 91 86 L91 106 L74 106 Z" />
+            <path d="M110 86 Q119 78 127 86 L127 106 L110 106 Z" />
+            <path d="M56 122 C56 108, 76 106, 86 118 L116 118 C126 106, 146 108, 146 122 C146 138, 128 148, 101 148 C74 148, 56 138, 56 122 Z" />
+            <circle cx="101" cy="158" r="5.5" />
+          </g>
+        </svg>
+      </div>
+
+      <div>
+        <div class="jawi-title">سار (كافا) العبوديه الجاريه</div>
+        <h1 class="school-name">SAR KAFA UBUDIAH AL JARIAH</h1>
+        <p class="school-meta">
+          LORONG KARYAWAN 20, TAMAN GURU 25150, KUANTAN, PAHANG DARUL MAKMUR<br />
+          Tel: 014-8229441 / 019-9509137 &bull; E-mel: sarkafa.alubudiahaljariah@gmail.com
+        </p>
+      </div>
+
+      <div class="main-banner-title">SEMAKAN YURAN DAN HARGA BUKU 2027</div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== PAPARAN UTAMA: SEMAKAN IBU BAPA ==================== -->
+    <section id="parentSection">
+      <div id="searchCard" class="card">
+        <div class="card-title">
+          <span>🔍 Semakan Rekod Yuran &amp; Buku Murid</span>
+        </div>
+
+        <form id="searchForm" onsubmit="handleParentSearch(event)">
+          <label for="icSearchInput">Masukkan No. MyKid / Kad Pengenalan Pelajar</label>
+          <div class="ic-input-group">
+            <input
+              type="text"
+              id="icSearchInput"
+              class="ic-input-field"
+              inputmode="numeric"
+              autocomplete="off"
+              maxlength="14"
+              placeholder="Contoh: 200101-06-5123"
+              oninput="formatIcInput(this)"
+              required
+            />
+          </div>
+
+          <div class="search-actions">
+            <button type="submit" class="btn btn-primary">Semak Yuran</button>
+            <button type="button" class="btn btn-outline" onclick="pasteIc()">Tampal</button>
+            <button type="button" class="btn btn-outline" onclick="clearSearch()">Padam</button>
+          </div>
+        </form>
+
+        <div class="demo-chips">
+          <span class="demo-label">Contoh Carian Pantas:</span>
+          <button type="button" class="chip" onclick="quickLookup('200115065101')">Tahun 1</button>
+          <button type="button" class="chip" onclick="quickLookup('190322065202')">Tahun 2</button>
+          <button type="button" class="chip" onclick="quickLookup('180510065303')">Tahun 3</button>
+          <button type="button" class="chip" onclick="quickLookup('170814065404')">Tahun 4</button>
+          <button type="button" class="chip" onclick="quickLookup('160925065505')">Tahun 5</button>
+          <button type="button" class="chip" onclick="quickLookup('151130065606')">Tahun 6</button>
+        </div>
+      </div>
+
+      <!-- Tiada Rekod Ditemui -->
+      <div id="notFoundCard" class="card hidden" style="text-align:center; padding:28px 18px;">
+        <div style="font-size:2.2rem; margin-bottom:6px;">⚠️</div>
+        <h3 style="margin:0 0 6px; color:var(--red-700);">No. MyKid / IC Tidak Ditemui</h3>
+        <p style="margin:0 0 14px; font-size:0.9rem; color:var(--slate-600);">
+          Sila pastikan 12 digit No. MyKid / Kad Pengenalan pelajar dimasukkan dengan tepat atau hubungi pihak pentadbiran sekolah.
+        </p>
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <a href="https://wa.me/60148229441" target="_blank" rel="noopener" class="btn btn-primary btn-sm">WhatsApp Sekolah (014-8229441)</a>
+          <a href="tel:0199509137" class="btn btn-outline btn-sm">Hubungi 019-9509137</a>
+        </div>
+      </div>
+
+      <!-- Penyata Lengkap Murid -->
+      <div id="statementCard" class="card hidden">
+        <div class="student-banner">
+          <div>
+            <h2 id="stName">-</h2>
+            <div class="student-sub">
+              Kelas: <strong id="stClass">-</strong> &bull;
+              No. MyKid/IC:
+              <strong id="stIcMasked" class="mask-screen-only">-</strong>
+              <strong id="stIcFull" class="mask-print-only">-</strong>
+            </div>
+          </div>
+          <div id="stStatusBadge"></div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="stat-box">
+            <div class="stat-label">Jumlah Bahagian A</div>
+            <div class="stat-val" id="stTotalA">RM 0.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Jumlah Bahagian B</div>
+            <div class="stat-val" id="stTotalB">RM 0.00</div>
+          </div>
+          <div class="stat-box highlight">
+            <div class="stat-label">Jumlah Keseluruhan</div>
+            <div class="stat-val" id="stGrandTotal">RM 0.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Jumlah Diterima</div>
+            <div class="stat-val" id="stPaid" style="color:var(--green-800);">RM 0.00</div>
+          </div>
+          <div class="stat-box balance">
+            <div class="stat-label">Baki Bayaran</div>
+            <div class="stat-val" id="stBalance" style="color:var(--red-700);">RM 0.00</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:44px;" class="text-center">BIL</th>
+                <th>JENIS BAYARAN</th>
+                <th class="text-right" style="width:105px;">JUMLAH (RM)</th>
+                <th>CATATAN</th>
+              </tr>
+            </thead>
+            <tbody id="statementTableBody"></tbody>
+          </table>
+        </div>
+
+        <div style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:12px; padding:12px; font-size:0.84rem; color:var(--slate-700);">
+          <div><strong>Catatan Guru:</strong> <span id="stNote">-</span></div>
+          <div style="margin-top:4px;"><strong>Nama Guru, Tandatangan &amp; Tarikh:</strong> <span id="stTeacherSign">-</span></div>
+        </div>
+
+        <div class="statement-actions no-print">
+          <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Cetak / PDF</button>
+          <button type="button" class="btn btn-gold" onclick="shareStatement()">📲 Kongsi Status</button>
+          <a href="https://wa.me/60148229441" target="_blank" rel="noopener" class="btn btn-outline">💬 WhatsApp Sekolah</a>
+          <button type="button" class="btn btn-outline" onclick="clearSearch()">🔄 Semak Lain</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL GURU (DILINDUNGI KATA LALUAN) ==================== -->
+    <section id="adminSection" class="hidden">
+
+      <!-- Skrin Log Masuk Guru -->
+      <div id="teacherLoginCard" class="card" style="max-width:440px; margin:16px auto;">
+        <div class="card-title">🔒 Log Masuk Panel Guru</div>
+        <p style="font-size:0.86rem; color:var(--slate-600); margin:0 0 14px;">
+          Sila masukkan kata laluan guru untuk mengurus senarai kelas, nama pelajar, No. IC, dan rekod bayaran yuran 2027.
+        </p>
+        <form onsubmit="handleTeacherLogin(event)">
+          <label for="teacherPassInput">Kata Laluan Guru</label>
+          <input type="password" id="teacherPassInput" placeholder="Masukkan kata laluan" required />
+          <div style="font-size:0.78rem; color:var(--slate-500); margin-top:6px;">
+            Kata laluan lalai: <strong>kafa2027</strong>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:14px;">Buka Panel Guru</button>
+        </form>
+      </div>
+
+      <!-- Papan Pemuka Guru -->
+      <div id="teacherDashboard" class="hidden">
+        <div class="card">
+          <div class="admin-toolbar">
+            <div class="card-title" style="margin:0;">👩‍🏫 Panel Pengurusan Yuran Guru</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="changeTeacherPassword()">🔑 Tukar Kata Laluan</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="lockTeacherPanel()">🔒 Kunci Panel</button>
+            </div>
+          </div>
+
+          <!-- Butang Kelas -->
+          <div class="class-pills" id="classFilterBar">
+            <button type="button" class="class-btn active" data-tahun="ALL" onclick="selectClassFilter('ALL', this)">Semua Kelas</button>
+            <button type="button" class="class-btn" data-tahun="1" onclick="selectClassFilter(1, this)">Tahun 1</button>
+            <button type="button" class="class-btn" data-tahun="2" onclick="selectClassFilter(2, this)">Tahun 2</button>
+            <button type="button" class="class-btn" data-tahun="3" onclick="selectClassFilter(3, this)">Tahun 3</button>
+            <button type="button" class="class-btn" data-tahun="4" onclick="selectClassFilter(4, this)">Tahun 4</button>
+            <button type="button" class="class-btn" data-tahun="5" onclick="selectClassFilter(5, this)">Tahun 5</button>
+            <button type="button" class="class-btn" data-tahun="6" onclick="selectClassFilter(6, this)">Tahun 6</button>
+          </div>
+
+          <!-- Carian & Tindakan Pukal -->
+          <div style="display:grid; grid-template-columns: 1fr auto; gap:8px; margin-bottom:12px;">
+            <input
+              type="text"
+              id="adminSearchInput"
+              placeholder="Cari nama pelajar, kelas atau No. IC..."
+              oninput="debouncedAdminSearch(this.value)"
+            />
+            <button type="button" class="btn btn-primary" onclick="openAddStudentModal()">+ Murid</button>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('csvFileInput').click()">📥 Import CSV</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="exportCsv()">📤 Eksport CSV</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="exportJsonBackup()">💾 Sandaran JSON</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('jsonFileInput').click()">♻️ Pulih JSON</button>
+            <input type="file" id="csvFileInput" accept=".csv" class="hidden" onchange="importCsvFile(event)" />
+            <input type="file" id="jsonFileInput" accept=".json" class="hidden" onchange="importJsonFile(event)" />
+          </div>
+
+          <!-- Jadual Rekod Pelajar Boleh Diedit -->
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:42px;">#</th>
+                  <th style="min-width:190px;">NAMA PELAJAR (EDIT)</th>
+                  <th style="min-width:130px;">KELAS (EDIT)</th>
+                  <th style="min-width:145px;">NO. MYKID / IC</th>
+                  <th class="text-right">JUMLAH</th>
+                  <th style="min-width:120px;">DITERIMA (RM)</th>
+                  <th class="text-right">BAKI</th>
+                  <th class="text-center">TINDAKAN</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="pagination-bar">
+            <span id="adminPageInfo">Menunjukkan 0 rekod</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-outline btn-sm" id="prevPageBtn" onclick="changeAdminPage(-1)">◀ Sebelum</button>
+              <button type="button" class="btn btn-outline btn-sm" id="nextPageBtn" onclick="changeAdminPage(1)">Seterus ▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- NAVIGASI BAWAH MUDAH ALIH -->
+  <nav class="bottom-nav no-print" aria-label="Navigasi Utama">
+    <button type="button" class="nav-tab active" id="navParentBtn" onclick="switchTab('parent')">
+      <span style="font-size:1.25rem;">🔍</span>
+      <span>Semakan Ibu Bapa</span>
+    </button>
+    <button type="button" class="nav-tab" id="navAdminBtn" onclick="switchTab('admin')">
+      <span style="font-size:1.25rem;">👩‍🏫</span>
+      <span>Panel Guru</span>
+    </button>
+  </nav>
+
+  <!-- MODAL EDIT ITEM YURAN MURID -->
+  <div id="feeModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0; font-size:1.05rem; color:var(--green-900);" id="modalStudentTitle">Edit Perincian Yuran</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeFeeModal()">✕ Tutup</button>
+      </div>
+
+      <div id="modalFeeChecklist"></div>
+
+      <div style="margin-top:12px;">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+          <input type="checkbox" id="modalExtra2XL" style="width:20px; height:20px; accent-color:var(--green-700);" />
+          <span>Tambah Caj T-Shirt Koko Saiz 2XL ke atas (+RM 5.00)</span>
+        </label>
+      </div>
+
+      <div style="margin-top:12px;">
+        <label for="modalNoteInput">Catatan Khas</label>
+        <input type="text" id="modalNoteInput" placeholder="Contoh: Bayaran ansuran / Waqaf dibayar oleh kakak" />
+      </div>
+
+      <div style="margin-top:12px;">
+        <label for="modalTeacherSignInput">Nama Guru, Tandatangan &amp; Tarikh</label>
+        <input type="text" id="modalTeacherSignInput" placeholder="Contoh: Ustazah Aminah (15/01/2027)" />
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:16px;">
+        <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveFeeModal()">Simpan Perubahan</button>
+        <button type="button" class="btn btn-outline" onclick="closeFeeModal()">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH MURID BARU -->
+  <div id="addStudentModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0; font-size:1.05rem; color:var(--green-900);">Tambah Pelajar Baharu</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeAddStudentModal()">✕ Tutup</button>
+      </div>
+      <form onsubmit="submitNewStudent(event)">
+        <div style="margin-bottom:10px;">
+          <label for="newStudentName">Nama Penuh Pelajar</label>
+          <input type="text" id="newStudentName" placeholder="Contoh: MUHAMMAD AMMAR BIN ZULKIFLI" required />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+          <div>
+            <label for="newStudentTahun">Tahun</label>
+            <select id="newStudentTahun">
+              <option value="1">Tahun 1</option>
+              <option value="2">Tahun 2</option>
+              <option value="3">Tahun 3</option>
+              <option value="4">Tahun 4</option>
+              <option value="5">Tahun 5</option>
+              <option value="6">Tahun 6</option>
+            </select>
+          </div>
+          <div>
+            <label for="newStudentClass">Nama Kelas</label>
+            <input type="text" id="newStudentClass" placeholder="Contoh: 1 Abu Bakar" required />
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label for="newStudentIc">No. MyKid / IC (12 Digit)</label>
+          <input type="text" id="newStudentIc" inputmode="numeric" maxlength="14" oninput="formatIcInput(this)" placeholder="200101-06-5123" required />
+        </div>
+        <div style="margin-bottom:14px;">
+          <label for="newStudentPaid">Jumlah Diterima (RM)</label>
+          <input type="number" id="newStudentPaid" step="0.01" min="0" value="0" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Simpan Pelajar</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Jadual Rasmi Yuran & Harga Buku 2027 SAR KAFA Ubudiah Al Jariah
+    const FEE_CATALOG = [
+      // BAHAGIAN A
+      { id: "A1", sec: "A", bil: 1, name: "PENDAFTARAN (PELAJAR BARU)", prices: { 1: 20.00, 2: 20.00, 3: 20.00, 4: 20.00, 5: 20.00, 6: 20.00 }, note: "" },
+      { id: "A2", sec: "A", bil: 2, name: "YURAN WAQAF PEMBANGUNAN SEK (1 KELUARGA)", prices: { 1: 50.00, 2: 50.00, 3: 50.00, 4: 50.00, 5: 50.00, 6: 50.00 }, note: "" },
+      { id: "A3", sec: "A", bil: 3, name: "YURAN JANUARI 2027", prices: { 1: 30.00, 2: 30.00, 3: 30.00, 4: 30.00, 5: 30.00, 6: 30.00 }, note: "" },
+      { id: "A4", sec: "A", bil: 4, name: "YURAN YAUMUL IHTIFAL", prices: { 1: 20.00, 2: 20.00, 3: 20.00, 4: 20.00, 5: 20.00, 6: 20.00 }, note: "" },
+      { id: "A5", sec: "A", bil: 5, name: "YURAN PEPERIKSAAN", prices: { 1: 30.00, 2: 30.00, 3: 30.00, 4: 30.00, 5: 30.00, 6: 30.00 }, note: "" },
+      // BAHAGIAN B
+      { id: "B1", sec: "B", bil: 1, name: "BUKU TEKS (7 BUAH)", prices: { 1: 44.60, 2: 44.30, 3: 50.00, 4: 50.40, 5: 60.00, 6: 67.80 }, note: "" },
+      { id: "B2", sec: "B", bil: 2, name: "BUKU AKTIVITI (7 BUAH)", prices: { 1: 37.10, 2: 37.10, 3: 37.10, 4: 37.10, 5: 37.10, 6: 37.10 }, note: "" },
+      { id: "B3", sec: "B", bil: 3, name: "BUKU TULIS (7 BUAH X RM1.00)", prices: { 1: 17.80, 2: 7.00, 3: 7.00, 4: 7.00, 5: 7.00, 6: 7.00 }, noteThn1: "BUKU JAWI A & B" },
+      { id: "B4", sec: "B", bil: 4, name: "BUKU REKOD MENGAJI", prices: { 1: 5.00, 2: 5.00, 3: 5.00, 4: 5.00, 5: 5.00, 6: 5.00 }, note: "" },
+      { id: "B5", sec: "B", bil: 5, name: "IQRA' RASM UTHMANI", prices: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 }, note: "Jika perlu" },
+      { id: "B6", sec: "B", bil: 6, name: "BUKU KAEDAH JAWI (1 SET 3 BUAH)", prices: { 1: 29.90, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 }, note: "" },
+      { id: "B7", sec: "B", bil: 7, name: "LENCANA (2 KEPING)", prices: { 1: 2.00, 2: 2.00, 3: 2.00, 4: 2.00, 5: 2.00, 6: 2.00 }, note: "" },
+      { id: "B8", sec: "B", bil: 8, name: "PENSIL KHAT", prices: { 1: 0, 2: 0, 3: 0, 4: 3.00, 5: 3.00, 6: 3.00 }, note: "" },
+      { id: "B9", sec: "B", bil: 9, name: "T-SHIRT KOKO (SAIZ 2XL KE ATAS TAMBAH HARGA)", prices: { 1: 30.00, 2: 30.00, 3: 30.00, 4: 30.00, 5: 30.00, 6: 30.00 }, note: "" },
+      { id: "B10", sec: "B", bil: 10, name: "FAIL PERIBADI MURID (MURID BARU SAHAJA)", prices: { 1: 5.00, 2: 5.00, 3: 5.00, 4: 5.00, 5: 5.00, 6: 5.00 }, note: "" },
+      { id: "B11", sec: "B", bil: 11, name: "BUKU NOTA PADAT UPKK TAHUN 5", prices: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 23.00, 6: 0 }, note: "" },
+      { id: "B12", sec: "B", bil: 12, name: "BUKU REKOD PRESTASI MURID", prices: { 1: 5.00, 2: 5.00, 3: 5.00, 4: 5.00, 5: 5.00, 6: 5.00 }, note: "" },
+      { id: "B13", sec: "B", bil: 13, name: "BUKU KEM BESTARI SOLAT TAHAP 1&2", prices: { 1: 5.50, 2: 5.50, 3: 5.50, 4: 5.50, 5: 5.50, 6: 5.50 }, note: "" },
+      { id: "B14", sec: "B", bil: 14, name: "BUKU SKOR AKHYAR UPKK (1 SET)", prices: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 39.00, 6: 0 }, note: "" }
+    ];
+
+    const STORAGE_KEY = "kafa_ubudiah_students_2027_v2";
+    const PASS_KEY = "kafa_ubudiah_teacher_pass_v2";
+    const PAGE_SIZE = 25;
+
+    const DEFAULT_STUDENTS = [
+      { id: "S1", name: "MUHAMMAD RAYYAN BIN AHMAD", tahun: 1, className: "1 Abu Bakar", ic: "200115065101", paid: 331.90, excluded: [], extra2XL: false, note: "Bayaran penuh diterima", teacherSign: "Ustazah Mariam (05/01/2027)" },
+      { id: "S2", name: "NUR AISYAH HUMAIRA BINTI ZULKIFLI", tahun: 1, className: "1 Umar", ic: "200412065108", paid: 150.00, excluded: [], extra2XL: false, note: "Bahagian A selesai, baki buku", teacherSign: "Ustazah Mariam (06/01/2027)" },
+      { id: "S3", name: "AHMAD DANISH BIN MOHD FAIZAL", tahun: 2, className: "2 Abu Bakar", ic: "190322065202", paid: 290.90, excluded: [], extra2XL: false, note: "Bayaran penuh diterima", teacherSign: "Ustaz Hafiz (05/01/2027)" },
+      { id: "S4", name: "SITI NUR ZAHRA BINTI KAMARUL", tahun: 3, className: "3 Uthman", ic: "180510065303", paid: 200.00, excluded: [], extra2XL: false, note: "Ansuran pertama", teacherSign: "Ustazah Fatimah (07/01/2027)" },
+      { id: "S5", name: "MUHAMMAD AQIL BIN ROSLAN", tahun: 4, className: "4 Ali", ic: "170814065404", paid: 300.00, excluded: [], extra2XL: false, note: "Lunas", teacherSign: "Ustaz Syukri (07/01/2027)" },
+      { id: "S6", name: "NURUL IMAN BINTI HASSAN", tahun: 5, className: "5 Abu Bakar", ic: "160925065505", paid: 371.60, excluded: [], extra2XL: false, note: "Termasuk set buku UPKK", teacherSign: "Ustazah Noraini (08/01/2027)" },
+      { id: "S7", name: "MUHAMMAD HARITH BIN ISMAIL", tahun: 6, className: "6 Umar", ic: "151130065606", paid: 0.00, excluded: [], extra2XL: false, note: "Belum membuat bayaran", teacherSign: "-" },
+      { id: "S8", name: "PUTERI QISTINA BINTI AZMAN", tahun: 6, className: "6 Abu Bakar", ic: "150218065612", paid: 317.40, excluded: [], extra2XL: false, note: "Bayaran penuh diterima", teacherSign: "Ustazah Khadijah (09/01/2027)" }
+    ];
+
+    let students = [];
+    let icIndexMap = new Map();
+    let currentClassFilter = "ALL";
+    let adminSearchQuery = "";
+    let adminPage = 1;
+    let isTeacherUnlocked = false;
+    let editingStudentId = null;
+    let currentDisplayedStudent = null;
+    let searchDebounceTimer = null;
+
+    function normalizeIc(raw) {
+      return String(raw || "").replace(/\D/g, "");
+    }
+
+    function formatIcDisplay(raw) {
+      const d = normalizeIc(raw);
+      if (d.length !== 12) return raw || "-";
+      return `${d.slice(0, 6)}-${d.slice(6, 8)}-${d.slice(8, 12)}`;
+    }
+
+    function maskIcDisplay(raw) {
+      const d = normalizeIc(raw);
+      if (d.length !== 12) return raw || "-";
+      return `${d.slice(0, 6)}-XX-XX${d.slice(10, 12)}`;
+    }
+
+    function formatIcInput(el) {
+      let digits = normalizeIc(el.value).slice(0, 12);
+      if (digits.length > 8) {
+        el.value = `${digits.slice(0, 6)}-${digits.slice(6, 8)}-${digits.slice(8)}`;
+      } else if (digits.length > 6) {
+        el.value = `${digits.slice(0, 6)}-${digits.slice(6)}`;
+      } else {
+        el.value = digits;
+      }
+    }
+
+    function formatMoney(num) {
+      return "RM " + Number(num || 0).toFixed(2);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function rebuildIcIndex() {
+      icIndexMap.clear();
+      for (let i = 0; i < students.length; i++) {
+        const clean = normalizeIc(students[i].ic);
+        if (clean) icIndexMap.set(clean, students[i]);
+      }
+    }
+
+    function loadStudents() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            students = parsed;
+            rebuildIcIndex();
+            return;
+          }
+        }
+      } catch (e) {}
+      students = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+      saveStudents();
+    }
+
+    function saveStudents() {
+      rebuildIcIndex();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+      } catch (e) {}
+    }
+
+    function computeStudentTotals(student) {
+      const thn = Number(student.tahun) || 1;
+      const excludedSet = new Set(student.excluded || []);
+      let totalA = 0;
+      let totalB = 0;
+
+      for (const item of FEE_CATALOG) {
+        const basePrice = Number(item.prices[thn] || 0);
+        const active = !excludedSet.has(item.id);
+        let amount = active ? basePrice : 0;
+        if (item.id === "B9" && active && student.extra2XL) {
+          amount += 5.00;
+        }
+        if (item.sec === "A") totalA += amount;
+        else totalB += amount;
+      }
+
+      const grandTotal = Number((totalA + totalB).toFixed(2));
+      const paid = Number(Number(student.paid || 0).toFixed(2));
+      const balance = Number(Math.max(0, grandTotal - paid).toFixed(2));
+      return {
+        totalA: Number(totalA.toFixed(2)),
+        totalB: Number(totalB.toFixed(2)),
+        grandTotal,
+        paid,
+        balance
+      };
+    }
+
+    // ==================== SEMAKAN IBU BAPA ====================
+    function handleParentSearch(e) {
+      if (e) e.preventDefault();
+      const raw = document.getElementById("icSearchInput").value;
+      const clean = normalizeIc(raw);
+      if (clean.length < 6) {
+        showToast("Sila masukkan No. MyKid / IC yang sah.");
+        return;
+      }
+
+      let found = icIndexMap.get(clean);
+      if (!found) {
+        found = students.find(s => normalizeIc(s.ic).endsWith(clean));
+      }
+
+      const notFoundCard = document.getElementById("notFoundCard");
+      const statementCard = document.getElementById("statementCard");
+
+      if (!found) {
+        currentDisplayedStudent = null;
+        statementCard.classList.add("hidden");
+        notFoundCard.classList.remove("hidden");
+        return;
+      }
+
+      notFoundCard.classList.add("hidden");
+      renderStudentStatement(found);
+      statementCard.classList.remove("hidden");
+      statementCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function quickLookup(ic) {
+      const input = document.getElementById("icSearchInput");
+      input.value = formatIcDisplay(ic);
+      handleParentSearch();
+    }
+
+    async function pasteIc() {
+      try {
+        const text = await navigator.clipboard.readText();
+        const input = document.getElementById("icSearchInput");
+        input.value = text;
+        formatIcInput(input);
+        if (normalizeIc(input.value).length >= 6) handleParentSearch();
+      } catch (e) {
+        showToast("Sila tampal terus di ruangan No. IC.");
+      }
+    }
+
+    function clearSearch() {
+      document.getElementById("icSearchInput").value = "";
+      document.getElementById("notFoundCard").classList.add("hidden");
+      document.getElementById("statementCard").classList.add("hidden");
+      currentDisplayedStudent = null;
+      document.getElementById("icSearchInput").focus();
+    }
+
+    function renderStudentStatement(student) {
+      currentDisplayedStudent = student;
+      const thn = Number(student.tahun) || 1;
+      const excludedSet = new Set(student.excluded || []);
+      const totals = computeStudentTotals(student);
+
+      document.getElementById("stName").textContent = student.name;
+      document.getElementById("stClass").textContent = `${student.className} (Tahun ${thn})`;
+      document.getElementById("stIcMasked").textContent = maskIcDisplay(student.ic);
+      document.getElementById("stIcFull").textContent = formatIcDisplay(student.ic);
+
+      const badgeEl = document.getElementById("stStatusBadge");
+      if (totals.balance <= 0 && totals.grandTotal > 0) {
+        badgeEl.innerHTML = `<span class="badge badge-paid">✔ LUNAS / SELESAI</span>`;
+      } else if (totals.paid > 0) {
+        badgeEl.innerHTML = `<span class="badge badge-partial">⏳ BAYARAN SEBAHAGIAN</span>`;
+      } else {
+        badgeEl.innerHTML = `<span class="badge badge-unpaid">❗ BELUM BAYAR</span>`;
+      }
+
+      document.getElementById("stTotalA").textContent = formatMoney(totals.totalA);
+      document.getElementById("stTotalB").textContent = formatMoney(totals.totalB);
+      document.getElementById("stGrandTotal").textContent = formatMoney(totals.grandTotal);
+      document.getElementById("stPaid").textContent = formatMoney(totals.paid);
+      document.getElementById("stBalance").textContent = formatMoney(totals.balance);
+      document.getElementById("stNote").textContent = student.note || "-";
+      document.getElementById("stTeacherSign").textContent = student.teacherSign || "-";
+
+      let html = `<tr class="section-row"><td colspan="4">BAHAGIAN A — YURAN PENDAFTARAN &amp; TAHUNAN</td></tr>`;
+      for (const item of FEE_CATALOG.filter(i => i.sec === "A")) {
+        const base = Number(item.prices[thn] || 0);
+        const active = !excludedSet.has(item.id);
+        const amt = active ? base : 0;
+        html += `
+          <tr class="${active ? "" : "item-excluded"}">
+            <td class="text-center">${item.bil}</td>
+            <td>${item.name}</td>
+            <td class="text-right">${base > 0 ? amt.toFixed(2) : "-"}</td>
+            <td>${active ? (item.note || "") : "Dikecualikan"}</td>
+          </tr>
+        `;
+      }
+      html += `
+        <tr class="subtotal-row">
+          <td colspan="2" class="text-right">JUMLAH BAHAGIAN A</td>
+          <td class="text-right">${totals.totalA.toFixed(2)}</td>
+          <td></td>
+        </tr>
+      `;
+
+      html += `<tr class="section-row"><td colspan="4">BAHAGIAN B — BUKU TEKS, AKTIVITI &amp; KELENGKAPAN</td></tr>`;
+      for (const item of FEE_CATALOG.filter(i => i.sec === "B")) {
+        const base = Number(item.prices[thn] || 0);
+        const active = !excludedSet.has(item.id);
+        let amt = active ? base : 0;
+        let noteText = (thn === 1 && item.noteThn1) ? item.noteThn1 : (item.note || "");
+        if (item.id === "B9" && active && student.extra2XL) {
+          amt += 5.00;
+          noteText = "Saiz 2XL+ (+RM5.00)";
+        }
+        html += `
+          <tr class="${active ? "" : "item-excluded"}">
+            <td class="text-center">${item.bil}</td>
+            <td>${item.name}</td>
+            <td class="text-right">${amt > 0 ? amt.toFixed(2) : "-"}</td>
+            <td>${active ? noteText : "Dikecualikan"}</td>
+          </tr>
+        `;
+      }
+
+      html += `
+        <tr class="subtotal-row">
+          <td colspan="2" class="text-right">JUMLAH BAHAGIAN B</td>
+          <td class="text-right">${totals.totalB.toFixed(2)}</td>
+          <td></td>
+        </tr>
+        <tr class="grandtotal-row">
+          <td colspan="2" class="text-right">JUMLAH KESELURUHAN A &amp; B</td>
+          <td class="text-right">RM ${totals.grandTotal.toFixed(2)}</td>
+          <td></td>
+        </tr>
+        <tr class="subtotal-row">
+          <td colspan="2" class="text-right">JUMLAH DITERIMA</td>
+          <td class="text-right">RM ${totals.paid.toFixed(2)}</td>
+          <td></td>
+        </tr>
+        <tr class="grandtotal-row">
+          <td colspan="2" class="text-right">BAKI BAYARAN</td>
+          <td class="text-right">RM ${totals.balance.toFixed(2)}</td>
+          <td></td>
+        </tr>
+      `;
+
+      document.getElementById("statementTableBody").innerHTML = html;
+    }
+
+    async function shareStatement() {
+      if (!currentDisplayedStudent) return;
+      const t = computeStudentTotals(currentDisplayedStudent);
+      const text =
+        `SEMAKAN YURAN 2027 - SAR KAFA UBUDIAH AL JARIAH\n` +
+        `Nama: ${currentDisplayedStudent.name}\n` +
+        `Kelas: ${currentDisplayedStudent.className}\n` +
+        `Jumlah Keseluruhan: RM ${t.grandTotal.toFixed(2)}\n` +
+        `Jumlah Diterima: RM ${t.paid.toFixed(2)}\n` +
+        `Baki Bayaran: RM ${t.balance.toFixed(2)}`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Penyata Yuran SAR KAFA Ubudiah Al Jariah 2027", text });
+          return;
+        } catch (e) {}
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
+
+    // ==================== NAVIGASI TAB & KATA LALUAN GURU ====================
+    function switchTab(tab) {
+      const parentSec = document.getElementById("parentSection");
+      const adminSec = document.getElementById("adminSection");
+      const navP = document.getElementById("navParentBtn");
+      const navA = document.getElementById("navAdminBtn");
+
+      if (tab === "parent") {
+        parentSec.classList.remove("hidden");
+        adminSec.classList.add("hidden");
+        navP.classList.add("active");
+        navA.classList.remove("active");
+      } else {
+        parentSec.classList.add("hidden");
+        adminSec.classList.remove("hidden");
+        navP.classList.remove("active");
+        navA.classList.add("active");
+        if (isTeacherUnlocked) {
+          document.getElementById("teacherLoginCard").classList.add("hidden");
+          document.getElementById("teacherDashboard").classList.remove("hidden");
+          renderAdminTable();
+        } else {
+          document.getElementById("teacherLoginCard").classList.remove("hidden");
+          document.getElementById("teacherDashboard").classList.add("hidden");
+        }
+      }
+    }
+
+    function getTeacherPass() {
+      return localStorage.getItem(PASS_KEY) || "kafa2027";
+    }
+
+    function handleTeacherLogin(e) {
+      e.preventDefault();
+      const val = document.getElementById("teacherPassInput").value;
+      if (val === getTeacherPass()) {
+        isTeacherUnlocked = true;
+        document.getElementById("teacherPassInput").value = "";
+        document.getElementById("teacherLoginCard").classList.add("hidden");
+        document.getElementById("teacherDashboard").classList.remove("hidden");
+        renderAdminTable();
+        showToast("Log masuk Panel Guru berjaya.");
+      } else {
+        showToast("Kata laluan salah. Sila cuba lagi.");
+      }
+    }
+
+    function lockTeacherPanel() {
+      isTeacherUnlocked = false;
+      document.getElementById("teacherDashboard").classList.add("hidden");
+      document.getElementById("teacherLoginCard").classList.remove("hidden");
+      showToast("Panel Guru telah dikunci.");
+    }
+
+    function changeTeacherPassword() {
+      const newPass = prompt("Masukkan kata laluan baharu Panel Guru (minimum 4 aksara):");
+      if (newPass && newPass.trim().length >= 4) {
+        localStorage.setItem(PASS_KEY, newPass.trim());
+        showToast("Kata laluan Panel Guru berjaya dikemas kini.");
+      } else if (newPass !== null) {
+        showToast("Kata laluan terlalu pendek.");
+      }
+    }
+
+    // ==================== PANEL GURU: PENAPIS, INLINE EDIT & MODAL ====================
+    function selectClassFilter(tahun, btn) {
+      currentClassFilter = tahun;
+      adminPage = 1;
+      document.querySelectorAll(".class-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderAdminTable();
+    }
+
+    function debouncedAdminSearch(val) {
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        adminSearchQuery = val.trim().toLowerCase();
+        adminPage = 1;
+        renderAdminTable();
+      }, 150);
+    }
+
+    function getFilteredStudents() {
+      return students.filter(s => {
+        if (currentClassFilter !== "ALL" && Number(s.tahun) !== Number(currentClassFilter)) {
+          return false;
+        }
+        if (adminSearchQuery) {
+          const hay = `${s.name} ${s.className} ${s.ic} ${formatIcDisplay(s.ic)}`.toLowerCase();
+          if (!hay.includes(adminSearchQuery)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderAdminTable() {
+      const filtered = getFilteredStudents();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (adminPage > totalPages) adminPage = totalPages;
+
+      const startIdx = (adminPage - 1) * PAGE_SIZE;
+      const slice = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+
+      let html = "";
+      slice.forEach((s, idx) => {
+        const totals = computeStudentTotals(s);
+        html += `
+          <tr>
+            <td class="text-center">${startIdx + idx + 1}</td>
+            <td>
+              <input type="text" class="inline-input" value="${escapeHtml(s.name)}"
+                onchange="updateStudentField('${s.id}', 'name', this.value)" />
+            </td>
+            <td>
+              <input type="text" class="inline-input" value="${escapeHtml(s.className)}"
+                onchange="updateStudentField('${s.id}', 'className', this.value)" />
+            </td>
+            <td>
+              <input type="text" class="inline-input" inputmode="numeric" maxlength="14"
+                value="${formatIcDisplay(s.ic)}"
+                oninput="formatIcInput(this)"
+                onchange="updateStudentField('${s.id}', 'ic', this.value)" />
+            </td>
+            <td class="text-right"><strong>${totals.grandTotal.toFixed(2)}</strong></td>
+            <td>
+              <input type="number" step="0.01" min="0" class="inline-input text-right"
+                value="${Number(s.paid || 0).toFixed(2)}"
+                onchange="updateStudentField('${s.id}', 'paid', this.value)" />
+            </td>
+            <td class="text-right" style="font-weight:800; color:${totals.balance > 0 ? "var(--red-700)" : "var(--green-800)"};">
+              ${totals.balance.toFixed(2)}
+            </td>
+            <td class="text-center" style="white-space:nowrap;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="markFullPaid('${s.id}')">Lunas</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openFeeModal('${s.id}')">Edit Yuran</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')">🗑️</button>
+            </td>
+          </tr>
+        `;
+      });
+
+      if (!html) {
+        html = `<tr><td colspan="8" class="text-center" style="padding:20px; color:var(--slate-500);">Tiada rekod pelajar ditemui.</td></tr>`;
+      }
+
+      document.getElementById("adminTableBody").innerHTML = html;
+      document.getElementById("adminPageInfo").textContent =
+        `Menunjukkan ${slice.length} daripada ${filtered.length} rekod (Halaman ${adminPage}/${totalPages})`;
+      document.getElementById("prevPageBtn").disabled = adminPage <= 1;
+      document.getElementById("nextPageBtn").disabled = adminPage >= totalPages;
+    }
+
+    function changeAdminPage(delta) {
+      adminPage += delta;
+      renderAdminTable();
+    }
+
+    function updateStudentField(id, field, value) {
+      const s = students.find(x => x.id === id);
+      if (!s) return;
+      if (field === "name" || field === "className") {
+        s[field] = value.trim().toUpperCase();
+      } else if (field === "ic") {
+        s.ic = normalizeIc(value);
+      } else if (field === "paid") {
+        s.paid = Math.max(0, parseFloat(value) || 0);
+      }
+      saveStudents();
+      renderAdminTable();
+      showToast("Rekod pelajar dikemas kini.");
+    }
+
+    function markFullPaid(id) {
+      const s = students.find(x => x.id === id);
+      if (!s) return;
+      const totals = computeStudentTotals(s);
+      s.paid = totals.grandTotal;
+      saveStudents();
+      renderAdminTable();
+      showToast(`Bayaran ${s.name} ditanda LUNAS.`);
+    }
+
+    function deleteStudent(id) {
+      if (!confirm("Padam rekod pelajar ini?")) return;
+      students = students.filter(s => s.id !== id);
+      saveStudents();
+      renderAdminTable();
+      showToast("Rekod pelajar dipadam.");
+    }
+
+    // Modal Edit Yuran
+    function openFeeModal(id) {
+      const s = students.find(x => x.id === id);
+      if (!s) return;
+      editingStudentId = id;
+      const thn = Number(s.tahun) || 1;
+      const excludedSet = new Set(s.excluded || []);
+
+      document.getElementById("modalStudentTitle").textContent = `${s.name} (${s.className})`;
+      let listHtml = "";
+      for (const item of FEE_CATALOG) {
+        const price = Number(item.prices[thn] || 0);
+        const checked = !excludedSet.has(item.id);
+        listHtml += `
+          <label class="fee-toggle-row">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <input type="checkbox" data-fee-id="${item.id}" ${checked ? "checked" : ""} />
+              <span style="font-size:0.84rem; font-weight:700;">[${item.sec}${item.bil}] ${item.name}</span>
+            </div>
+            <span style="font-weight:800; white-space:nowrap;">RM ${price.toFixed(2)}</span>
+          </label>
+        `;
+      }
+      document.getElementById("modalFeeChecklist").innerHTML = listHtml;
+      document.getElementById("modalExtra2XL").checked = Boolean(s.extra2XL);
+      document.getElementById("modalNoteInput").value = s.note || "";
+      document.getElementById("modalTeacherSignInput").value = s.teacherSign || "";
+      document.getElementById("feeModal").classList.add("open");
+    }
+
+    function closeFeeModal() {
+      document.getElementById("feeModal").classList.remove("open");
+      editingStudentId = null;
+    }
+
+    function saveFeeModal() {
+      const s = students.find(x => x.id === editingStudentId);
+      if (!s) return;
+      const excluded = [];
+      document.querySelectorAll("#modalFeeChecklist input[type='checkbox']").forEach(cb => {
+        if (!cb.checked) excluded.push(cb.getAttribute("data-fee-id"));
+      });
+      s.excluded = excluded;
+      s.extra2XL = document.getElementById("modalExtra2XL").checked;
+      s.note = document.getElementById("modalNoteInput").value.trim();
+      s.teacherSign = document.getElementById("modalTeacherSignInput").value.trim();
+      saveStudents();
+      closeFeeModal();
+      renderAdminTable();
+      showToast("Perincian yuran berjaya disimpan.");
+    }
+
+    // Modal Tambah Murid
+    function openAddStudentModal() {
+      document.getElementById("addStudentModal").classList.add("open");
+    }
+
+    function closeAddStudentModal() {
+      document.getElementById("addStudentModal").classList.remove("open");
+    }
+
+    function submitNewStudent(e) {
+      e.preventDefault();
+      const name = document.getElementById("newStudentName").value.trim().toUpperCase();
+      const tahun = Number(document.getElementById("newStudentTahun").value);
+      const className = document.getElementById("newStudentClass").value.trim();
+      const ic = normalizeIc(document.getElementById("newStudentIc").value);
+      const paid = Math.max(0, parseFloat(document.getElementById("newStudentPaid").value) || 0);
+
+      if (ic.length !== 12) {
+        showToast("No. MyKid / IC mesti 12 digit.");
+        return;
+      }
+
+      students.unshift({
+        id: "S" + Date.now(),
+        name,
+        tahun,
+        className,
+        ic,
+        paid,
+        excluded: [],
+        extra2XL: false,
+        note: "",
+        teacherSign: "-"
+      });
+      saveStudents();
+      closeAddStudentModal();
+      e.target.reset();
+      renderAdminTable();
+      showToast("Pelajar baharu berjaya ditambah.");
+    }
+
+    // Import / Eksport CSV & JSON
+    function exportCsv() {
+      const header = ["NAMA", "TAHUN", "KELAS", "NO_IC", "JUMLAH_A", "JUMLAH_B", "JUMLAH_KESELURUHAN", "DITERIMA", "BAKI", "CATATAN"];
+      const rows = students.map(s => {
+        const t = computeStudentTotals(s);
+        return [
+          `"${(s.name || "").replace(/"/g, '""')}"`,
+          s.tahun,
+          `"${(s.className || "").replace(/"/g, '""')}"`,
+          `"${formatIcDisplay(s.ic)}"`,
+          t.totalA.toFixed(2),
+          t.totalB.toFixed(2),
+          t.grandTotal.toFixed(2),
+          t.paid.toFixed(2),
+          t.balance.toFixed(2),
+          `"${(s.note || "").replace(/"/g, '""')}"`
+        ].join(",");
+      });
+      downloadBlob([header.join(","), ...rows].join("\n"), "rekod-yuran-kafa-2027.csv", "text/csv;charset=utf-8;");
+    }
+
+    function importCsvFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const lines = String(ev.target.result || "").split(/\r?\n/).filter(Boolean);
+        let added = 0;
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(",").map(c => c.replace(/^"|"$/g, "").trim());
+          if (cols.length >= 4) {
+            const ic = normalizeIc(cols[3]);
+            if (ic.length === 12) {
+              students.push({
+                id: "CSV" + Date.now() + i,
+                name: cols[0].toUpperCase(),
+                tahun: Number(cols[1]) || 1,
+                className: cols[2] || `Tahun ${cols[1] || 1}`,
+                ic,
+                paid: parseFloat(cols[7] || cols[4] || 0) || 0,
+                excluded: [],
+                extra2XL: false,
+                note: cols[9] || "",
+                teacherSign: "-"
+              });
+              added++;
+            }
+          }
+        }
+        saveStudents();
+        renderAdminTable();
+        showToast(`${added} rekod murid diimport.`);
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    }
+
+    function exportJsonBackup() {
+      downloadBlob(JSON.stringify(students, null, 2), "sandaran-yuran-kafa-2027.json", "application/json");
+    }
+
+    function importJsonFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (Array.isArray(data)) {
+            students = data;
+            saveStudents();
+            renderAdminTable();
+            showToast("Sandaran JSON berjaya dipulihkan.");
+          }
+        } catch (err) {
+          showToast("Fail JSON tidak sah.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    }
+
+    function downloadBlob(content, filename, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Mula
+    loadStudents();
+  </script>
+</body>
+</html>
