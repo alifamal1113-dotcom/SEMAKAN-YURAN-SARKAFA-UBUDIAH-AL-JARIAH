@@ -402,8 +402,8 @@
 
     /* Jadual Penyata */
     #teacherDashboard .table-wrap {
-      max-height: 68vh;
-      overflow-y: auto;
+      max-height: none;
+      overflow-y: visible;
     }
 
     #teacherDashboard thead th {
@@ -743,8 +743,8 @@
 
       #teacherDashboard .table-wrap {
         overflow-x: visible;
-        max-height: 68vh;
-        overflow-y: auto;
+        max-height: none;
+        overflow-y: visible;
       }
 
       #teacherDashboard thead th {
@@ -768,14 +768,14 @@
 
       #teacherDashboard th:nth-child(1) { width: 32px; }   /* SELECT */
       #teacherDashboard th:nth-child(2) { width: 32px; }   /* # */
-      #teacherDashboard th:nth-child(3) { width: 18%; }    /* NAMA PELAJAR */
+      #teacherDashboard th:nth-child(3) { width: 16%; }    /* NAMA PELAJAR */
       #teacherDashboard th:nth-child(4) { width: 86px; }   /* KELAS */
       #teacherDashboard th:nth-child(5) { width: 122px; }  /* NO. MYKID / IC */
       #teacherDashboard th:nth-child(6) { width: 102px; }  /* NO. TELEFON */
       #teacherDashboard th:nth-child(7) { width: 68px; }   /* JUMLAH */
       #teacherDashboard th:nth-child(8) { width: 86px; }   /* DITERIMA */
       #teacherDashboard th:nth-child(9) { width: 64px; }   /* BAKI */
-      #teacherDashboard th:nth-child(10) { width: 285px; } /* TINDAKAN */
+      #teacherDashboard th:nth-child(10) { width: 325px; } /* TINDAKAN */
 
       #teacherDashboard .inline-input {
         min-height: 34px !important;
@@ -941,15 +941,15 @@
             <div class="stat-val" id="stTotalB">RM 0.00</div>
           </div>
           <div class="stat-box highlight">
-            <div class="stat-label">Jumlah Keseluruhan</div>
+            <div class="stat-label">Jumlah Perlu Dibayar</div>
             <div class="stat-val" id="stGrandTotal">RM 0.00</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">Jumlah Diterima</div>
+            <div class="stat-label">Sudah Dibayar</div>
             <div class="stat-val" id="stPaid" style="color:var(--green-800);">RM 0.00</div>
           </div>
           <div class="stat-box balance">
-            <div class="stat-label">Baki Bayaran</div>
+            <div class="stat-label">Baki Tertunggak</div>
             <div class="stat-val" id="stBalance" style="color:var(--red-700);">RM 0.00</div>
           </div>
         </div>
@@ -1312,6 +1312,70 @@
       </form>
       <div style="font-size:0.82rem; font-weight:700; color:var(--slate-600); margin-bottom:8px;">Senarai Kelas &amp; Jumlah Pelajar (klik Edit untuk tukar nama kelas):</div>
       <div id="classManagerList" style="display:flex; flex-direction:column; gap:6px; max-height:46vh; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL BAYARAN & SEMAKAN YURAN MESRA PENGGUNA -->
+  <div id="payModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:560px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0; font-size:1.05rem; color:var(--green-900);" id="payModalTitle">💳 Rekod Bayaran &amp; Semakan Yuran</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closePayModal()">✕ Tutup</button>
+      </div>
+      <div id="payStudentMeta" style="font-size:0.84rem; color:var(--slate-600); margin-bottom:12px;"></div>
+
+      <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; margin-bottom:14px;">
+        <div class="stat-box">
+          <div class="stat-label">Jumlah Yuran &amp; Buku (A+B)</div>
+          <div class="stat-val" id="pmTotal">RM 0.00</div>
+        </div>
+        <div class="stat-box highlight">
+          <div class="stat-label">Sudah Dibayar</div>
+          <div class="stat-val" id="pmPaid">RM 0.00</div>
+        </div>
+        <div class="stat-box balance">
+          <div class="stat-label">Baki Tertunggak</div>
+          <div class="stat-val" id="pmBalance">RM 0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Yuran Bulanan (Feb–Dis)</div>
+          <div class="stat-val" id="pmMonthly">0/11 Bln</div>
+        </div>
+      </div>
+
+      <form onsubmit="submitPaymentModal(event)" style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:12px; padding:12px;">
+        <div style="font-weight:800; font-size:0.88rem; color:var(--green-900); margin-bottom:8px;">Tambah Bayaran Baharu</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+          <button type="button" class="chip" onclick="setPayAmountPreset(50)">+ RM 50</button>
+          <button type="button" class="chip" onclick="setPayAmountPreset(100)">+ RM 100</button>
+          <button type="button" class="chip" onclick="setPayAmountPreset(150)">+ RM 150</button>
+          <button type="button" class="chip" id="pmFullBalanceChip" onclick="setPayFullBalance()">✔ Bayar Baki Penuh</button>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+          <div>
+            <label for="pmAmountInput">Amaun Bayaran Ini (RM)</label>
+            <input type="number" id="pmAmountInput" step="0.01" min="0" placeholder="0.00" required />
+          </div>
+          <div>
+            <label for="pmMethodSelect">Kaedah Bayaran</label>
+            <select id="pmMethodSelect">
+              <option value="Tunai">Tunai</option>
+              <option value="Pindahan Online / QR">Pindahan Online / QR</option>
+              <option value="Bank In / Lain-lain">Bank In / Lain-lain</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label for="pmNoteInput">Catatan Bayaran (Pilihan)</label>
+          <input type="text" id="pmNoteInput" placeholder="Contoh: Bayaran berperingkat / resit #001" />
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">✅ Rekod Bayaran</button>
+          <button type="button" class="btn btn-gold" onclick="if(payStudentId) { closePayModal(); openMonthlyModal(payStudentId); }">📅 Bulanan</button>
+          <button type="button" class="btn btn-outline" onclick="if(payStudentId) printStudentReceipt(payStudentId)">🖨️ Print</button>
+          <button type="button" class="btn btn-outline" onclick="if(payStudentId) sendReceiptPdfWhatsApp(payStudentId)">📄 PDF WA</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -3646,7 +3710,8 @@
               ${totals.balance.toFixed(2)}
             </td>
             <td class="text-center" style="white-space:nowrap;">
-              <button type="button" class="btn btn-primary btn-sm" onclick="markFullPaid('${s.id}')" title="Tandakan Lunas">Lunas</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openPayModal('${s.id}')" title="Rekod Bayaran & Semak Yuran">💳 Bayar</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="markFullPaid('${s.id}')" title="Tandakan Lunas">Lunas</button>
               <button type="button" class="btn btn-gold btn-sm" onclick="openMonthlyModal('${s.id}')" title="Bayaran Bulanan RM30 (Feb–Dis)">📅 ${(Array.isArray(s.monthlyPaid) ? s.monthlyPaid.length : 0)}/11</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="openFeeModal('${s.id}')" title="Edit Yuran">Edit</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="printStudentReceipt('${s.id}')" title="Print Resit">🖨️</button>
@@ -4603,6 +4668,78 @@
         btn.textContent = unpaidOnlyFilter ? "🔔 Tunggakan Aktif (Tunjuk Semua)" : "🔔 Tunggakan Sahaja";
       }
       renderAdminTable();
+    }
+
+
+    // ==================== MODAL BAYARAN & SEMAKAN YURAN ====================
+    let payStudentId = null;
+
+    function openPayModal(id) {
+      const s = students.find(x => x.id === id);
+      if (!s) return;
+      payStudentId = id;
+      refreshPayModalSummary(s);
+      document.getElementById("pmAmountInput").value = "";
+      document.getElementById("pmNoteInput").value = "";
+      document.getElementById("payModal").classList.add("open");
+    }
+
+    function refreshPayModalSummary(s) {
+      const t = computeStudentTotals(s);
+      const paidMonths = Array.isArray(s.monthlyPaid) ? s.monthlyPaid.length : 0;
+      document.getElementById("payModalTitle").textContent = `💳 ${s.name}`;
+      document.getElementById("payStudentMeta").innerHTML =
+        `Kelas: <strong>${escapeHtml(s.className)}</strong> &bull; No. IC: <strong>${formatIcDisplay(s.ic)}</strong> &bull; Tel: <strong>${escapeHtml(s.phone || "-")}</strong>`;
+      document.getElementById("pmTotal").textContent = formatMoney(t.grandTotal);
+      document.getElementById("pmPaid").textContent = formatMoney(t.paid);
+      document.getElementById("pmBalance").textContent = formatMoney(t.balance);
+      document.getElementById("pmMonthly").textContent = `${paidMonths}/11 Bln (RM ${(paidMonths * 30).toFixed(2)})`;
+      const fullChip = document.getElementById("pmFullBalanceChip");
+      if (fullChip) fullChip.textContent = `✔ Bayar Baki Penuh (RM ${t.balance.toFixed(2)})`;
+    }
+
+    function closePayModal() {
+      document.getElementById("payModal").classList.remove("open");
+      payStudentId = null;
+    }
+
+    function setPayAmountPreset(amt) {
+      const inp = document.getElementById("pmAmountInput");
+      const cur = parseFloat(inp.value) || 0;
+      inp.value = (cur + amt).toFixed(2);
+    }
+
+    function setPayFullBalance() {
+      const s = students.find(x => x.id === payStudentId);
+      if (!s) return;
+      const t = computeStudentTotals(s);
+      document.getElementById("pmAmountInput").value = t.balance.toFixed(2);
+    }
+
+    function submitPaymentModal(e) {
+      e.preventDefault();
+      const s = students.find(x => x.id === payStudentId);
+      if (!s) return;
+      const addAmt = Math.max(0, parseFloat(document.getElementById("pmAmountInput").value) || 0);
+      if (addAmt <= 0) {
+        showToast("Sila masukkan amaun bayaran lebih daripada RM 0.00.");
+        return;
+      }
+      const method = document.getElementById("pmMethodSelect").value;
+      const extraNote = document.getElementById("pmNoteInput").value.trim();
+      const today = new Date().toLocaleDateString("ms-MY");
+
+      s.paid = Number(((Number(s.paid) || 0) + addAmt).toFixed(2));
+      const logPart = `Bayar RM ${addAmt.toFixed(2)} (${method}, ${today})${extraNote ? " - " + extraNote : ""}`;
+      s.note = s.note ? `${s.note} | ${logPart}` : logPart;
+
+      saveStudents();
+      enqueueDelta("upsert", s);
+      refreshPayModalSummary(s);
+      renderAdminTable();
+      document.getElementById("pmAmountInput").value = "";
+      document.getElementById("pmNoteInput").value = "";
+      showToast(`Bayaran RM ${addAmt.toFixed(2)} untuk ${s.name} berjaya direkod.`);
     }
 
     // Mula
