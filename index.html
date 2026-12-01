@@ -401,6 +401,17 @@
     }
 
     /* Jadual Penyata */
+    #teacherDashboard .table-wrap {
+      max-height: 68vh;
+      overflow-y: auto;
+    }
+
+    #teacherDashboard thead th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -732,6 +743,14 @@
 
       #teacherDashboard .table-wrap {
         overflow-x: visible;
+        max-height: 68vh;
+        overflow-y: auto;
+      }
+
+      #teacherDashboard thead th {
+        position: sticky;
+        top: 0;
+        z-index: 5;
       }
 
       #teacherDashboard table {
@@ -749,14 +768,14 @@
 
       #teacherDashboard th:nth-child(1) { width: 32px; }   /* SELECT */
       #teacherDashboard th:nth-child(2) { width: 32px; }   /* # */
-      #teacherDashboard th:nth-child(3) { width: 20%; }    /* NAMA PELAJAR */
+      #teacherDashboard th:nth-child(3) { width: 18%; }    /* NAMA PELAJAR */
       #teacherDashboard th:nth-child(4) { width: 86px; }   /* KELAS */
       #teacherDashboard th:nth-child(5) { width: 122px; }  /* NO. MYKID / IC */
       #teacherDashboard th:nth-child(6) { width: 102px; }  /* NO. TELEFON */
       #teacherDashboard th:nth-child(7) { width: 68px; }   /* JUMLAH */
       #teacherDashboard th:nth-child(8) { width: 86px; }   /* DITERIMA */
       #teacherDashboard th:nth-child(9) { width: 64px; }   /* BAKI */
-      #teacherDashboard th:nth-child(10) { width: 220px; } /* TINDAKAN */
+      #teacherDashboard th:nth-child(10) { width: 285px; } /* TINDAKAN */
 
       #teacherDashboard .inline-input {
         min-height: 34px !important;
@@ -964,8 +983,8 @@
         </div>
 
         <div class="statement-actions no-print">
-          <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Cetak / PDF</button>
-          <button type="button" class="btn btn-gold" onclick="shareStatement()">📲 Kongsi Status</button>
+          <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Print Resit</button>
+          <button type="button" class="btn btn-gold" onclick="if(currentDisplayedStudent) sendReceiptPdfWhatsApp(currentDisplayedStudent.id)">📄 PDF &amp; WhatsApp</button>
           <a href="https://wa.me/60148229441" target="_blank" rel="noopener" class="btn btn-outline">💬 WhatsApp Sekolah</a>
           <button type="button" class="btn btn-outline" onclick="clearSearch()">🔄 Semak Lain</button>
         </div>
@@ -1004,16 +1023,18 @@
             </div>
           </div>
 
-          <!-- Butang Kelas -->
-          <div class="class-pills" id="classFilterBar">
-            <button type="button" class="class-btn active" data-tahun="ALL" onclick="selectClassFilter('ALL', this)">Semua Kelas</button>
-            <button type="button" class="class-btn" data-tahun="1" onclick="selectClassFilter(1, this)">Tahun 1</button>
-            <button type="button" class="class-btn" data-tahun="2" onclick="selectClassFilter(2, this)">Tahun 2</button>
-            <button type="button" class="class-btn" data-tahun="3" onclick="selectClassFilter(3, this)">Tahun 3</button>
-            <button type="button" class="class-btn" data-tahun="4" onclick="selectClassFilter(4, this)">Tahun 4</button>
-            <button type="button" class="class-btn" data-tahun="5" onclick="selectClassFilter(5, this)">Tahun 5</button>
-            <button type="button" class="class-btn" data-tahun="6" onclick="selectClassFilter(6, this)">Tahun 6</button>
+          <!-- Butang Kelas & Jumlah Pelajar Ringkas -->
+          <div class="class-pills" id="classFilterBar" style="margin-bottom:8px;">
+            <button type="button" class="class-btn active" data-tahun="ALL" onclick="selectClassFilter('ALL', this)">Semua Kelas (0)</button>
+            <button type="button" class="class-btn" data-tahun="1" onclick="selectClassFilter(1, this)">Tahun 1 (0)</button>
+            <button type="button" class="class-btn" data-tahun="2" onclick="selectClassFilter(2, this)">Tahun 2 (0)</button>
+            <button type="button" class="class-btn" data-tahun="3" onclick="selectClassFilter(3, this)">Tahun 3 (0)</button>
+            <button type="button" class="class-btn" data-tahun="4" onclick="selectClassFilter(4, this)">Tahun 4 (0)</button>
+            <button type="button" class="class-btn" data-tahun="5" onclick="selectClassFilter(5, this)">Tahun 5 (0)</button>
+            <button type="button" class="class-btn" data-tahun="6" onclick="selectClassFilter(6, this)">Tahun 6 (0)</button>
+            <button type="button" class="btn btn-outline btn-sm" style="border-radius:999px; white-space:nowrap;" onclick="openClassManagerModal()">➕ Urus / Tambah Kelas</button>
           </div>
+          <div id="studentSummaryBar" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:12px; padding:7px 12px; background:var(--slate-50); border:1px solid var(--slate-200); border-radius:10px; font-size:0.8rem; color:var(--slate-700);"></div>
 
           <!-- Carian & Tindakan Pukal -->
           <div style="display:grid; grid-template-columns: 1fr auto; gap:8px; margin-bottom:12px;">
@@ -1027,6 +1048,7 @@
           </div>
 
           <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;">
+            <button type="button" class="btn btn-outline btn-sm" id="unpaidFilterBtn" onclick="toggleUnpaidOnly(this)">🔔 Tunggakan Sahaja</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('csvFileInput').click()">📥 Import CSV</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="exportCsv()">📤 Eksport CSV</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="exportJsonBackup()">💾 Sandaran JSON</button>
@@ -1068,10 +1090,6 @@
 
           <div class="pagination-bar">
             <span id="adminPageInfo">Menunjukkan 0 rekod</span>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="btn btn-outline btn-sm" id="prevPageBtn" onclick="changeAdminPage(-1)">◀ Sebelum</button>
-              <button type="button" class="btn btn-outline btn-sm" id="nextPageBtn" onclick="changeAdminPage(1)">Seterus ▶</button>
-            </div>
           </div>
         </div>
       </div>
@@ -1267,6 +1285,36 @@
     </div>
   </div>
 
+  <!-- MODAL URUS, TAMBAH & EDIT KELAS -->
+  <div id="classManagerModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:540px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0; font-size:1.05rem; color:var(--green-900);">🏫 Urus, Tambah &amp; Edit Kelas</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeClassManagerModal()">✕ Tutup</button>
+      </div>
+      <form onsubmit="addNewClassItem(event)" style="display:grid; grid-template-columns:110px 1fr auto; gap:8px; margin-bottom:14px; align-items:end;">
+        <div>
+          <label for="cmTahun">Tahun</label>
+          <select id="cmTahun" style="min-height:42px; padding:8px;">
+            <option value="1">Tahun 1</option>
+            <option value="2">Tahun 2</option>
+            <option value="3">Tahun 3</option>
+            <option value="4">Tahun 4</option>
+            <option value="5">Tahun 5</option>
+            <option value="6">Tahun 6</option>
+          </select>
+        </div>
+        <div>
+          <label for="cmClassName">Nama Kelas Baharu</label>
+          <input type="text" id="cmClassName" placeholder="Contoh: 1 IKHLAS / 2 AMANAH" style="min-height:42px; padding:8px 10px;" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="min-height:42px; padding:8px 14px;">+ Tambah</button>
+      </form>
+      <div style="font-size:0.82rem; font-weight:700; color:var(--slate-600); margin-bottom:8px;">Senarai Kelas &amp; Jumlah Pelajar (klik Edit untuk tukar nama kelas):</div>
+      <div id="classManagerList" style="display:flex; flex-direction:column; gap:6px; max-height:46vh; overflow-y:auto;"></div>
+    </div>
+  </div>
+
   <!-- MODAL SEGERAK SERVER (ANTI-SESAK / MULTI-PENGGUNA) -->
   <div id="syncModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
@@ -1344,6 +1392,7 @@
     const DEFAULT_SETTINGS = {
       sesiYear: "2027",
       ketuaGuru: "USTAZAH ASANAH BINTI MOHAMED RASHID",
+      customClasses: [],
       classTeachers: {
         1: "NORHAYATI BINTI MOHD AYUB",
         2: "HUSNAL HUDA BINTI MUHAMMAD ZIN",
@@ -1365,6 +1414,7 @@
           schoolSettings = {
             sesiYear: parsed.sesiYear || DEFAULT_SETTINGS.sesiYear,
             ketuaGuru: parsed.ketuaGuru || DEFAULT_SETTINGS.ketuaGuru,
+            customClasses: Array.isArray(parsed.customClasses) ? parsed.customClasses : [],
             classTeachers: { ...DEFAULT_SETTINGS.classTeachers, ...(parsed.classTeachers || {}) }
           };
         }
@@ -3016,6 +3066,7 @@
     let students = [];
     let icIndexMap = new Map();
     let currentClassFilter = "ALL";
+    let unpaidOnlyFilter = false;
     let adminSearchQuery = "";
     let adminPage = 1;
     let isTeacherUnlocked = false;
@@ -3415,6 +3466,10 @@
         if (currentClassFilter !== "ALL" && Number(s.tahun) !== Number(currentClassFilter)) {
           return false;
         }
+        if (unpaidOnlyFilter) {
+          const t = computeStudentTotals(s);
+          if (t.balance <= 0) return false;
+        }
         if (adminSearchQuery) {
           const hay = `${s.name} ${s.className} ${s.ic} ${formatIcDisplay(s.ic)} ${s.phone || ""}`.toLowerCase();
           if (!hay.includes(adminSearchQuery)) return false;
@@ -3423,13 +3478,132 @@
       });
     }
 
-    function renderAdminTable() {
-      const filtered = getFilteredStudents();
-      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-      if (adminPage > totalPages) adminPage = totalPages;
 
-      const startIdx = (adminPage - 1) * PAGE_SIZE;
-      const slice = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+    // ==================== JUMLAH PELAJAR & PENGURUSAN KELAS ====================
+    function getAllKnownClasses() {
+      const map = new Map();
+      (schoolSettings.customClasses || []).forEach(c => {
+        if (c && c.name) map.set(c.name.toUpperCase(), { tahun: Number(c.tahun) || 1, name: c.name.toUpperCase(), count: 0 });
+      });
+      students.forEach(s => {
+        const cname = (s.className || `Tahun ${s.tahun || 1}`).trim().toUpperCase();
+        if (!map.has(cname)) {
+          map.set(cname, { tahun: Number(s.tahun) || 1, name: cname, count: 0 });
+        }
+        map.get(cname).count += 1;
+      });
+      return Array.from(map.values()).sort((a, b) => a.tahun - b.tahun || a.name.localeCompare(b.name));
+    }
+
+    function updateStudentCountsUI() {
+      const totalAll = students.length;
+      const yearCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+      students.forEach(s => {
+        const y = Number(s.tahun);
+        if (yearCounts[y] !== undefined) yearCounts[y]++;
+      });
+
+      document.querySelectorAll("#classFilterBar .class-btn").forEach(btn => {
+        const val = btn.getAttribute("data-tahun");
+        if (val === "ALL") btn.textContent = `Semua Kelas (${totalAll})`;
+        else btn.textContent = `Tahun ${val} (${yearCounts[Number(val)] || 0})`;
+      });
+
+      const bar = document.getElementById("studentSummaryBar");
+      if (bar) {
+        const classes = getAllKnownClasses();
+        const chips = classes.map(c =>
+          `<button type="button" onclick="selectClassFilter(${c.tahun}, document.querySelector('#classFilterBar .class-btn[data-tahun=\'${c.tahun}\']'))" style="border:1px solid var(--slate-300); background:#fff; border-radius:999px; padding:2px 9px; font-size:0.76rem; font-weight:700; color:var(--slate-700); cursor:pointer;">${escapeHtml(c.name)}: <strong>${c.count}</strong></button>`
+        ).join("");
+        bar.innerHTML = `<strong style="color:var(--green-900); white-space:nowrap;">👥 Jumlah Semua: ${totalAll} orang</strong> <span style="color:var(--slate-300);">|</span> ${chips}`;
+      }
+    }
+
+    function openClassManagerModal() {
+      renderClassManagerList();
+      document.getElementById("classManagerModal").classList.add("open");
+    }
+
+    function closeClassManagerModal() {
+      document.getElementById("classManagerModal").classList.remove("open");
+    }
+
+    function renderClassManagerList() {
+      const list = document.getElementById("classManagerList");
+      if (!list) return;
+      const classes = getAllKnownClasses();
+      if (classes.length === 0) {
+        list.innerHTML = `<div style="color:var(--slate-500); font-size:0.84rem;">Tiada kelas ditemui.</div>`;
+        return;
+      }
+      list.innerHTML = classes.map(c => `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; border:1px solid var(--slate-200); border-radius:10px; background:var(--slate-50);">
+          <div>
+            <strong style="font-size:0.88rem; color:var(--slate-900);">${escapeHtml(c.name)}</strong>
+            <span style="font-size:0.78rem; color:var(--slate-600); margin-left:6px;">(Tahun ${c.tahun} • <strong>${c.count} murid</strong>)</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-primary btn-sm" style="min-height:32px; padding:4px 9px;" onclick="closeClassManagerModal(); openAddStudentModal(${c.tahun}, '${escapeHtml(c.name)}')">+ Murid</button>
+            <button type="button" class="btn btn-outline btn-sm" style="min-height:32px; padding:4px 9px;" onclick="renameClassItem('${escapeHtml(c.name)}', ${c.tahun})">✏️ Edit</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addNewClassItem(e) {
+      e.preventDefault();
+      const tahun = Number(document.getElementById("cmTahun").value) || 1;
+      const name = document.getElementById("cmClassName").value.trim().toUpperCase();
+      if (!name) return;
+      if (!Array.isArray(schoolSettings.customClasses)) schoolSettings.customClasses = [];
+      if (!schoolSettings.customClasses.some(c => c.name.toUpperCase() === name)) {
+        schoolSettings.customClasses.push({ tahun, name });
+        try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(schoolSettings)); } catch (err) {}
+      }
+      document.getElementById("cmClassName").value = "";
+      renderClassManagerList();
+      updateStudentCountsUI();
+      showToast(`Kelas ${name} ditambah.`);
+    }
+
+    function renameClassItem(oldName, oldTahun) {
+      const newNameRaw = prompt(`Tukar nama kelas "${oldName}" kepada:`, oldName);
+      if (newNameRaw === null) return;
+      const newName = newNameRaw.trim().toUpperCase();
+      if (!newName || newName === oldName) return;
+
+      const mYr = newName.match(/^([1-6])\b/);
+      const newTahun = mYr ? Number(mYr[1]) : oldTahun;
+
+      const updated = [];
+      students.forEach(s => {
+        if ((s.className || "").trim().toUpperCase() === oldName) {
+          s.className = newName;
+          s.tahun = newTahun;
+          s.teacherSign = CLASS_TEACHERS[newTahun] || s.teacherSign;
+          updated.push(s);
+        }
+      });
+
+      if (Array.isArray(schoolSettings.customClasses)) {
+        schoolSettings.customClasses = schoolSettings.customClasses.map(c =>
+          c.name.toUpperCase() === oldName ? { tahun: newTahun, name: newName } : c
+        );
+        try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(schoolSettings)); } catch (err) {}
+      }
+
+      saveStudents();
+      updated.forEach(s => enqueueDelta("upsert", s));
+      renderClassManagerList();
+      renderAdminTable();
+      showToast(`Kelas ${oldName} ditukar kepada ${newName} (${updated.length} murid).`);
+    }
+
+    function renderAdminTable() {
+      updateStudentCountsUI();
+      const filtered = getFilteredStudents();
+      const startIdx = 0;
+      const slice = filtered;
 
       let html = "";
       slice.forEach((s, idx) => {
@@ -3472,10 +3646,13 @@
               ${totals.balance.toFixed(2)}
             </td>
             <td class="text-center" style="white-space:nowrap;">
-              <button type="button" class="btn btn-primary btn-sm" onclick="markFullPaid('${s.id}')">Lunas</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="markFullPaid('${s.id}')" title="Tandakan Lunas">Lunas</button>
               <button type="button" class="btn btn-gold btn-sm" onclick="openMonthlyModal('${s.id}')" title="Bayaran Bulanan RM30 (Feb–Dis)">📅 ${(Array.isArray(s.monthlyPaid) ? s.monthlyPaid.length : 0)}/11</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="openFeeModal('${s.id}')">Edit Yuran</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')">🗑️</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openFeeModal('${s.id}')" title="Edit Yuran">Edit</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="printStudentReceipt('${s.id}')" title="Print Resit">🖨️</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="sendReceiptPdfWhatsApp('${s.id}')" title="Jana PDF Resit & Hantar WhatsApp Ibu Bapa">📄</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="sendArrearsReminderWhatsApp('${s.id}')" title="Hantar Peringatan Tunggakan Yuran ke WhatsApp">🔔</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')" title="Padam Murid">🗑️</button>
             </td>
           </tr>
         `;
@@ -3503,9 +3680,7 @@
       }
       updateBulkBar(slice);
       document.getElementById("adminPageInfo").textContent =
-        `Menunjukkan ${slice.length} daripada ${filtered.length} rekod (Halaman ${adminPage}/${totalPages})`;
-      document.getElementById("prevPageBtn").disabled = adminPage <= 1;
-      document.getElementById("nextPageBtn").disabled = adminPage >= totalPages;
+        `Menunjukkan semua ${filtered.length} daripada ${students.length} rekod (skrol untuk lihat semua)`;
     }
 
     function changeAdminPage(delta) {
@@ -3667,7 +3842,12 @@
     }
 
     // Modal Tambah Murid
-    function openAddStudentModal() {
+    function openAddStudentModal(presetTahun, presetClassName) {
+      const thnSel = document.getElementById("newStudentTahun");
+      const clsInp = document.getElementById("newStudentClass");
+      const targetThn = presetTahun || (currentClassFilter !== "ALL" ? Number(currentClassFilter) : 2);
+      if (thnSel) thnSel.value = String(targetThn);
+      if (clsInp) clsInp.value = presetClassName || `${targetThn} TAQWA`;
       document.getElementById("addStudentModal").classList.add("open");
     }
 
@@ -4086,9 +4266,7 @@
     }
 
     function toggleSelectAllVisible(checked) {
-      const filtered = getFilteredStudents();
-      const startIdx = (adminPage - 1) * PAGE_SIZE;
-      const slice = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+      const slice = getFilteredStudents();
       slice.forEach(s => {
         if (checked) selectedStudentIds.add(s.id);
         else selectedStudentIds.delete(s.id);
@@ -4234,6 +4412,198 @@
       scrollSaveTimer = setTimeout(saveUiState, 150);
     }, { passive: true });
     window.addEventListener("beforeunload", saveUiState);
+
+
+    // ==================== PDF RESIT, PRINT & WHATSAPP PERINGATAN ====================
+    function formatMalaysiaWaPhone(raw) {
+      let d = String(raw || "").replace(/\D/g, "");
+      if (!d) return "";
+      if (d.startsWith("0")) d = "60" + d.slice(1);
+      else if (!d.startsWith("60")) d = "60" + d;
+      return d;
+    }
+
+    function pdfEscapeText(str) {
+      return String(str || "")
+        .replace(/[^\x20-\x7E]/g, " ")
+        .replace(/\\/g, "\\\\")
+        .replace(/\(/g, "\\(")
+        .replace(/\)/g, "\\)");
+    }
+
+    function buildReceiptPdfBlob(student) {
+      const thn = Number(student.tahun) || 2;
+      const t = computeStudentTotals(student);
+      const yr = schoolSettings.sesiYear || "2027";
+      const kg = schoolSettings.ketuaGuru || "USTAZAH ASANAH BINTI MOHAMED RASHID";
+      const gk = (student.teacherSign && student.teacherSign !== "-") ? student.teacherSign : (CLASS_TEACHERS[thn] || "-");
+      const paidMonths = Array.isArray(student.monthlyPaid) ? student.monthlyPaid : [];
+      const statusText = (t.balance <= 0 && t.grandTotal > 0) ? "LUNAS / SELESAI" : (t.paid > 0 ? "BAYARAN SEBAHAGIAN" : "BELUM BAYAR");
+      const todayStr = new Date().toLocaleDateString("ms-MY");
+      const receiptNo = `RES-UBD-${yr}-${String(student.id || "0").replace(/[^A-Z0-9]/gi, "")}`;
+
+      const lines = [
+        { text: "SAR KAFA UBUDIAH AL JARIAH (CYQ4009)", size: 14, bold: true },
+        { text: "LORONG KARYAWAN 20, TAMAN GURU, 25150 KUANTAN, PAHANG", size: 9, bold: false },
+        { text: `RESIT RASMI PEMBAYARAN YURAN & BUKU SESI ${yr}`, size: 12, bold: true },
+        { text: "------------------------------------------------------------------------", size: 10, bold: false },
+        { text: `No. Resit   : ${receiptNo}        Tarikh: ${todayStr}`, size: 10, bold: false },
+        { text: `Nama Murid  : ${student.name}`, size: 10, bold: true },
+        { text: `Kelas       : ${student.className} (Tahun ${thn})`, size: 10, bold: false },
+        { text: `No. MyKid/IC: ${formatIcDisplay(student.ic)}`, size: 10, bold: false },
+        { text: `No. Telefon : ${student.phone || "-"}`, size: 10, bold: false },
+        { text: `Guru Kelas  : ${gk}`, size: 10, bold: false },
+        { text: "------------------------------------------------------------------------", size: 10, bold: false },
+        { text: `Jumlah Bahagian A (Yuran Pendaftaran & Tahunan) : RM ${t.totalA.toFixed(2)}`, size: 10, bold: false },
+        { text: `Jumlah Bahagian B (Buku Teks & Kelengkapan)     : RM ${t.totalB.toFixed(2)}`, size: 10, bold: false },
+        { text: `JUMLAH KESELURUHAN (A + B)                      : RM ${t.grandTotal.toFixed(2)}`, size: 11, bold: true },
+        { text: `JUMLAH DITERIMA                                 : RM ${t.paid.toFixed(2)}`, size: 11, bold: true },
+        { text: `BAKI TUNGGAKAN (A + B)                          : RM ${t.balance.toFixed(2)}`, size: 11, bold: true },
+        { text: `Status Bayaran                                  : ${statusText}`, size: 10, bold: true },
+        { text: "------------------------------------------------------------------------", size: 10, bold: false },
+        { text: `Yuran Bulanan (Feb-Dis, RM30/bln): ${paidMonths.length}/11 Bulan (RM ${(paidMonths.length * 30).toFixed(2)})`, size: 10, bold: false },
+        { text: `Bulan Dibayar: ${paidMonths.length ? paidMonths.join(", ") : "Tiada"}`, size: 9, bold: false },
+        { text: `Catatan: ${student.note || "-"}`, size: 9, bold: false },
+        { text: "------------------------------------------------------------------------", size: 10, bold: false },
+        { text: `Disahkan oleh Ketua Guru: ${kg}`, size: 9, bold: false },
+        { text: "Resit ini dijana secara digital oleh Sistem Yuran SAR KAFA Ubudiah.", size: 8, bold: false }
+      ];
+
+      let stream = "BT\n";
+      let y = 785;
+      for (const ln of lines) {
+        const font = ln.bold ? "/F2" : "/F1";
+        stream += `${font} ${ln.size} Tf\n1 0 0 1 48 ${y} Tm\n(${pdfEscapeText(ln.text)}) Tj\n`;
+        y -= (ln.size >= 12 ? 20 : 16);
+      }
+      stream += "ET";
+
+      const objs = [
+        "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+        "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
+        "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>\nendobj\n",
+        `4 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj\n`,
+        "5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>\nendobj\n",
+        "6 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>\nendobj\n"
+      ];
+
+      let pdf = "%PDF-1.4\n";
+      const offsets = [0];
+      for (const o of objs) {
+        offsets.push(pdf.length);
+        pdf += o;
+      }
+      const xrefPos = pdf.length;
+      pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+      for (let i = 1; i < offsets.length; i++) {
+        pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+      }
+      pdf += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+      return new Blob([pdf], { type: "application/pdf" });
+    }
+
+    async function sendReceiptPdfWhatsApp(id) {
+      const s = students.find(x => x.id === id);
+      if (!s) return;
+      const t = computeStudentTotals(s);
+      const yr = schoolSettings.sesiYear || "2027";
+      const pdfBlob = buildReceiptPdfBlob(s);
+      const safeName = (s.name || "MURID").replace(/[^A-Z0-9]+/gi, "_").slice(0, 32);
+      const filename = `Resit_Yuran_${safeName}_${yr}.pdf`;
+
+      // Cuba kongsi fail PDF terus melalui Web Share API (telefon/tablet -> WhatsApp)
+      try {
+        const file = new File([pdfBlob], filename, { type: "application/pdf" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: `Resit Yuran KAFA ${yr} - ${s.name}`,
+            text: `Assalamualaikum. Berikut adalah Resit Yuran SAR KAFA Ubudiah Al Jariah Sesi ${yr} bagi ${s.name} (${s.className}).`,
+            files: [file]
+          });
+          return;
+        }
+      } catch (e) {}
+
+      // Komputer / Pelayar Desktop: Muat turun PDF + Buka WhatsApp ibu bapa
+      const url = URL.createObjectURL(pdfBlob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+      const waPhone = formatMalaysiaWaPhone(s.phone);
+      const paidMonths = Array.isArray(s.monthlyPaid) ? s.monthlyPaid : [];
+      const msg =
+        `Assalamualaikum wbt.\n` +
+        `*RESIT YURAN SAR KAFA UBUDIAH AL JARIAH (SESI ${yr})*\n\n` +
+        `Nama Murid: *${s.name}*\n` +
+        `Kelas: ${s.className}\n` +
+        `Jumlah Keseluruhan: RM ${t.grandTotal.toFixed(2)}\n` +
+        `Jumlah Diterima: RM ${t.paid.toFixed(2)}\n` +
+        `Baki: RM ${t.balance.toFixed(2)}\n` +
+        `Yuran Bulanan (Feb–Dis): ${paidMonths.length}/11 bulan\n\n` +
+        `_(Fail PDF resit rasmi telah dimuat turun untuk dilampirkan di sini.)_`;
+
+      const waUrl = waPhone
+        ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank", "noopener");
+      showToast("PDF resit dimuat turun & WhatsApp ibu bapa dibuka.");
+    }
+
+    function printStudentReceipt(id) {
+      const s = students.find(x => x.id === id);
+      if (!s) return;
+      renderStudentStatement(s);
+      document.getElementById("statementCard").classList.remove("hidden");
+      document.getElementById("parentSection").classList.remove("hidden");
+      setTimeout(() => {
+        window.print();
+        if (activeTabName === "admin") {
+          document.getElementById("parentSection").classList.add("hidden");
+        }
+      }, 150);
+    }
+
+    function sendArrearsReminderWhatsApp(id) {
+      const s = students.find(x => x.id === id);
+      if (!s) return;
+      const t = computeStudentTotals(s);
+      const yr = schoolSettings.sesiYear || "2027";
+      const thn = Number(s.tahun) || 2;
+      const gk = (s.teacherSign && s.teacherSign !== "-") ? s.teacherSign : (CLASS_TEACHERS[thn] || "-");
+      const paidMonths = new Set(Array.isArray(s.monthlyPaid) ? s.monthlyPaid : []);
+      const unpaidMonths = MONTHS_2027.filter(m => !paidMonths.has(m.code)).map(m => m.code);
+      const waPhone = formatMalaysiaWaPhone(s.phone);
+
+      const msg =
+        `Assalamualaikum wbt. Tuan/Puan,\n\n` +
+        `*PERINGATAN BAYARAN TUNGGAKAN YURAN SAR KAFA UBUDIAH AL JARIAH (SESI ${yr})*\n\n` +
+        `Nama Murid: *${s.name}*\n` +
+        `Kelas: ${s.className}\n` +
+        `Jumlah Yuran & Buku (A+B): RM ${t.grandTotal.toFixed(2)}\n` +
+        `Telah Dibayar: RM ${t.paid.toFixed(2)}\n` +
+        `*Baki Tunggakan (A+B): RM ${t.balance.toFixed(2)}*\n` +
+        (unpaidMonths.length > 0 ? `Yuran Bulanan Belum Dijelaskan (RM30/bln): ${unpaidMonths.join(", ")}\n` : "") +
+        `\nMohon kerjasama pihak Tuan/Puan untuk menjelaskan tunggakan tersebut kepada Guru Kelas (${gk}) atau pihak sekolah. Terima kasih.`;
+
+      const waUrl = waPhone
+        ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank", "noopener");
+      showToast(`Membuka WhatsApp peringatan tunggakan untuk ${s.name}.`);
+    }
+
+    function toggleUnpaidOnly(btn) {
+      unpaidOnlyFilter = !unpaidOnlyFilter;
+      if (btn) {
+        btn.classList.toggle("btn-danger", unpaidOnlyFilter);
+        btn.classList.toggle("btn-outline", !unpaidOnlyFilter);
+        btn.textContent = unpaidOnlyFilter ? "🔔 Tunggakan Aktif (Tunjuk Semua)" : "🔔 Tunggakan Sahaja";
+      }
+      renderAdminTable();
+    }
 
     // Mula
     loadSettings();
