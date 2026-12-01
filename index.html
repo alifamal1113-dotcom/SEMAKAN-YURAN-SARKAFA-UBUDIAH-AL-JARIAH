@@ -1153,7 +1153,7 @@
       { id: "B14", sec: "B", bil: 14, name: "BUKU SKOR AKHYAR UPKK (1 SET)", prices: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 39.00, 6: 0 }, note: "" }
     ];
 
-    const STORAGE_KEY = "kafa_ubudiah_students_2027_v4";
+    const STORAGE_KEY = "kafa_ubudiah_students_2027_v5";
     const PASS_KEY = "kafa_ubudiah_teacher_pass_v2";
     const PAGE_SIZE = 25;
 
@@ -3613,11 +3613,12 @@
         const res = await fetchWithTimeout(`${url}?action=list&_t=${Math.floor(Date.now() / 15000)}`);
         if (!res.ok) throw new Error("HTTP " + res.status);
         const json = await res.json();
-        if (json && Array.isArray(json.students) && json.students.length > 0) {
+        const validSrv = (json && Array.isArray(json.students)) ? json.students.filter(s => s && s.name && !/^\d{12}$/.test(String(s.name).trim())) : [];
+        if (validSrv.length >= 10 || (json && json.schemaVersion >= 2 && validSrv.length > 0)) {
           // Gabungkan rekod yang belum selesai dalam baris gilir supaya perubahan tempatan tidak hilang
           const pendingIds = new Set(getSyncQueue().map(x => x.id));
           const localMap = new Map(students.map(s => [s.id, s]));
-          const merged = json.students.map(srv => (pendingIds.has(srv.id) && localMap.has(srv.id)) ? localMap.get(srv.id) : srv);
+          const merged = validSrv.map(srv => (pendingIds.has(srv.id) && localMap.has(srv.id)) ? localMap.get(srv.id) : srv);
           students = merged;
           saveStudents(true);
           if (isTeacherUnlocked) renderAdminTable();
@@ -3686,9 +3687,7 @@
       closeSyncModal();
       updateSyncStatusPill();
       if (url) {
-        pullFromServer(true);
-        flushSyncQueue();
-        showToast("Segerak server diaktifkan.");
+        pushAllToServer().then(() => flushSyncQueue());
       } else {
         showToast("Mod lokal pantas diaktifkan.");
       }
