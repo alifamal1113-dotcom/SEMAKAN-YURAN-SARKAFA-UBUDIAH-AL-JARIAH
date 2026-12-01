@@ -705,6 +705,71 @@
         display: inline !important;
       }
     }
+
+    /* Paparan Penuh Komputer / Laptop (Tiada Scroll Mendatar) */
+    @media (min-width: 1024px) {
+      .header-inner,
+      .container {
+        max-width: min(1480px, 96vw);
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .school-header {
+        padding: 12px 20px 16px;
+      }
+
+      .crest-wrap {
+        width: 76px;
+        height: 76px;
+      }
+
+      .main-banner-title {
+        margin-top: 6px;
+        padding: 8px 14px;
+        font-size: 1.45rem;
+      }
+
+      #teacherDashboard .table-wrap {
+        overflow-x: visible;
+      }
+
+      #teacherDashboard table {
+        width: 100%;
+        table-layout: fixed;
+        font-size: 0.8rem;
+      }
+
+      #teacherDashboard th,
+      #teacherDashboard td {
+        padding: 6px 6px;
+        min-width: 0 !important;
+        width: auto;
+      }
+
+      #teacherDashboard th:nth-child(1) { width: 34px; }   /* # */
+      #teacherDashboard th:nth-child(2) { width: 24%; }    /* NAMA PELAJAR */
+      #teacherDashboard th:nth-child(3) { width: 88px; }   /* KELAS */
+      #teacherDashboard th:nth-child(4) { width: 128px; }  /* NO. MYKID / IC */
+      #teacherDashboard th:nth-child(5) { width: 108px; }  /* NO. TELEFON */
+      #teacherDashboard th:nth-child(6) { width: 72px; }   /* JUMLAH */
+      #teacherDashboard th:nth-child(7) { width: 92px; }   /* DITERIMA */
+      #teacherDashboard th:nth-child(8) { width: 68px; }   /* BAKI */
+      #teacherDashboard th:nth-child(9) { width: 175px; }  /* TINDAKAN */
+
+      #teacherDashboard .inline-input {
+        min-height: 34px !important;
+        padding: 4px 6px !important;
+        font-size: 13px !important;
+        border-width: 1.5px;
+      }
+
+      #teacherDashboard td .btn-sm {
+        min-height: 32px;
+        padding: 4px 8px;
+        font-size: 0.76rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -714,26 +779,8 @@
   <!-- HEADER RASMI SEKOLAH -->
   <header class="school-header">
     <div class="header-inner">
-      <div class="crest-wrap" aria-hidden="true">
-        <svg viewBox="0 0 200 200" width="100%" height="100%">
-          <circle cx="100" cy="100" r="97" fill="#1e5631" />
-          <circle cx="100" cy="94" r="84" fill="#facc15" />
-          <path id="jawiArc" d="M 27,98 A 73,73 0 1,1 173,98" fill="none" />
-          <text font-size="11.2" font-weight="bold" fill="#991b1b" font-family="Traditional Arabic, Amiri, serif">
-            <textPath href="#jawiArc" startOffset="50%" text-anchor="middle">
-              سكوله اكام رعية العبودية الجارية تامن كورو كوانتن فهغ دار المعمور
-            </textPath>
-          </text>
-          <!-- Kaligrafi Alif Lam Lam Ha & 'Ain Ba Wau Dal -->
-          <g fill="#111827">
-            <rect x="91" y="34" width="7" height="72" rx="1.5" />
-            <rect x="103" y="34" width="7" height="72" rx="1.5" />
-            <path d="M74 86 Q82 78 91 86 L91 106 L74 106 Z" />
-            <path d="M110 86 Q119 78 127 86 L127 106 L110 106 Z" />
-            <path d="M56 122 C56 108, 76 106, 86 118 L116 118 C126 106, 146 108, 146 122 C146 138, 128 148, 101 148 C74 148, 56 138, 56 122 Z" />
-            <circle cx="101" cy="158" r="5.5" />
-          </g>
-        </svg>
+      <div class="crest-wrap">
+        <img src="data:image/jpeg;base64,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" alt="Logo Rasmi SAR KAFA Ubudiah Al Jariah" style="width:100%; height:100%; object-fit:cover; border-radius:50%; display:block;" />
       </div>
 
       <div>
@@ -783,12 +830,10 @@
 
         <div class="demo-chips">
           <span class="demo-label">Contoh Carian Pantas:</span>
-          <button type="button" class="chip" onclick="quickLookup('200115065101')">Tahun 1</button>
-          <button type="button" class="chip" onclick="quickLookup('190322065202')">Tahun 2</button>
-          <button type="button" class="chip" onclick="quickLookup('180510065303')">Tahun 3</button>
-          <button type="button" class="chip" onclick="quickLookup('170814065404')">Tahun 4</button>
-          <button type="button" class="chip" onclick="quickLookup('160925065505')">Tahun 5</button>
-          <button type="button" class="chip" onclick="quickLookup('151130065606')">Tahun 6</button>
+          <button type="button" class="chip" onclick="quickLookup('190323060893')">Tahun 2</button>
+          <button type="button" class="chip" onclick="quickLookup('180220060410')">Tahun 3</button>
+          <button type="button" class="chip" onclick="quickLookup('171128060042')">Tahun 4</button>
+          <button type="button" class="chip" onclick="quickLookup('160828060162')">Tahun 5</button>
         </div>
       </div>
 
@@ -814,7 +859,9 @@
               Kelas: <strong id="stClass">-</strong> &bull;
               No. MyKid/IC:
               <strong id="stIcMasked" class="mask-screen-only">-</strong>
-              <strong id="stIcFull" class="mask-print-only">-</strong>
+              <strong id="stIcFull" class="mask-print-only">-</strong> &bull;
+              No. Tel: <strong id="stPhone">-</strong> &bull;
+              Guru Kelas: <strong id="stClassTeacher">-</strong>
             </div>
           </div>
           <div id="stStatusBadge"></div>
@@ -894,8 +941,12 @@
       <div id="teacherDashboard" class="hidden">
         <div class="card">
           <div class="admin-toolbar">
-            <div class="card-title" style="margin:0;">👩‍🏫 Panel Pengurusan Yuran Guru</div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div class="card-title" style="margin:0;">👩‍🏫 Panel Pengurusan Yuran Guru</div>
+              <span id="syncStatusPill" class="badge badge-paid" style="font-size:0.74rem;">⚡ Mod Pantas (Lokal)</span>
+            </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openSyncModal()">☁️ Segerak Server</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="changeTeacherPassword()">🔑 Tukar Kata Laluan</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="lockTeacherPanel()">🔒 Kunci Panel</button>
             </div>
@@ -932,6 +983,8 @@
             <input type="file" id="jsonFileInput" accept=".json" class="hidden" onchange="importJsonFile(event)" />
           </div>
 
+          <div id="classTeacherBanner" style="margin-bottom:10px; padding:8px 12px; background:var(--green-50, #f0fdf4); border:1px solid var(--green-200, #bbf7d0); border-radius:8px; font-size:0.85rem; color:var(--green-900, #14532d); display:none;"></div>
+
           <!-- Jadual Rekod Pelajar Boleh Diedit -->
           <div class="table-wrap">
             <table>
@@ -941,6 +994,7 @@
                   <th style="min-width:190px;">NAMA PELAJAR (EDIT)</th>
                   <th style="min-width:130px;">KELAS (EDIT)</th>
                   <th style="min-width:145px;">NO. MYKID / IC</th>
+                  <th style="min-width:130px;">NO. TELEFON</th>
                   <th class="text-right">JUMLAH</th>
                   <th style="min-width:120px;">DITERIMA (RM)</th>
                   <th class="text-right">BAKI</th>
@@ -1039,9 +1093,15 @@
             <input type="text" id="newStudentClass" placeholder="Contoh: 1 Abu Bakar" required />
           </div>
         </div>
-        <div style="margin-bottom:10px;">
-          <label for="newStudentIc">No. MyKid / IC (12 Digit)</label>
-          <input type="text" id="newStudentIc" inputmode="numeric" maxlength="14" oninput="formatIcInput(this)" placeholder="200101-06-5123" required />
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+          <div>
+            <label for="newStudentIc">No. MyKid / IC (12 Digit)</label>
+            <input type="text" id="newStudentIc" inputmode="numeric" maxlength="14" oninput="formatIcInput(this)" placeholder="190101-06-5123" required />
+          </div>
+          <div>
+            <label for="newStudentPhone">No. Telefon</label>
+            <input type="text" id="newStudentPhone" inputmode="tel" placeholder="013-9954240" />
+          </div>
         </div>
         <div style="margin-bottom:14px;">
           <label for="newStudentPaid">Jumlah Diterima (RM)</label>
@@ -1049,6 +1109,32 @@
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%;">Simpan Pelajar</button>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL SEGERAK SERVER (ANTI-SESAK / MULTI-PENGGUNA) -->
+  <div id="syncModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0; font-size:1.05rem; color:var(--green-900);">☁️ Tetapan Segerak Server (Anti-Sesak)</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeSyncModal()">✕ Tutup</button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--slate-600); margin:0 0 12px;">
+        Sistem menggunakan <strong>carian tempatan O(1)</strong> (tiada beban pelayan untuk ibu bapa) serta <strong>cache berperingkat + baris gilir delta</strong> supaya tidak sesak apabila ramai guru dan ibu bapa mengakses serentak.
+      </p>
+      <div style="margin-bottom:12px;">
+        <label for="syncEndpointInput">Pautan Web App Google Apps Script (Pilihan)</label>
+        <input type="text" id="syncEndpointInput" placeholder="https://script.google.com/macros/s/.../exec" />
+        <div style="font-size:0.76rem; color:var(--slate-500); margin-top:4px;">
+          Biarkan kosong untuk mod lokal sepenuhnya, atau masukkan pautan Web App daripada <code>Code.gs</code> untuk segerak antara beberapa peranti guru.
+        </div>
+      </div>
+      <div id="syncQueueInfo" style="font-size:0.82rem; font-weight:700; color:var(--slate-700); margin-bottom:12px;"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveSyncSettings()">Simpan &amp; Segerak</button>
+        <button type="button" class="btn btn-outline" onclick="pushAllToServer()">📤 Muat Naik Semua</button>
+        <button type="button" class="btn btn-danger" onclick="clearSyncEndpoint()">Nyahaktif</button>
+      </div>
     </div>
   </div>
 
@@ -1078,20 +1164,1645 @@
       { id: "B14", sec: "B", bil: 14, name: "BUKU SKOR AKHYAR UPKK (1 SET)", prices: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 39.00, 6: 0 }, note: "" }
     ];
 
-    const STORAGE_KEY = "kafa_ubudiah_students_2027_v2";
+    const STORAGE_KEY = "kafa_ubudiah_students_2027_v4";
     const PASS_KEY = "kafa_ubudiah_teacher_pass_v2";
     const PAGE_SIZE = 25;
 
+    const CLASS_TEACHERS = {
+      1: "NORHAYATI BINTI MOHD AYUB",
+      2: "HUSNAL HUDA BINTI MUHAMMAD ZIN",
+      3: "ASANAH BINTI MOHAMMED RASHID",
+      4: "NUR AUNI SYAMIMI BINTI MOHD TAIB",
+      5: "SAIDATUL NAIM BINTI ABDUL SANI"
+    };
+
     const DEFAULT_STUDENTS = [
-      { id: "S1", name: "MUHAMMAD RAYYAN BIN AHMAD", tahun: 1, className: "1 Abu Bakar", ic: "200115065101", paid: 331.90, excluded: [], extra2XL: false, note: "Bayaran penuh diterima", teacherSign: "Ustazah Mariam (05/01/2027)" },
-      { id: "S2", name: "NUR AISYAH HUMAIRA BINTI ZULKIFLI", tahun: 1, className: "1 Umar", ic: "200412065108", paid: 150.00, excluded: [], extra2XL: false, note: "Bahagian A selesai, baki buku", teacherSign: "Ustazah Mariam (06/01/2027)" },
-      { id: "S3", name: "AHMAD DANISH BIN MOHD FAIZAL", tahun: 2, className: "2 Abu Bakar", ic: "190322065202", paid: 290.90, excluded: [], extra2XL: false, note: "Bayaran penuh diterima", teacherSign: "Ustaz Hafiz (05/01/2027)" },
-      { id: "S4", name: "SITI NUR ZAHRA BINTI KAMARUL", tahun: 3, className: "3 Uthman", ic: "180510065303", paid: 200.00, excluded: [], extra2XL: false, note: "Ansuran pertama", teacherSign: "Ustazah Fatimah (07/01/2027)" },
-      { id: "S5", name: "MUHAMMAD AQIL BIN ROSLAN", tahun: 4, className: "4 Ali", ic: "170814065404", paid: 300.00, excluded: [], extra2XL: false, note: "Lunas", teacherSign: "Ustaz Syukri (07/01/2027)" },
-      { id: "S6", name: "NURUL IMAN BINTI HASSAN", tahun: 5, className: "5 Abu Bakar", ic: "160925065505", paid: 371.60, excluded: [], extra2XL: false, note: "Termasuk set buku UPKK", teacherSign: "Ustazah Noraini (08/01/2027)" },
-      { id: "S7", name: "MUHAMMAD HARITH BIN ISMAIL", tahun: 6, className: "6 Umar", ic: "151130065606", paid: 0.00, excluded: [], extra2XL: false, note: "Belum membuat bayaran", teacherSign: "-" },
-      { id: "S8", name: "PUTERI QISTINA BINTI AZMAN", tahun: 6, className: "6 Abu Bakar", ic: "150218065612", paid: 317.40, excluded: [], extra2XL: false, note: "Bayaran penuh diterima", teacherSign: "Ustazah Khadijah (09/01/2027)" }
-    ];
+  {
+    "id": "S1",
+    "name": "ABU NAQIB BIN MOHD AMIRUL IHSAN",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190323060893",
+    "phone": "0139321289",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S2",
+    "name": "ADRIANA ARISSA AYODELE BINTI ABDULLAH",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190527060676",
+    "phone": "01164510422",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S3",
+    "name": "AHMAD ISA BIN YAHYA",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190313060363",
+    "phone": "01110514482",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S4",
+    "name": "AHSANUL HILMAN BIN ABDURRAHMAN HILMIE",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190403060527",
+    "phone": "0148229441",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S5",
+    "name": "ARISHA HUMAIRA BINTI MUHAMMAD MUNZIR",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190714060460",
+    "phone": "0182060626",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S6",
+    "name": "AULIA FAREEHA BINTI MUHAMMAD AMIRUL",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "191217060026",
+    "phone": "01123016578",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S7",
+    "name": "CHE NUR ANARA SYAKILLA BINTI CHE MOHD ABIDIN",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190408060120",
+    "phone": "01169554155",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S8",
+    "name": "DARWISHAH SAFIYA BINTI MUHAMMAD ASYRAF",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "191212060246",
+    "phone": "0179338706",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S9",
+    "name": "FUDHAIL IYADH BIN MOHAMAD FIRDAUDS",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "200101080297",
+    "phone": "0149094604",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S10",
+    "name": "MOHAMAD ARYAN DANISH BIN MOHAMAD HAZARBUDIN",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "191227060265",
+    "phone": "0175569593",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S11",
+    "name": "MOHAMAD ILMAN HAKEEM BIN ABD AZIZ",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190406102753",
+    "phone": "0137788391",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S12",
+    "name": "MOHAMMAD AMMAR QUSYAIRI BIN MOHD SUHAIRI",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190122060117",
+    "phone": "0143197749",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S13",
+    "name": "MUHAMMAD AQIL RIFQI BIN MOHD AIZUDDIN",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190630060359",
+    "phone": "01159610343",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S14",
+    "name": "MUHAMMAD ARIQ MATEEN BIN MOHD ZUL AIDIL",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190314060453",
+    "phone": "0179806787",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S15",
+    "name": "MUHAMMAD AYDEN BIN HABIL HAFIDZ",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190724060755",
+    "phone": "0199105929",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S16",
+    "name": "MUHAMMAD DAIYAN ZUFAR BIN MOHD FAQRULLAH",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "201029060105",
+    "phone": "0134508384",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S17",
+    "name": "MUHAMMAD DANISH ZIQRI BIN MOHD FAQRULLAH",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190509060197",
+    "phone": "0134503384",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S18",
+    "name": "MUHAMMAD FAHRI BIN MOHAMAD FIRDAUS",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190925060065",
+    "phone": "0148032209",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S19",
+    "name": "MUHAMMAD HAFIY DAARIS BIN MUHAMMAD SAFWAN",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190510060039",
+    "phone": "0199093505",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S20",
+    "name": "MUHAMMAD NADIEN NIZAM BIN MUHAMMAD MUIZZ",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "191030060819",
+    "phone": "01126967053",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S21",
+    "name": "NUR ANEESA AQILAH BINTI AZIAN",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "191024060230",
+    "phone": "0199006977",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S22",
+    "name": "NUR FALISYA SAFIYYAH BINTI ABDUL FATTAH",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190823060486",
+    "phone": "0132113459",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S23",
+    "name": "NUR RAISHA NELYDIA BINTI MUHAMMAD NAZMI",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190617060418",
+    "phone": "01163696113",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S24",
+    "name": "NURUL HANA BINTI MUHAMMAD ALI",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190507060054",
+    "phone": "0199938832",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S25",
+    "name": "NURUL INARA FALISHA BINTI MOHD IZUAN",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190519060692",
+    "phone": "0169203393",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S26",
+    "name": "PUTERI NUR AYRA MIKAYLA BINTI MOHD AZLAN",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "191113060750",
+    "phone": "01124000474",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S27",
+    "name": "RAUDHAH AMEERA BINTI ABD ROSMADI",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190508080540",
+    "phone": "0177263036",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S28",
+    "name": "SARAH ARISSA BINTI ABDUL MUHAIMIN",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190207060482",
+    "phone": "01123093530",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S29",
+    "name": "SHARIFAH SAFIYYAH KHAULAH BINTI SAYID SALMAN",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "191203060324",
+    "phone": "0169541462",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
+  },
+  {
+    "id": "S30",
+    "name": "AAIRA NAFEESA BINTI ZAIDI",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180220060410",
+    "phone": "017-8227472",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S31",
+    "name": "ABDUL RAUF BIN ABDUL AZIZ",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180815110069",
+    "phone": "0189096983",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S32",
+    "name": "ANGGUN MARISSA BINTI ABDUL MUHAIMIN",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "181220060036",
+    "phone": "013-3532553",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S33",
+    "name": "AUNI AAFIYAH BINTI AHMAD NAUFAL",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180729060480",
+    "phone": "0148182081",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S34",
+    "name": "DHIYA HUMAIRA MIKAYLA BIN AFRIZAL",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "181119060680",
+    "phone": "01131214171",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S35",
+    "name": "HAURA AMEENA BINTI HASBULLAH",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180829060330",
+    "phone": "016-9305675",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S36",
+    "name": "HAZIM IRSYAD BIN IBRAHIM",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180815060807",
+    "phone": "019-9298343",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S37",
+    "name": "MALIK ILMAN BIN MUHAMMAD MAUDUDI",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "181119060621",
+    "phone": "0148130106",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S38",
+    "name": "MALIKA MARISSA BINTI MOHAMAD KHAIZIR",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180710060720",
+    "phone": "01110021525",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S39",
+    "name": "MARYAM MADEENA BINTI MOHD SAHIRIL",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180226060526",
+    "phone": "011-18574041",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S40",
+    "name": "MAULA MARITZA BINTI ROSMAN",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "190208060302",
+    "phone": "0129687590",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S41",
+    "name": "MELISSA MEDINA BINTI MOHD SHALWADI",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "181110060510",
+    "phone": "019-9692682",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S42",
+    "name": "MOHAMAD DARWISY WILDAN BIN MOHD ROZALI",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180612011095",
+    "phone": "01125605870",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S43",
+    "name": "MOHAMMAD AFIF NAUFAL BIN NOR ADILIEY ISRANI",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "181006060393",
+    "phone": "011-10104290",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S44",
+    "name": "MUHAMMAD AIREL ZAFAR BIN ROSMADI",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180509060577",
+    "phone": "011-19900377",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S45",
+    "name": "MUHAMMAD ARIQ RAYYAN BIN ABDULLAH",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180308060669",
+    "phone": "0122244837",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S46",
+    "name": "MUHAMMAD DARWISY NAFIZ BIN MUAZ",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180422060275",
+    "phone": "011-25635057",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S47",
+    "name": "MUHAMMAD DENIAL AMSYAR BIN MOHAMAD SOFI",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180120080633",
+    "phone": "01115115106",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S48",
+    "name": "MUHAMMAD DENISH AMSYAR BIN MOHAMAD SOFI",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180120080641",
+    "phone": "01115115106",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S49",
+    "name": "MUHAMMAD IRFAN AATHIF BIN MOHD SYAFIQ",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180510060507",
+    "phone": "016-4213447",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S50",
+    "name": "MUHAMMAD MIQDAD AZRAL BIN MUHAMMAD WAJHUDDIN",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180310060609",
+    "phone": "01112969822",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S51",
+    "name": "MUHAMMAD RAMADHAN AIMAN BIN AZHAR",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180608060783",
+    "phone": "013-9361715",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S52",
+    "name": "MUHAMMAD WEESAM BIN MUHAMMAD SHAZZRII",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "181123060229",
+    "phone": "011-94299378",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S53",
+    "name": "MUHAMMAD ZAYYAN BIN ABDUL ZAHIR",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180512060033",
+    "phone": "0109693963",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S54",
+    "name": "NUR AAFIYAH BINTI MOHD JAFARI",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180414060048",
+    "phone": "011-36783844",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S55",
+    "name": "NUR AFIAA NAJWA BINTI MOHD SHAHRUL NIZAM",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180920060438",
+    "phone": "0107003536",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S56",
+    "name": "NUR ALISHA QAISARA BINTI KHAZARUDIN",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180226060382",
+    "phone": "0179716623",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S57",
+    "name": "NUR ESHAL BINTI MOHD ALIF HAKIM",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180519010880",
+    "phone": "0177126797",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S58",
+    "name": "NUR NAZIHAH SUMAYYAH BINTI AHMAD HAFIZI",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180309060468",
+    "phone": "017-9487870",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S59",
+    "name": "NUR RAISHA HANNANI BINTI MUHAMMAD NADZREEN",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "181218060344",
+    "phone": "0164176890",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S60",
+    "name": "PUTERI NUR KHAIALEESA BINTI KHAIRUZZAMAN",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "181009060460",
+    "phone": "01137463995",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S61",
+    "name": "SITI FAUZIAH BINTI MOHD RIZAL",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180403110580",
+    "phone": "011-69348329",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S62",
+    "name": "TUAN FARIS RIFQI BIN TUAN IQBAL FARIQ",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180621060147",
+    "phone": "014-5006822",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S63",
+    "name": "UZZAM HAQQANI BIN SOFFIAN",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "181205060687",
+    "phone": "017-2966867",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S64",
+    "name": "WAN DANISH HAYYAN BIN WAN SUHAIMI",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180507060151",
+    "phone": "0179024551",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
+  },
+  {
+    "id": "S65",
+    "name": "AAIRA NADEERA BINTI MOHD ALHASIB",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "171128060042",
+    "phone": "017-9433098",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S66",
+    "name": "AHMAD MIRZA NAUFAL BIN RASIDI",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170504060173",
+    "phone": "0193945698",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S67",
+    "name": "AISYA NURDAMIA BINTI MOHAMAD RIDZUAN",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "120423060408",
+    "phone": "0139054598",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S68",
+    "name": "ALEESYA MAISARAH BINTI MOHD AYEOB",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "171220060328",
+    "phone": "0129298786",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S69",
+    "name": "FISKA HADINA BINTI MOHAMAD FIRDAUS",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "171002080750",
+    "phone": "0149094604",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S70",
+    "name": "IRHAM IZZ ZAKWAN BIN NAZRI",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170330060279",
+    "phone": "0143853176",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S71",
+    "name": "MATEEN HADIFF BIN MUHAMMAD HILMI",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "171001060491",
+    "phone": "0166071182",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S72",
+    "name": "MEGAT ZAYDAN ARYAN BIN MEGAT MOHAMAD ROSLAN",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170906060723",
+    "phone": "0123768670",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S73",
+    "name": "MEGAT ZAYYAN ARFAN BIN MEGAT MOHAMAD ROSLAN",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170906060715",
+    "phone": "0123768670",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S74",
+    "name": "MUHAMMAD AIRIL DARWISH BIN MOHAMAD HAZARBUDIN",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170701060105",
+    "phone": "0175569593",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S75",
+    "name": "MUHAMMAD DAENG MIKHAIL BIN DAENG ISMAIL",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170822110359",
+    "phone": "011-39220426",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S76",
+    "name": "MUHAMMAD FIRAS BIN MOHAMAD FIRDAUS",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170409060327",
+    "phone": "0148032209",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S77",
+    "name": "MUHAMMAD HAFIZ BIN MUHAMMAD ALI",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170214060837",
+    "phone": "0199938832",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S78",
+    "name": "MUHAMMAD HARRAZ ZHARFAN BIN ZUHAIMI",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "171219060291",
+    "phone": "0139152740",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S79",
+    "name": "MUHAMMAD HUD FIRAS BIN MOHD IZUAN",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170802060593",
+    "phone": "0169203393",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S80",
+    "name": "MUHAMMAD MARWAN BIN MUHAMMAD KHUZIR",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170729060465",
+    "phone": "0139277109",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S81",
+    "name": "MUHAMMAD QHASIFF RAZQI BIN EDI HARYANI",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170123060145",
+    "phone": "0169213326",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S82",
+    "name": "NIK MUHAMMAD RAHMATULLAH BIN NIK RAZMAN",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170722060091",
+    "phone": "0139022066",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S83",
+    "name": "NUR AFRINA BINTI MOHD SHAHRIL",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "171110060060",
+    "phone": "0179987986",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S84",
+    "name": "NUR AIRA ZAHIRA BINTI ABDUL FATTAH",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170429060324",
+    "phone": "0107660087",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S85",
+    "name": "NUR FATIN AMANI BINTI NORHISAM",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170803060106",
+    "phone": "0139514198",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S86",
+    "name": "NUR KHAYLA HAZALIA BINTI MOHD HANIF",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "171021060026",
+    "phone": "0169326096",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S87",
+    "name": "NUR RAIQA ZAKHYRA BINTI MOHAMAD ZAKARIA",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170813060142",
+    "phone": "0179230345",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S88",
+    "name": "NURUL SYUHADA' BINTI MUHAMMAD TAQIYUDDIN",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170517060770",
+    "phone": "0132379133",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S89",
+    "name": "PUTRI NUR INDAH BINTI SUHAIMI",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170526060238",
+    "phone": "01126081027",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S90",
+    "name": "QAISARA AFRINA BINTI MOHD HAFIS BUKHARI",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170329060108",
+    "phone": "0182124900",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S91",
+    "name": "SHARIFAH NUSAIBAH ZAHRA BINTI SAYID SALMAN MALIK",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170720011202",
+    "phone": "0169541462",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S92",
+    "name": "SITI HANNAH ADAWIYYAH BINTI ABDUL AHMAD DANI",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "171014060458",
+    "phone": "0139495600",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
+  },
+  {
+    "id": "S93",
+    "name": "AAMAL HAFIZAH BINTI ABDURRAHMAN HILMIE",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160828060162",
+    "phone": "0108308441",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S94",
+    "name": "AFEEYA FAIHA BINTI ASNAWIE",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160214060408",
+    "phone": "0199252597",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S95",
+    "name": "AISYAH HUMAIRAH BINTI MOHD FAIZAL ANUAR",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "161211060140",
+    "phone": "0163167842",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S96",
+    "name": "ALISHA SHAFIYYAH BINTI SOFFIAN",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160317060240",
+    "phone": "0129537071",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S97",
+    "name": "ALISHBA AISYAH LAI BINTI MOHD NASRULLAH",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160914140142",
+    "phone": "016-9353656",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S98",
+    "name": "ALIY NAQIUDDIN BIN MOHD AMIRUL IHSAN",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160122060427",
+    "phone": "0139321289",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S99",
+    "name": "ALZAMAKHSYARI HASSAN BIN NOR ALKAMARUL",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160406060357",
+    "phone": "0123130704",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S100",
+    "name": "ANEESA NASUHA BINTI ABD AZIZ",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160604060294",
+    "phone": "0137778785",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S101",
+    "name": "ARVIENA BINTI ABDULLAH",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160805060530",
+    "phone": "01139929015",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S102",
+    "name": "AUNI HUMAIRAH BINTI ABDUL RAHIM",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "161110060846",
+    "phone": "0148182081",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S103",
+    "name": "AYRA IZZARYN BINTI AHMAD ZAKI",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "161125060224",
+    "phone": "0139202176",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S104",
+    "name": "ELEANOUR KHADEEJA BINTI HASBULLAH",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160801060402",
+    "phone": "0129295675",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S105",
+    "name": "FATIN NUR HUSNA BINTI MOHD ASRULIZAM",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160227060044",
+    "phone": "0167074671",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S106",
+    "name": "HAURA ELAIRA BINTI FAID HAMZI",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160713060824",
+    "phone": "0192139577",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S107",
+    "name": "MOHAMAD FAWWAZ AL FATEH BIN MOHD SUKRI",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160613060771",
+    "phone": "0139935136",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S108",
+    "name": "MUHAMMAD ADAM HAZIQ BIN MOHD ASYRAF",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160304060233",
+    "phone": "0178237023",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S109",
+    "name": "MUHAMMAD AHNAF WAFIQ BIN AZIAN",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160715060377",
+    "phone": "0199006977",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S110",
+    "name": "MUHAMMAD AZROY RAYYAN PUTRA BIN MOHD AZLAN",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160213060887",
+    "phone": "01124000474",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S111",
+    "name": "MUHAMMAD DANISH LUZMAN BIN RAZIMAN",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "161207060025",
+    "phone": "0178221341",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S112",
+    "name": "MUHAMMAD FIRAS DARWISY BIN AFRIZAL",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160903060251",
+    "phone": "0179524470",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S113",
+    "name": "MUHAMMAD FIRAS IMTIYAZ BIN MOHD ALIF HAKIM",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160208060049",
+    "phone": "0177126797",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S114",
+    "name": "MUHAMMAD HAFIQZUL",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "",
+    "phone": "0145050983",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S115",
+    "name": "MUHAMMAD HARIZ SAFWAN BIN MOHD HAFENDI",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "161211060263",
+    "phone": "0199222127",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S116",
+    "name": "MUHAMMAD HARRAZ HAZIQ BIN ISA",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160404110365",
+    "phone": "0199976085",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S117",
+    "name": "MUHAMMAD KHALIF NAUFAL BIN MUHAMMAD KASYIDI HAKIM",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "161110060379",
+    "phone": "0179136959",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S118",
+    "name": "MUHAMMAD UKASYAH AUFA BIN UBAIDILLAH",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160323060335",
+    "phone": "0148182648",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S119",
+    "name": "MUHAMMAD YUSUFF HARITH BIN AHMAD YASIN",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160206060475",
+    "phone": "0187902115",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S120",
+    "name": "MUSTAFA ALFATEH BIN MUHAMMAD WAJHUDDIN",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160330060413",
+    "phone": "01112969822",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S121",
+    "name": "NUR ASSYIFATU HAIFA BINTI ALUWI",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "161207060084",
+    "phone": "0199869692",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S122",
+    "name": "NUR AYRA NAIFA BINTI MOHAMAD SHAFIQ",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "161005060430",
+    "phone": "0129906122",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S123",
+    "name": "NUR SHAKIRA QAISARA BINTI MOHD SHAZWAN",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "161229060210",
+    "phone": "0145124534",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S124",
+    "name": "PUTERI NUR KHAISOFIA BINTI KHAIRUZZAMAN",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "161113060446",
+    "phone": "01137463995",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  },
+  {
+    "id": "S125",
+    "name": "RABIYATUL ARISSA BINTI ABDUL ROSMADI",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160930080282",
+    "phone": "010-2399947",
+    "paid": 0.0,
+    "excluded": [],
+    "extra2XL": false,
+    "note": "",
+    "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
+  }
+];
 
     let students = [];
     let icIndexMap = new Map();
@@ -1150,7 +2861,7 @@
       }
     }
 
-    function loadStudents() {
+    function loadStudents(fromRemote = false) {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
@@ -1163,14 +2874,17 @@
         }
       } catch (e) {}
       students = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
-      saveStudents();
+      if (!fromRemote) saveStudents(true);
     }
 
-    function saveStudents() {
+    function saveStudents(skipBroadcast = false) {
       rebuildIcIndex();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
       } catch (e) {}
+      if (!skipBroadcast && syncChannel) {
+        try { syncChannel.postMessage("students_updated"); } catch (e) {}
+      }
     }
 
     function computeStudentTotals(student) {
@@ -1269,6 +2983,8 @@
       document.getElementById("stClass").textContent = `${student.className} (Tahun ${thn})`;
       document.getElementById("stIcMasked").textContent = maskIcDisplay(student.ic);
       document.getElementById("stIcFull").textContent = formatIcDisplay(student.ic);
+      document.getElementById("stPhone").textContent = student.phone || "-";
+      document.getElementById("stClassTeacher").textContent = CLASS_TEACHERS[thn] || "-";
 
       const badgeEl = document.getElementById("stStatusBadge");
       if (totals.balance <= 0 && totals.grandTotal > 0) {
@@ -1285,7 +3001,7 @@
       document.getElementById("stPaid").textContent = formatMoney(totals.paid);
       document.getElementById("stBalance").textContent = formatMoney(totals.balance);
       document.getElementById("stNote").textContent = student.note || "-";
-      document.getElementById("stTeacherSign").textContent = student.teacherSign || "-";
+      document.getElementById("stTeacherSign").textContent = (student.teacherSign && student.teacherSign !== "-") ? student.teacherSign : (CLASS_TEACHERS[thn] || "-");
 
       let html = `<tr class="section-row"><td colspan="4">BAHAGIAN A — YURAN PENDAFTARAN &amp; TAHUNAN</td></tr>`;
       for (const item of FEE_CATALOG.filter(i => i.sec === "A")) {
@@ -1463,7 +3179,7 @@
           return false;
         }
         if (adminSearchQuery) {
-          const hay = `${s.name} ${s.className} ${s.ic} ${formatIcDisplay(s.ic)}`.toLowerCase();
+          const hay = `${s.name} ${s.className} ${s.ic} ${formatIcDisplay(s.ic)} ${s.phone || ""}`.toLowerCase();
           if (!hay.includes(adminSearchQuery)) return false;
         }
         return true;
@@ -1498,6 +3214,11 @@
                 oninput="formatIcInput(this)"
                 onchange="updateStudentField('${s.id}', 'ic', this.value)" />
             </td>
+            <td>
+              <input type="text" class="inline-input" inputmode="tel"
+                value="${escapeHtml(s.phone || "")}"
+                onchange="updateStudentField('${s.id}', 'phone', this.value)" />
+            </td>
             <td class="text-right"><strong>${totals.grandTotal.toFixed(2)}</strong></td>
             <td>
               <input type="number" step="0.01" min="0" class="inline-input text-right"
@@ -1517,10 +3238,20 @@
       });
 
       if (!html) {
-        html = `<tr><td colspan="8" class="text-center" style="padding:20px; color:var(--slate-500);">Tiada rekod pelajar ditemui.</td></tr>`;
+        html = `<tr><td colspan="9" class="text-center" style="padding:20px; color:var(--slate-500);">Tiada rekod pelajar ditemui.</td></tr>`;
       }
 
       document.getElementById("adminTableBody").innerHTML = html;
+      const banner = document.getElementById("classTeacherBanner");
+      if (banner) {
+        const gt = currentClassFilter !== "ALL" ? CLASS_TEACHERS[Number(currentClassFilter)] : null;
+        if (gt) {
+          banner.innerHTML = `👩‍🏫 <strong>Guru Kelas Tahun ${currentClassFilter}:</strong> ${escapeHtml(gt)}`;
+          banner.style.display = "block";
+        } else {
+          banner.style.display = "none";
+        }
+      }
       document.getElementById("adminPageInfo").textContent =
         `Menunjukkan ${slice.length} daripada ${filtered.length} rekod (Halaman ${adminPage}/${totalPages})`;
       document.getElementById("prevPageBtn").disabled = adminPage <= 1;
@@ -1539,10 +3270,13 @@
         s[field] = value.trim().toUpperCase();
       } else if (field === "ic") {
         s.ic = normalizeIc(value);
+      } else if (field === "phone") {
+        s.phone = value.trim();
       } else if (field === "paid") {
         s.paid = Math.max(0, parseFloat(value) || 0);
       }
       saveStudents();
+      enqueueDelta("upsert", s);
       renderAdminTable();
       showToast("Rekod pelajar dikemas kini.");
     }
@@ -1553,6 +3287,7 @@
       const totals = computeStudentTotals(s);
       s.paid = totals.grandTotal;
       saveStudents();
+      enqueueDelta("upsert", s);
       renderAdminTable();
       showToast(`Bayaran ${s.name} ditanda LUNAS.`);
     }
@@ -1561,6 +3296,7 @@
       if (!confirm("Padam rekod pelajar ini?")) return;
       students = students.filter(s => s.id !== id);
       saveStudents();
+      enqueueDelta("delete", { id });
       renderAdminTable();
       showToast("Rekod pelajar dipadam.");
     }
@@ -1612,6 +3348,7 @@
       s.note = document.getElementById("modalNoteInput").value.trim();
       s.teacherSign = document.getElementById("modalTeacherSignInput").value.trim();
       saveStudents();
+      enqueueDelta("upsert", s);
       closeFeeModal();
       renderAdminTable();
       showToast("Perincian yuran berjaya disimpan.");
@@ -1632,6 +3369,7 @@
       const tahun = Number(document.getElementById("newStudentTahun").value);
       const className = document.getElementById("newStudentClass").value.trim();
       const ic = normalizeIc(document.getElementById("newStudentIc").value);
+      const phone = document.getElementById("newStudentPhone").value.trim();
       const paid = Math.max(0, parseFloat(document.getElementById("newStudentPaid").value) || 0);
 
       if (ic.length !== 12) {
@@ -1645,13 +3383,15 @@
         tahun,
         className,
         ic,
+        phone,
         paid,
         excluded: [],
         extra2XL: false,
         note: "",
-        teacherSign: "-"
+        teacherSign: CLASS_TEACHERS[tahun] || "-"
       });
       saveStudents();
+      enqueueDelta("upsert", students[0]);
       closeAddStudentModal();
       e.target.reset();
       renderAdminTable();
@@ -1660,7 +3400,7 @@
 
     // Import / Eksport CSV & JSON
     function exportCsv() {
-      const header = ["NAMA", "TAHUN", "KELAS", "NO_IC", "JUMLAH_A", "JUMLAH_B", "JUMLAH_KESELURUHAN", "DITERIMA", "BAKI", "CATATAN"];
+      const header = ["NAMA", "TAHUN", "KELAS", "NO_IC", "NO_TELEFON", "JUMLAH_A", "JUMLAH_B", "JUMLAH_KESELURUHAN", "DITERIMA", "BAKI", "CATATAN"];
       const rows = students.map(s => {
         const t = computeStudentTotals(s);
         return [
@@ -1668,6 +3408,7 @@
           s.tahun,
           `"${(s.className || "").replace(/"/g, '""')}"`,
           `"${formatIcDisplay(s.ic)}"`,
+          `"${(s.phone || "").replace(/"/g, '""')}"`,
           t.totalA.toFixed(2),
           t.totalB.toFixed(2),
           t.grandTotal.toFixed(2),
@@ -1697,11 +3438,12 @@
                 tahun: Number(cols[1]) || 1,
                 className: cols[2] || `Tahun ${cols[1] || 1}`,
                 ic,
-                paid: parseFloat(cols[7] || cols[4] || 0) || 0,
+                phone: cols[4] && !/^\d+(\.\d+)?$/.test(cols[4]) ? cols[4] : "",
+                paid: parseFloat(cols[8] || cols[7] || cols[4] || 0) || 0,
                 excluded: [],
                 extra2XL: false,
                 note: cols[9] || "",
-                teacherSign: "-"
+                teacherSign: CLASS_TEACHERS[Number(cols[1]) || 1] || "-"
               });
               added++;
             }
@@ -1758,8 +3500,240 @@
         .replace(/"/g, "&quot;");
     }
 
+
+    // ==================== ENJIN SEGERAK BERKELOMPOK & ANTI-SESAK ====================
+    const SYNC_URL_KEY = "kafa_ubudiah_sync_url_v1";
+    const SYNC_QUEUE_KEY = "kafa_ubudiah_sync_queue_v1";
+    const SYNC_META_KEY = "kafa_ubudiah_sync_meta_v1";
+    const CACHE_TTL_MS = 60000; // 60s + jitter 0-15s elak serbuan serentak (thundering herd)
+    let isSyncFetching = false;
+    let isQueueFlushing = false;
+    let syncBackoffMs = 3000;
+    let syncChannel = null;
+
+    try {
+      if ("BroadcastChannel" in window) {
+        syncChannel = new BroadcastChannel("kafa_ubudiah_sync_v1");
+        syncChannel.onmessage = (ev) => {
+          if (ev.data === "students_updated") {
+            loadStudents(true);
+            if (isTeacherUnlocked) renderAdminTable();
+          }
+        };
+      }
+    } catch (e) {}
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY) {
+        loadStudents(true);
+        if (isTeacherUnlocked) renderAdminTable();
+      }
+    });
+
+    window.addEventListener("online", () => {
+      updateSyncStatusPill();
+      flushSyncQueue();
+    });
+
+    window.addEventListener("offline", () => {
+      updateSyncStatusPill();
+    });
+
+    function getSyncUrl() {
+      return (localStorage.getItem(SYNC_URL_KEY) || "").trim();
+    }
+
+    function getSyncQueue() {
+      try {
+        const q = JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY) || "[]");
+        return Array.isArray(q) ? q : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function setSyncQueue(q) {
+      try {
+        localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(q));
+      } catch (e) {}
+      updateSyncStatusPill();
+    }
+
+    function enqueueDelta(action, payload) {
+      if (!getSyncUrl()) return;
+      const q = getSyncQueue().filter(item => !(item.action === action && item.id === payload.id));
+      q.push({ action, id: payload.id, data: payload, ts: Date.now() });
+      setSyncQueue(q);
+      flushSyncQueue();
+    }
+
+    function updateSyncStatusPill() {
+      const pill = document.getElementById("syncStatusPill");
+      if (!pill) return;
+      const url = getSyncUrl();
+      const qLen = getSyncQueue().length;
+      if (!url) {
+        pill.className = "badge badge-paid";
+        pill.textContent = "⚡ Mod Pantas (Lokal)";
+      } else if (!navigator.onLine) {
+        pill.className = "badge badge-partial";
+        pill.textContent = `📡 Luar Talian (Gilir: ${qLen})`;
+      } else if (qLen > 0) {
+        pill.className = "badge badge-partial";
+        pill.textContent = `⏳ Menyegerak (${qLen})`;
+      } else {
+        pill.className = "badge badge-paid";
+        pill.textContent = "☁️ Segerak Awan Aktif";
+      }
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 12000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: ctrl.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function pullFromServer(force = false) {
+      const url = getSyncUrl();
+      if (!url || !navigator.onLine || isSyncFetching) return;
+      try {
+        const meta = JSON.parse(localStorage.getItem(SYNC_META_KEY) || "{}");
+        const jitter = Math.floor(Math.random() * 15000);
+        if (!force && meta.lastPull && (Date.now() - meta.lastPull) < (CACHE_TTL_MS + jitter)) {
+          return;
+        }
+      } catch (e) {}
+
+      isSyncFetching = true;
+      try {
+        const res = await fetchWithTimeout(`${url}?action=list&_t=${Math.floor(Date.now() / 15000)}`);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const json = await res.json();
+        if (json && Array.isArray(json.students) && json.students.length > 0) {
+          // Gabungkan rekod yang belum selesai dalam baris gilir supaya perubahan tempatan tidak hilang
+          const pendingIds = new Set(getSyncQueue().map(x => x.id));
+          const localMap = new Map(students.map(s => [s.id, s]));
+          const merged = json.students.map(srv => (pendingIds.has(srv.id) && localMap.has(srv.id)) ? localMap.get(srv.id) : srv);
+          students = merged;
+          saveStudents(true);
+          if (isTeacherUnlocked) renderAdminTable();
+          if (currentDisplayedStudent) {
+            const updated = icIndexMap.get(normalizeIc(currentDisplayedStudent.ic));
+            if (updated) renderStudentStatement(updated);
+          }
+        }
+        localStorage.setItem(SYNC_META_KEY, JSON.stringify({ lastPull: Date.now() }));
+        syncBackoffMs = 3000;
+      } catch (e) {
+        // Senyap & undur eksponen supaya ibu bapa tidak terganggu
+        syncBackoffMs = Math.min(30000, syncBackoffMs * 2);
+      } finally {
+        isSyncFetching = false;
+        updateSyncStatusPill();
+      }
+    }
+
+    async function flushSyncQueue() {
+      const url = getSyncUrl();
+      if (!url || !navigator.onLine || isQueueFlushing) return;
+      const q = getSyncQueue();
+      if (q.length === 0) return;
+
+      isQueueFlushing = true;
+      updateSyncStatusPill();
+      try {
+        const batch = q.slice(0, 15);
+        const res = await fetchWithTimeout(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "batch", items: batch })
+        }, 15000);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const remaining = getSyncQueue().slice(batch.length);
+        setSyncQueue(remaining);
+        syncBackoffMs = 3000;
+        if (remaining.length > 0) {
+          setTimeout(flushSyncQueue, 400);
+        }
+      } catch (e) {
+        setTimeout(flushSyncQueue, syncBackoffMs);
+        syncBackoffMs = Math.min(30000, syncBackoffMs * 2);
+      } finally {
+        isQueueFlushing = false;
+        updateSyncStatusPill();
+      }
+    }
+
+    function openSyncModal() {
+      document.getElementById("syncEndpointInput").value = getSyncUrl();
+      const qLen = getSyncQueue().length;
+      document.getElementById("syncQueueInfo").textContent =
+        `Status: ${getSyncUrl() ? "Segerak Awan Aktif" : "Mod Lokal Pantas"} | Baris gilir tertunda: ${qLen} rekod`;
+      document.getElementById("syncModal").classList.add("open");
+    }
+
+    function closeSyncModal() {
+      document.getElementById("syncModal").classList.remove("open");
+    }
+
+    function saveSyncSettings() {
+      const url = document.getElementById("syncEndpointInput").value.trim();
+      localStorage.setItem(SYNC_URL_KEY, url);
+      closeSyncModal();
+      updateSyncStatusPill();
+      if (url) {
+        pullFromServer(true);
+        flushSyncQueue();
+        showToast("Segerak server diaktifkan.");
+      } else {
+        showToast("Mod lokal pantas diaktifkan.");
+      }
+    }
+
+    function clearSyncEndpoint() {
+      localStorage.removeItem(SYNC_URL_KEY);
+      localStorage.removeItem(SYNC_QUEUE_KEY);
+      document.getElementById("syncEndpointInput").value = "";
+      closeSyncModal();
+      updateSyncStatusPill();
+      showToast("Segerak server dinyahaktifkan.");
+    }
+
+    async function pushAllToServer() {
+      const url = document.getElementById("syncEndpointInput").value.trim() || getSyncUrl();
+      if (!url) {
+        showToast("Sila masukkan pautan Web App terlebih dahulu.");
+        return;
+      }
+      localStorage.setItem(SYNC_URL_KEY, url);
+      showToast("Memuat naik semua rekod ke server...");
+      try {
+        const res = await fetchWithTimeout(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "syncAll", students })
+        }, 20000);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        setSyncQueue([]);
+        closeSyncModal();
+        showToast(`Berjaya muat naik ${students.length} rekod ke server.`);
+      } catch (e) {
+        showToast("Gagal memuat naik. Pastikan pautan Web App sah.");
+      }
+    }
+
     // Mula
     loadStudents();
+    updateSyncStatusPill();
+    if (getSyncUrl()) {
+      pullFromServer(false);
+      flushSyncQueue();
+      setInterval(() => pullFromServer(false), 75000);
+    }
   </script>
 </body>
 </html>
