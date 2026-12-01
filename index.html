@@ -51,6 +51,7 @@
 
     html, body {
       margin: 0;
+      overflow-x: hidden;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: #f3f6f4;
@@ -60,7 +61,7 @@
     }
 
     body {
-      padding-bottom: calc(84px + var(--safe-bottom));
+      padding-bottom: 24px;
     }
 
     /* Header Rasmi Sekolah */
@@ -546,28 +547,32 @@
       color: var(--slate-600);
     }
 
-    /* Bottom Navigation Bar (Android & iOS) */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+    /* Navigasi Utama di Bahagian Atas */
+    .top-nav {
+      position: sticky;
+      top: 0;
       background: #ffffff;
-      border-top: 1px solid var(--slate-200);
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      padding: 6px 12px calc(6px + var(--safe-bottom));
+      border-bottom: 2px solid var(--slate-200);
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
       z-index: 40;
+      padding: 6px 12px;
+    }
+    .top-nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
 
     .nav-tab {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      min-height: 52px;
+      gap: 7px;
+      min-height: 44px;
+      padding: 6px 10px;
       border: none;
       background: transparent;
       color: var(--slate-500);
@@ -673,14 +678,14 @@
     @media print {
       @page {
         size: A4 portrait;
-        margin: 12mm;
+        margin: 7mm;
       }
       body {
         background: #ffffff !important;
         padding: 0 !important;
         margin: 0 !important;
       }
-      .bottom-nav,
+      .top-nav,
       .no-print,
       .modal-backdrop,
       .school-header,
@@ -741,9 +746,10 @@
     @media (min-width: 1024px) {
       .header-inner,
       .container {
-        max-width: min(1480px, 96vw);
-        padding-left: 20px;
-        padding-right: 20px;
+        max-width: 100%;
+        width: 100%;
+        padding-left: 14px;
+        padding-right: 14px;
       }
 
       .school-header {
@@ -761,8 +767,9 @@
         font-size: 1.45rem;
       }
 
-      #teacherDashboard .table-wrap {
-        overflow-x: visible;
+      #teacherDashboard .table-wrap,
+      #manageSection .table-wrap {
+        overflow-x: hidden;
         max-height: none;
         overflow-y: visible;
       }
@@ -786,16 +793,17 @@
         width: auto;
       }
 
-      #teacherDashboard th:nth-child(1) { width: 32px; }   /* SELECT */
-      #teacherDashboard th:nth-child(2) { width: 32px; }   /* # */
-      #teacherDashboard th:nth-child(3) { width: 23%; }    /* NAMA PELAJAR */
-      #teacherDashboard th:nth-child(4) { width: 86px; }   /* KELAS */
-      #teacherDashboard th:nth-child(5) { width: 122px; }  /* NO. MYKID / IC */
-      #teacherDashboard th:nth-child(6) { width: 102px; }  /* NO. TELEFON */
-      #teacherDashboard th:nth-child(7) { width: 68px; }   /* JUMLAH */
-      #teacherDashboard th:nth-child(8) { width: 86px; }   /* DITERIMA */
-      #teacherDashboard th:nth-child(9) { width: 64px; }   /* BAKI */
-      #teacherDashboard th:nth-child(10) { width: 170px; } /* TINDAKAN */
+      #teacherDashboard th:nth-child(1) { width: 3%; }   /* SELECT */
+      #teacherDashboard th:nth-child(2) { width: 3%; }   /* # */
+      #teacherDashboard th:nth-child(3) { width: 24%; }  /* NAMA PELAJAR */
+      #teacherDashboard th:nth-child(4) { width: 8%; }   /* KELAS */
+      #teacherDashboard th:nth-child(5) { width: 11%; }  /* NO. MYKID / IC */
+      #teacherDashboard th:nth-child(6) { width: 10%; }  /* NO. TELEFON */
+      #teacherDashboard th:nth-child(7) { width: 7%; }   /* JUMLAH */
+      #teacherDashboard th:nth-child(8) { width: 8%; }   /* DITERIMA */
+      #teacherDashboard th:nth-child(9) { width: 8%; }   /* BAKI */
+      #teacherDashboard th:nth-child(10) { width: 18%; } /* TINDAKAN */
+      #teacherDashboard td { overflow: hidden; text-overflow: ellipsis; word-break: break-word; }
 
       #teacherDashboard .inline-input {
         min-height: 34px !important;
@@ -889,6 +897,24 @@
     </div>
   </header>
 
+  <!-- NAVIGASI UTAMA DI BAHAGIAN ATAS -->
+  <nav class="top-nav no-print" aria-label="Navigasi Utama">
+    <div class="top-nav-inner">
+      <button type="button" class="nav-tab active" id="navParentBtn" onclick="switchTab('parent')">
+        <span style="font-size:1.1rem;">🔍</span>
+        <span>Semakan Ibu Bapa</span>
+      </button>
+      <button type="button" class="nav-tab" id="navAdminBtn" onclick="switchTab('admin')">
+        <span style="font-size:1.1rem;">💳</span>
+        <span>Bayaran Yuran</span>
+      </button>
+      <button type="button" class="nav-tab" id="navManageBtn" onclick="switchTab('manage')">
+        <span style="font-size:1.1rem;">🏫</span>
+        <span>Urus Pelajar</span>
+      </button>
+    </div>
+  </nav>
+
   <main class="container">
 
     <!-- ==================== PAPARAN UTAMA: SEMAKAN IBU BAPA ==================== -->
@@ -952,9 +978,13 @@
           <div id="stStatusBadge"></div>
         </div>
 
-        <div class="summary-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="summary-grid" style="grid-template-columns: repeat(2, 1fr);">
+          <div class="stat-box">
+            <div class="stat-label">Jumlah Bahagian A</div>
+            <div class="stat-val" id="stTotalA">RM 0.00</div>
+          </div>
           <div class="stat-box highlight">
-            <div class="stat-label">Jumlah Keseluruhan (A+B+Bulanan)</div>
+            <div class="stat-label">Jumlah (A+B+C)</div>
             <div class="stat-val" id="stGrandTotal">RM 0.00</div>
           </div>
           <div class="stat-box">
@@ -962,7 +992,7 @@
             <div class="stat-val" id="stPaid">RM 0.00</div>
           </div>
           <div class="stat-box balance">
-            <div class="stat-label">Baki Bayaran (Bhg A &amp; C)</div>
+            <div class="stat-label">Baki Bayaran (A+B+C)</div>
             <div class="stat-val" id="stBalance">RM 0.00</div>
           </div>
         </div>
@@ -1141,21 +1171,7 @@
 
   </main>
 
-  <!-- NAVIGASI BAWAH MUDAH ALIH -->
-  <nav class="bottom-nav no-print" aria-label="Navigasi Utama">
-    <button type="button" class="nav-tab active" id="navParentBtn" onclick="switchTab('parent')">
-      <span style="font-size:1.2rem;">🔍</span>
-      <span>Semakan Ibu Bapa</span>
-    </button>
-    <button type="button" class="nav-tab" id="navAdminBtn" onclick="switchTab('admin')">
-      <span style="font-size:1.2rem;">💳</span>
-      <span>Bayaran Yuran</span>
-    </button>
-    <button type="button" class="nav-tab" id="navManageBtn" onclick="switchTab('manage')">
-      <span style="font-size:1.2rem;">🏫</span>
-      <span>Urus Pelajar</span>
-    </button>
-  </nav>
+
 
   <!-- MODAL EDIT ITEM YURAN MURID -->
   <div id="feeModal" class="modal-backdrop" role="dialog" aria-modal="true">
@@ -1379,7 +1395,11 @@
       </div>
       <div id="payStudentMeta" style="font-size:0.84rem; color:var(--slate-600); margin-bottom:10px;"></div>
 
-      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:12px;">
+      <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; margin-bottom:12px;">
+        <div class="stat-box">
+          <div class="stat-label">Jumlah Bahagian A</div>
+          <div class="stat-val" id="pmTotalA">RM 0.00</div>
+        </div>
         <div class="stat-box">
           <div class="stat-label">Jumlah (A+B+C)</div>
           <div class="stat-val" id="pmTotal">RM 0.00</div>
@@ -1389,7 +1409,7 @@
           <div class="stat-val" id="pmPaid">RM 0.00</div>
         </div>
         <div class="stat-box balance">
-          <div class="stat-label">Baki Bayaran (Bhg A &amp; C)</div>
+          <div class="stat-label">Baki Bayaran (A+B+C)</div>
           <div class="stat-val" id="pmBalance">RM 0.00</div>
         </div>
       </div>
@@ -1417,7 +1437,10 @@
       <!-- Bahagian B: Setiap Butiran Boleh Tick -->
       <div style="margin-bottom:12px; padding:10px 12px; background:#ffffff; border:1px solid var(--slate-200); border-radius:10px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <span style="font-size:0.84rem; font-weight:800; color:var(--green-900);">Bahagian B (Pilihan) — Tick Buku &amp; Kelengkapan Diambil</span>
+          <span style="font-size:0.84rem; font-weight:800; color:var(--green-900);">Bahagian B (Pilihan) — Tick Item Diambil
+            <button type="button" class="btn btn-outline btn-sm" style="min-height:24px; padding:1px 7px; font-size:0.72rem; margin-left:4px;" onclick="setAllPaySectionB(true)">Semua</button>
+            <button type="button" class="btn btn-outline btn-sm" style="min-height:24px; padding:1px 7px; font-size:0.72rem;" onclick="setAllPaySectionB(false)">Kosongkan</button>
+          </span>
           <span id="pmSectionBTotal" style="font-size:0.8rem; font-weight:800; color:var(--green-800);">RM 0.00</span>
         </div>
         <div id="pmSectionBChecklist" style="display:flex; flex-direction:column; gap:5px; max-height:210px; overflow-y:auto;"></div>
@@ -1462,6 +1485,17 @@
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%;">✅ Sahkan Bayaran</button>
       </form>
+
+      <!-- Edit atau Padam Rekod Bayaran Sedia Ada -->
+      <div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:12px; padding:10px 12px; margin-bottom:12px;">
+        <div style="font-weight:800; font-size:0.84rem; color:#9a3412; margin-bottom:6px;">✏️ Edit atau Padam Jumlah Sudah Dibayar</div>
+        <div style="display:grid; grid-template-columns:1fr auto auto; gap:6px; align-items:center;">
+          <input type="number" id="pmEditPaidInput" step="0.01" min="0" placeholder="0.00" style="min-height:38px; padding:6px 10px; font-size:0.9rem;" />
+          <button type="button" class="btn btn-gold btn-sm" onclick="saveEditedPaidAmount()" style="min-height:38px;">💾 Kemaskini</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteStudentPayment()" style="min-height:38px;">🗑️ Padam Bayaran</button>
+        </div>
+        <div style="font-size:0.74rem; color:#7c2d12; margin-top:4px;">Gunakan ruangan ini untuk membetulkan jumlah bayaran tersilap atau menetapkan semula bayaran kepada RM 0.00.</div>
+      </div>
 
       <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px;">
         <button type="button" class="btn btn-outline btn-sm" onclick="if(payStudentId) { const id=payStudentId; closePayModal(); openEditProfileModal(id); }">✏️ Sunting Profil Murid</button>
@@ -1523,6 +1557,24 @@
           <button type="button" class="btn btn-outline" onclick="closeEditProfileModal()">Batal</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL RESIT PDF DIJANA (PILIH TINDAKAN SETERUSNYA) -->
+  <div id="receiptReadyModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:480px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0; font-size:1.05rem; color:var(--green-900);">✅ Bayaran Disahkan &amp; PDF Dijana</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeReceiptReadyModal()">✕ Tutup</button>
+      </div>
+      <div id="receiptReadySummary" style="background:var(--green-50); border:1px solid #bbf7d0; border-radius:12px; padding:12px; font-size:0.86rem; color:var(--slate-800); margin-bottom:14px;"></div>
+      <div style="font-size:0.82rem; font-weight:700; color:var(--slate-600); margin-bottom:8px;">Pilih tindakan seterusnya:</div>
+      <div style="display:grid; grid-template-columns:1fr; gap:8px;">
+        <button type="button" class="btn btn-primary" onclick="downloadGeneratedReceiptPdf()">⬇️ Muat Turun Semula PDF Resit</button>
+        <button type="button" class="btn btn-gold" onclick="if(lastReceiptStudentId) sendReceiptPdfWhatsApp(lastReceiptStudentId)">📲 Hantar PDF Resit ke WhatsApp Ibu Bapa</button>
+        <button type="button" class="btn btn-outline" onclick="if(lastReceiptStudentId) { closeReceiptReadyModal(); printStudentReceipt(lastReceiptStudentId); }">🖨️ Print Resit Rasmi</button>
+        <button type="button" class="btn btn-outline" onclick="closeReceiptReadyModal()">Selesai / Kembali</button>
+      </div>
     </div>
   </div>
 
@@ -3511,11 +3563,16 @@
     function computeStudentTotals(student) {
       const thn = Number(student.tahun) || 1;
       const excludedSet = new Set(student.excluded || []);
+      const paidMonthsSet = new Set(Array.isArray(student.monthlyPaid) ? student.monthlyPaid : []);
       let totalA = 0;
       let totalB = 0;
       let totalC = 0;
 
       for (const item of FEE_CATALOG) {
+        if (item.sec === "C") {
+          const mCode = MONTHS_2027[item.monthNum - 2] ? MONTHS_2027[item.monthNum - 2].code : "";
+          if (!paidMonthsSet.has(mCode)) continue;
+        }
         const basePrice = Number(item.prices[thn] || 0);
         const active = !excludedSet.has(item.id);
         let amount = active ? basePrice : 0;
@@ -3528,11 +3585,10 @@
       }
 
       const paid = Number(Number(student.paid || 0).toFixed(2));
-      // Baki Bayaran (Bhg A & C): Bahagian A + Bahagian C (RM30 x 11 = RM330.00) ditolak Sudah Dibayar
       const mandatoryTotal = Number((totalA + totalC).toFixed(2));
       const arrears = Number(Math.max(0, mandatoryTotal - paid).toFixed(2));
       const grandTotal = Number((totalA + totalB + totalC).toFixed(2));
-      const balance = arrears;
+      const balance = Number(Math.max(0, grandTotal - paid).toFixed(2));
       return {
         totalA: Number(totalA.toFixed(2)),
         totalB: Number(totalB.toFixed(2)),
@@ -3624,6 +3680,7 @@
         badgeEl.innerHTML = `<span class="badge badge-unpaid">❗ BELUM BAYAR</span>`;
       }
 
+      const stA = document.getElementById("stTotalA"); if (stA) stA.textContent = formatMoney(totals.totalA);
       document.getElementById("stGrandTotal").textContent = formatMoney(totals.grandTotal);
       document.getElementById("stPaid").textContent = formatMoney(totals.paid);
       document.getElementById("stBalance").textContent = formatMoney(totals.balance);
@@ -3679,7 +3736,12 @@
           <td></td>
         </tr>`;
 
-      const dueCItems = FEE_CATALOG.filter(i => i.sec === "C");
+      const stPaidMonths = new Set(Array.isArray(student.monthlyPaid) ? student.monthlyPaid : []);
+      const dueCItems = FEE_CATALOG.filter(i => {
+        if (i.sec !== "C") return false;
+        const mc = MONTHS_2027[i.monthNum - 2] ? MONTHS_2027[i.monthNum - 2].code : "";
+        return stPaidMonths.has(mc);
+      });
       if (dueCItems.length > 0) {
         html += `<tr class="section-row"><td colspan="4">BAHAGIAN C — YURAN BULANAN (FEBRUARI – DISEMBER • RM 30.00 / BULAN)</td></tr>`;
         for (const item of dueCItems) {
@@ -3714,7 +3776,7 @@
           <td></td>
         </tr>
         <tr class="grandtotal-row">
-          <td colspan="2" class="text-right">BAKI BAYARAN (BAHAGIAN A &amp; C)</td>
+          <td colspan="2" class="text-right">BAKI BAYARAN (A+B+C)</td>
           <td class="text-right">RM ${totals.balance.toFixed(2)}</td>
           <td></td>
         </tr>
@@ -4834,6 +4896,20 @@
         .replace(/\)/g, "\\)");
     }
 
+    function getLogoJpegBytes() {
+      try {
+        const img = document.querySelector(".crest-wrap img");
+        if (!img || !img.src || !img.src.startsWith("data:image/jpeg;base64,")) return null;
+        const b64 = img.src.split(",")[1];
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      } catch (e) {
+        return null;
+      }
+    }
+
     function buildReceiptPdfBlob(student) {
       const thn = Number(student.tahun) || 2;
       const t = computeStudentTotals(student);
@@ -4841,69 +4917,153 @@
       const kg = schoolSettings.ketuaGuru || "USTAZAH ASANAH BINTI MOHAMED RASHID";
       const gk = (student.teacherSign && student.teacherSign !== "-") ? student.teacherSign : (CLASS_TEACHERS[thn] || "-");
       const paidMonths = Array.isArray(student.monthlyPaid) ? student.monthlyPaid : [];
+      const exSet = new Set(student.excluded || []);
       const statusText = (t.balance <= 0 && t.grandTotal > 0) ? "LUNAS / SELESAI" : (t.paid > 0 ? "BAYARAN SEBAHAGIAN" : "BELUM BAYAR");
       const todayStr = new Date().toLocaleDateString("ms-MY");
       const receiptNo = `RES-UBD-${yr}-${String(student.id || "0").replace(/[^A-Z0-9]/gi, "")}`;
+      const logoBytes = getLogoJpegBytes();
 
-      const lines = [
-        { text: "SAR KAFA UBUDIAH AL JARIAH (CYQ4009)", size: 14, bold: true },
-        { text: "LORONG KARYAWAN 20, TAMAN GURU, 25150 KUANTAN, PAHANG", size: 9, bold: false },
-        { text: `RESIT RASMI PEMBAYARAN YURAN & BUKU SESI ${yr}`, size: 12, bold: true },
-        { text: "------------------------------------------------------------------------", size: 10, bold: false },
-        { text: `No. Resit   : ${receiptNo}        Tarikh: ${todayStr}`, size: 10, bold: false },
-        { text: `Nama Murid  : ${student.name}`, size: 10, bold: true },
-        { text: `Kelas       : ${student.className} (Tahun ${thn})`, size: 10, bold: false },
-        { text: `No. MyKid/IC: ${formatIcDisplay(student.ic)}`, size: 10, bold: false },
-        { text: `No. Telefon : ${student.phone || "-"}`, size: 10, bold: false },
-        { text: `Guru Kelas  : ${gk}`, size: 10, bold: false },
-        { text: "------------------------------------------------------------------------", size: 10, bold: false },
-        { text: `Bahagian A (Pendaftaran & Tahunan)              : RM ${t.totalA.toFixed(2)}`, size: 10, bold: false },
-        { text: `Bahagian B [Pilihan] (Buku & Kelengkapan)            : RM ${t.totalB.toFixed(2)}`, size: 10, bold: false },
-        { text: `Bahagian C (Bulanan Terkini, RM30/bln)               : RM ${t.totalC.toFixed(2)}`, size: 10, bold: false },
-        { text: `JUMLAH KESELURUHAN (A+B+BULANAN)                      : RM ${t.grandTotal.toFixed(2)}`, size: 11, bold: true },
-        { text: `JUMLAH DITERIMA                                 : RM ${t.paid.toFixed(2)}`, size: 11, bold: true },
-        { text: `BAKI BAYARAN KESELURUHAN                          : RM ${t.balance.toFixed(2)}`, size: 11, bold: true },
-        { text: `Status Bayaran                                  : ${statusText}`, size: 10, bold: true },
-        { text: "------------------------------------------------------------------------", size: 10, bold: false },
-        { text: `Bahagian C (Bulanan Terkini, RM30/bln): ${paidMonths.length}/11 Bulan (RM ${(paidMonths.length * 30).toFixed(2)})`, size: 10, bold: false },
-        { text: `Bulan Dibayar: ${paidMonths.length ? paidMonths.join(", ") : "Tiada"}`, size: 9, bold: false },
-        { text: `Catatan: ${student.note || "-"}`, size: 9, bold: false },
-        { text: "------------------------------------------------------------------------", size: 10, bold: false },
-        { text: `Disahkan oleh Ketua Guru: ${kg}`, size: 9, bold: false },
-        { text: "Resit ini dijana secara digital oleh Sistem Yuran SAR KAFA Ubudiah.", size: 8, bold: false }
-      ];
-
-      let stream = "BT\n";
-      let y = 785;
-      for (const ln of lines) {
-        const font = ln.bold ? "/F2" : "/F1";
-        stream += `${font} ${ln.size} Tf\n1 0 0 1 48 ${y} Tm\n(${pdfEscapeText(ln.text)}) Tj\n`;
-        y -= (ln.size >= 12 ? 20 : 16);
+      // Kumpul semua item yang ditick (Bahagian A, B, C)
+      const paidMonthsSet = new Set(paidMonths);
+      const activeItems = [];
+      for (const item of FEE_CATALOG) {
+        if (item.sec === "C") {
+          const mc = MONTHS_2027[item.monthNum - 2] ? MONTHS_2027[item.monthNum - 2].code : "";
+          if (!paidMonthsSet.has(mc)) continue;
+        }
+        if (exSet.has(item.id)) continue;
+        let amt = Number(item.prices[thn] || 0);
+        if (item.id === "B9" && student.extra2XL) amt += 5.00;
+        if (amt <= 0) continue;
+        activeItems.push({ sec: item.sec, name: item.name, amt });
       }
-      stream += "ET";
 
-      const objs = [
-        "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
-        "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
-        "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>\nendobj\n",
-        `4 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj\n`,
-        "5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>\nendobj\n",
-        "6 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>\nendobj\n"
-      ];
+      // Bina strim grafik resit rasmi 1 muka surat A4 (595 x 842)
+      let s = "";
+      // Sempadan luar resit rasmi
+      s += "0.08 0.33 0.18 RG 1.5 w 30 30 535 784 re S\n";
+      // Jalur pengepala hijau
+      s += "0.08 0.33 0.18 rg 30 746 535 68 re f\n";
+      // Logo sekolah di kiri atas
+      if (logoBytes) {
+        s += "q 52 0 0 52 42 754 cm /Im1 Do Q\n";
+      }
+      // Tajuk Sekolah
+      s += "1 1 1 rg BT\n";
+      s += `/F2 12.5 Tf 1 0 0 1 104 790 Tm (${pdfEscapeText("SAR KAFA UBUDIAH AL JARIAH (CYQ4009)")}) Tj\n`;
+      s += `/F1 7.8 Tf 1 0 0 1 104 776 Tm (${pdfEscapeText("LORONG KARYAWAN 20, TAMAN GURU, 25150 KUANTAN, PAHANG DARUL MAKMUR")}) Tj\n`;
+      s += `/F1 7.8 Tf 1 0 0 1 104 764 Tm (${pdfEscapeText("Tel: 014-8229441 / 019-9509137  |  E-mel: sarkafa.alubudiahaljariah@gmail.com")}) Tj\n`;
+      s += "ET\n";
 
-      let pdf = "%PDF-1.4\n";
+      // Lencana RESIT RASMI di kanan atas
+      s += "0.98 0.80 0.08 rg 454 764 98 32 re f\n";
+      s += "0.02 0.18 0.09 rg BT /F2 10.5 Tf 1 0 0 1 468 777 Tm (RESIT RASMI) Tj ET\n";
+
+      // Kotak Maklumat Murid & Resit
+      s += "0.97 0.98 0.99 rg 40 676 515 62 re f\n";
+      s += "0.80 0.84 0.88 RG 0.6 w 40 676 515 62 re S\n";
+      s += "0 0 0 rg BT\n";
+      s += `/F2 9.5 Tf 1 0 0 1 48 724 Tm (${pdfEscapeText("RESIT RASMI PEMBAYARAN YURAN & BUKU SESI " + yr)}) Tj\n`;
+      s += `/F1 8.2 Tf 1 0 0 1 400 724 Tm (${pdfEscapeText("No: " + receiptNo + "  |  " + todayStr)}) Tj\n`;
+      s += `/F2 8.5 Tf 1 0 0 1 48 709 Tm (${pdfEscapeText("Nama Murid : " + student.name)}) Tj\n`;
+      s += `/F1 8.2 Tf 1 0 0 1 48 696 Tm (${pdfEscapeText("Kelas      : " + student.className + " (Tahun " + thn + ")")}) Tj `;
+      s += `/F1 8.2 Tf 1 0 0 1 320 696 Tm (${pdfEscapeText("No. MyKid/IC : " + formatIcDisplay(student.ic))}) Tj\n`;
+      s += `/F1 8.2 Tf 1 0 0 1 48 683 Tm (${pdfEscapeText("No. Telefon: " + (student.phone || "-"))}) Tj `;
+      s += `/F2 8.2 Tf 1 0 0 1 320 683 Tm (${pdfEscapeText("Status       : " + statusText)}) Tj\n`;
+      s += "ET\n";
+
+      // Tajuk Jadual Butiran
+      s += "0.89 0.92 0.94 rg 40 652 515 16 re f\n";
+      s += "0.60 0.65 0.70 RG 0.6 w 40 652 515 16 re S\n";
+      s += "0 0 0 rg BT /F2 8 Tf 1 0 0 1 48 657 Tm (BIL) Tj 1 0 0 1 74 657 Tm (BUTIRAN YURAN & BUKU (A + B + C)) Tj 1 0 0 1 492 657 Tm (AMAUN (RM)) Tj ET\n";
+
+      // Kira jarak baris dinamik supaya kesemua item + ringkasan + tandatangan MUAT 1 MUKA SURAT!
+      const tableTop = 652;
+      const summaryTop = 212;
+      const availH = tableTop - summaryTop; // ~440 pt
+      const rowStep = Math.min(13.5, Math.max(10.2, availH / Math.max(1, activeItems.length + 1)));
+      const fontSz = rowStep < 11.5 ? 7.3 : 8.0;
+
+      let y = tableTop - rowStep + 3;
+      activeItems.forEach((it, idx) => {
+        const secTag = it.sec === "A" ? "[Bhg A]" : (it.sec === "B" ? "[Bhg B]" : "[Bhg C]");
+        s += `0.88 0.90 0.92 RG 0.4 w 40 ${y - 3} m 555 ${y - 3} l S\n`;
+        s += `0 0 0 rg BT /F1 ${fontSz} Tf 1 0 0 1 48 ${y} Tm (${idx + 1}) Tj 1 0 0 1 74 ${y} Tm (${pdfEscapeText(secTag + " " + it.name.slice(0, 66))}) Tj 1 0 0 1 494 ${y} Tm (${pdfEscapeText("RM " + it.amt.toFixed(2))}) Tj ET\n`;
+        y -= rowStep;
+      });
+
+      // Kotak Ringkasan Jumlah di bahagian bawah (sentiasa muat pada kedudukan tetap y=112..206)
+      s += "0.94 0.99 0.96 rg 40 116 515 88 re f\n";
+      s += "0.08 0.33 0.18 RG 0.8 w 40 116 515 88 re S\n";
+      s += "0 0 0 rg BT\n";
+      s += `/F1 8.5 Tf 1 0 0 1 50 189 Tm (${pdfEscapeText("Bahagian A (Pendaftaran/Tahunan): RM " + t.totalA.toFixed(2))}) Tj `;
+      s += `/F1 8.5 Tf 1 0 0 1 315 189 Tm (${pdfEscapeText("Bahagian B (Buku/Kelengkapan): RM " + t.totalB.toFixed(2))}) Tj\n`;
+      s += `/F1 8.5 Tf 1 0 0 1 50 175 Tm (${pdfEscapeText("Bahagian C (Bulanan " + paidMonths.length + " bln): RM " + t.totalC.toFixed(2))}) Tj `;
+      s += `/F2 9.5 Tf 1 0 0 1 315 175 Tm (${pdfEscapeText("JUMLAH (A+B+C): RM " + t.grandTotal.toFixed(2))}) Tj\n`;
+      s += `/F2 9.5 Tf 1 0 0 1 50 158 Tm (${pdfEscapeText("SUDAH DIBAYAR : RM " + t.paid.toFixed(2))}) Tj `;
+      s += `/F2 9.5 Tf 1 0 0 1 315 158 Tm (${pdfEscapeText("BAKI BAYARAN (A+B+C): RM " + t.balance.toFixed(2))}) Tj\n`;
+      s += `/F1 7.8 Tf 1 0 0 1 50 140 Tm (${pdfEscapeText("Bulan Dibayar (Bhg C): " + (paidMonths.length ? paidMonths.join(", ") : "Tiada"))}) Tj\n`;
+      s += `/F1 7.8 Tf 1 0 0 1 50 126 Tm (${pdfEscapeText("Catatan: " + (student.note || "-").slice(0, 88))}) Tj\n`;
+      s += "ET\n";
+
+      // Ruang Tandatangan Guru Kelas & Ketua Guru
+      s += "0.35 0.40 0.45 RG 0.7 w 45 78 m 245 78 l S 345 78 m 550 78 l S\n";
+      s += "0 0 0 rg BT\n";
+      s += `/F2 8 Tf 1 0 0 1 45 67 Tm (Guru Kelas:) Tj 1 0 0 1 345 67 Tm (Disahkan oleh Ketua Guru:) Tj\n`;
+      s += `/F1 8 Tf 1 0 0 1 45 56 Tm (${pdfEscapeText(gk.slice(0, 40))}) Tj 1 0 0 1 345 56 Tm (${pdfEscapeText(kg.slice(0, 40))}) Tj\n`;
+      s += `/F1 7.2 Tf 1 0 0 1 145 38 Tm (${pdfEscapeText("Resit rasmi ini dijana oleh Sistem Yuran SAR KAFA Ubudiah Al Jariah.")}) Tj\n`;
+      s += "ET";
+
+      const enc = new TextEncoder();
+      const parts = [];
       const offsets = [0];
-      for (const o of objs) {
-        offsets.push(pdf.length);
-        pdf += o;
+      let byteLen = 0;
+
+      function pushStr(str) {
+        const b = enc.encode(str);
+        parts.push(b);
+        byteLen += b.length;
       }
-      const xrefPos = pdf.length;
-      pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+      function pushBytes(u8) {
+        parts.push(u8);
+        byteLen += u8.length;
+      }
+
+      pushStr("%PDF-1.4\n");
+      offsets.push(byteLen);
+      pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+      offsets.push(byteLen);
+      pushStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+      offsets.push(byteLen);
+      const xobjRef = logoBytes ? " /XObject << /Im1 7 0 R >>" : "";
+      pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >>${xobjRef} >> >>\nendobj\n`);
+      offsets.push(byteLen);
+      const streamBytes = enc.encode(s);
+      pushStr(`4 0 obj\n<< /Length ${streamBytes.length} >>\nstream\n`);
+      pushBytes(streamBytes);
+      pushStr("\nendstream\nendobj\n");
+      offsets.push(byteLen);
+      pushStr("5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n");
+      offsets.push(byteLen);
+      pushStr("6 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n");
+
+      const totalObjs = logoBytes ? 7 : 6;
+      if (logoBytes) {
+        offsets.push(byteLen);
+        pushStr(`7 0 obj\n<< /Type /XObject /Subtype /Image /Width 240 /Height 240 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${logoBytes.length} >>\nstream\n`);
+        pushBytes(logoBytes);
+        pushStr("\nendstream\nendobj\n");
+      }
+
+      const xrefPos = byteLen;
+      let xref = `xref\n0 ${totalObjs + 1}\n0000000000 65535 f \n`;
       for (let i = 1; i < offsets.length; i++) {
-        pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+        xref += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
       }
-      pdf += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
-      return new Blob([pdf], { type: "application/pdf" });
+      xref += `trailer\n<< /Size ${totalObjs + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+      pushStr(xref);
+
+      return new Blob(parts, { type: "application/pdf" });
     }
 
     async function sendReceiptPdfWhatsApp(id) {
@@ -4969,105 +5129,157 @@
       const logoSrc = logoImg ? logoImg.src : "";
 
       const excludedSet = new Set(s.excluded || []);
-      let rowsHtml = "";
+      const rPaidMonths = new Set(Array.isArray(s.monthlyPaid) ? s.monthlyPaid : []);
       let rcptBil = 0;
+      let rowsHtml = "";
       FEE_CATALOG.forEach((item) => {
-
-        const base = Number(item.prices[thn] || 0);
-        const active = !excludedSet.has(item.id);
-        let amt = active ? base : 0;
-        if (item.id === "B9" && active && s.extra2XL) amt += 5.00;
-        if (base === 0 && amt === 0) return;
+        if (item.sec === "C") {
+          const rMc = MONTHS_2027[item.monthNum - 2] ? MONTHS_2027[item.monthNum - 2].code : "";
+          if (!rPaidMonths.has(rMc)) return;
+        }
+        if (excludedSet.has(item.id)) return;
+        let amt = Number(item.prices[thn] || 0);
+        if (item.id === "B9" && s.extra2XL) amt += 5.00;
+        if (amt <= 0) return;
         rcptBil++;
         const tag = item.sec === "B" ? " [Pilihan]" : (item.sec === "C" ? " [Bhg C]" : " [Bhg A]");
         rowsHtml += `
           <tr>
-            <td style="text-align:center; padding:4px 6px; border:1px solid #cbd5e1;">${rcptBil}</td>
-            <td style="padding:4px 6px; border:1px solid #cbd5e1;">${escapeHtml(item.name)}${tag}${active ? "" : " (Dikecualikan)"}</td>
-            <td style="text-align:right; padding:4px 6px; border:1px solid #cbd5e1;">RM ${amt.toFixed(2)}</td>
+            <td style="text-align:center; padding:2px 5px; border:1px solid #cbd5e1;">${rcptBil}</td>
+            <td style="padding:2px 5px; border:1px solid #cbd5e1;">${escapeHtml(item.name)}${tag}</td>
+            <td style="text-align:right; padding:2px 5px; border:1px solid #cbd5e1;">RM ${amt.toFixed(2)}</td>
           </tr>
         `;
       });
 
       return `
-        <div style="border:2px solid #14532d; padding:18px; border-radius:6px; max-width:740px; margin:0 auto;">
-          <div style="display:flex; align-items:center; gap:14px; border-bottom:2px solid #14532d; padding-bottom:10px; margin-bottom:12px;">
-            ${logoSrc ? `<img src="${logoSrc}" style="width:62px; height:62px; border-radius:50%; object-fit:cover; border:1px solid #14532d;" />` : ""}
+        <div style="border:2px solid #14532d; padding:12px 14px; border-radius:6px; max-width:750px; margin:0 auto; page-break-inside:avoid;">
+          <div style="display:flex; align-items:center; gap:12px; border-bottom:2px solid #14532d; padding-bottom:8px; margin-bottom:8px;">
+            ${logoSrc ? `<img src="${logoSrc}" style="width:52px; height:52px; border-radius:50%; object-fit:cover; border:1px solid #14532d;" />` : ""}
             <div style="flex:1;">
-              <div style="font-size:14pt; font-weight:bold; color:#14532d;">SAR KAFA UBUDIAH AL JARIAH (CYQ4009)</div>
-              <div style="font-size:8.5pt; color:#334155;">LORONG KARYAWAN 20, TAMAN GURU 25150, KUANTAN, PAHANG DARUL MAKMUR</div>
-              <div style="font-size:8.5pt; color:#334155;">Tel: 014-8229441 / 019-9509137 &bull; E-mel: sarkafa.alubudiahaljariah@gmail.com</div>
+              <div style="font-size:12.5pt; font-weight:bold; color:#14532d;">SAR KAFA UBUDIAH AL JARIAH (CYQ4009)</div>
+              <div style="font-size:7.8pt; color:#334155;">LORONG KARYAWAN 20, TAMAN GURU 25150, KUANTAN, PAHANG DARUL MAKMUR</div>
+              <div style="font-size:7.8pt; color:#334155;">Tel: 014-8229441 / 019-9509137 &bull; E-mel: sarkafa.alubudiahaljariah@gmail.com</div>
             </div>
             <div style="text-align:right;">
-              <div style="font-size:11pt; font-weight:bold; background:#14532d; color:#fff; padding:4px 10px; border-radius:4px;">RESIT RASMI</div>
-              <div style="font-size:8.5pt; margin-top:4px;"><strong>No:</strong> ${receiptNo}</div>
-              <div style="font-size:8.5pt;"><strong>Tarikh:</strong> ${todayStr}</div>
+              <div style="font-size:10pt; font-weight:bold; background:#14532d; color:#fff; padding:3px 9px; border-radius:4px;">RESIT RASMI</div>
+              <div style="font-size:8pt; margin-top:3px;"><strong>No:</strong> ${receiptNo}</div>
+              <div style="font-size:8pt;"><strong>Tarikh:</strong> ${todayStr}</div>
             </div>
           </div>
 
-          <table style="width:100%; border-collapse:collapse; margin-bottom:12px; font-size:9.5pt;">
+          <table style="width:100%; border-collapse:collapse; margin-bottom:8px; font-size:8.5pt;">
             <tr>
-              <td style="padding:3px 6px; width:18%;"><strong>Nama Murid</strong></td>
-              <td style="padding:3px 6px; width:42%;">: ${escapeHtml(s.name)}</td>
-              <td style="padding:3px 6px; width:16%;"><strong>Kelas</strong></td>
-              <td style="padding:3px 6px; width:24%;">: ${escapeHtml(s.className)} (Tahun ${thn})</td>
+              <td style="padding:2px 4px; width:16%;"><strong>Nama Murid</strong></td>
+              <td style="padding:2px 4px; width:44%;">: ${escapeHtml(s.name)}</td>
+              <td style="padding:2px 4px; width:15%;"><strong>Kelas</strong></td>
+              <td style="padding:2px 4px; width:25%;">: ${escapeHtml(s.className)} (Tahun ${thn})</td>
             </tr>
             <tr>
-              <td style="padding:3px 6px;"><strong>No. MyKid/IC</strong></td>
-              <td style="padding:3px 6px;">: ${formatIcDisplay(s.ic)}</td>
-              <td style="padding:3px 6px;"><strong>No. Telefon</strong></td>
-              <td style="padding:3px 6px;">: ${escapeHtml(s.phone || "-")}</td>
+              <td style="padding:2px 4px;"><strong>No. MyKid/IC</strong></td>
+              <td style="padding:2px 4px;">: ${formatIcDisplay(s.ic)}</td>
+              <td style="padding:2px 4px;"><strong>No. Telefon</strong></td>
+              <td style="padding:2px 4px;">: ${escapeHtml(s.phone || "-")}</td>
             </tr>
             <tr>
-              <td style="padding:3px 6px;"><strong>Sesi</strong></td>
-              <td style="padding:3px 6px;">: ${yr}</td>
-              <td style="padding:3px 6px;"><strong>Status</strong></td>
-              <td style="padding:3px 6px;">: <strong>${statusText}</strong></td>
+              <td style="padding:2px 4px;"><strong>Sesi</strong></td>
+              <td style="padding:2px 4px;">: ${yr}</td>
+              <td style="padding:2px 4px;"><strong>Status</strong></td>
+              <td style="padding:2px 4px;">: <strong>${statusText}</strong></td>
             </tr>
           </table>
 
-          <table style="width:100%; border-collapse:collapse; margin-bottom:12px; font-size:8.5pt;">
+          <table style="width:100%; border-collapse:collapse; margin-bottom:8px; font-size:7.8pt;">
             <thead>
-              <tr style="background:#f1f5f9;">
-                <th style="width:36px; text-align:center; padding:5px 6px; border:1px solid #94a3b8; color:#000; background:#e2e8f0;">BIL</th>
-                <th style="text-align:left; padding:5px 6px; border:1px solid #94a3b8; color:#000; background:#e2e8f0;">BUTIRAN YURAN &amp; BUKU (A + B + BULANAN)</th>
-                <th style="width:110px; text-align:right; padding:5px 6px; border:1px solid #94a3b8; color:#000; background:#e2e8f0;">AMAUN (RM)</th>
+              <tr>
+                <th style="width:32px; text-align:center; padding:3px 5px; border:1px solid #94a3b8; color:#000; background:#e2e8f0;">BIL</th>
+                <th style="text-align:left; padding:3px 5px; border:1px solid #94a3b8; color:#000; background:#e2e8f0;">BUTIRAN YURAN &amp; BUKU (A + B + C)</th>
+                <th style="width:95px; text-align:right; padding:3px 5px; border:1px solid #94a3b8; color:#000; background:#e2e8f0;">AMAUN (RM)</th>
               </tr>
             </thead>
             <tbody>
               ${rowsHtml}
               <tr>
-                <td colspan="2" style="text-align:right; padding:5px 8px; border:1px solid #94a3b8; font-weight:bold;">JUMLAH KESELURUHAN (A + B + BULANAN)</td>
-                <td style="text-align:right; padding:5px 8px; border:1px solid #94a3b8; font-weight:bold;">RM ${t.grandTotal.toFixed(2)}</td>
+                <td colspan="2" style="text-align:right; padding:3px 6px; border:1px solid #94a3b8; font-weight:bold;">JUMLAH KESELURUHAN (A + B + C)</td>
+                <td style="text-align:right; padding:3px 6px; border:1px solid #94a3b8; font-weight:bold;">RM ${t.grandTotal.toFixed(2)}</td>
               </tr>
               <tr>
-                <td colspan="2" style="text-align:right; padding:5px 8px; border:1px solid #94a3b8; font-weight:bold; background:#f0fdf4;">JUMLAH DITERIMA / DIBAYAR</td>
-                <td style="text-align:right; padding:5px 8px; border:1px solid #94a3b8; font-weight:bold; background:#f0fdf4;">RM ${t.paid.toFixed(2)}</td>
+                <td colspan="2" style="text-align:right; padding:3px 6px; border:1px solid #94a3b8; font-weight:bold; background:#f0fdf4;">JUMLAH DITERIMA / DIBAYAR</td>
+                <td style="text-align:right; padding:3px 6px; border:1px solid #94a3b8; font-weight:bold; background:#f0fdf4;">RM ${t.paid.toFixed(2)}</td>
               </tr>
               <tr>
-                <td colspan="2" style="text-align:right; padding:5px 8px; border:1px solid #94a3b8; font-weight:bold; background:#fef3c7;">BAKI BAYARAN (BAHAGIAN A &amp; C)</td>
-                <td style="text-align:right; padding:5px 8px; border:1px solid #94a3b8; font-weight:bold; background:#fef3c7;">RM ${t.balance.toFixed(2)}</td>
+                <td colspan="2" style="text-align:right; padding:3px 6px; border:1px solid #94a3b8; font-weight:bold; background:#fef3c7;">BAKI BAYARAN (A + B + C)</td>
+                <td style="text-align:right; padding:3px 6px; border:1px solid #94a3b8; font-weight:bold; background:#fef3c7;">RM ${t.balance.toFixed(2)}</td>
               </tr>
             </tbody>
           </table>
 
-          <div style="font-size:8.5pt; margin-bottom:16px;">
+          <div style="font-size:8pt; margin-bottom:10px;">
             <strong>Catatan:</strong> ${escapeHtml(s.note || "-")}
           </div>
 
-          <div style="display:flex; justify-content:space-between; gap:20px; margin-top:22px; font-size:8.5pt;">
-            <div style="width:45%; border-top:1px solid #475569; padding-top:4px;">
+          <div style="display:flex; justify-content:space-between; gap:20px; margin-top:14px; font-size:8pt;">
+            <div style="width:45%; border-top:1px solid #475569; padding-top:3px;">
               <strong>Guru Kelas:</strong><br />${escapeHtml(gk)}
             </div>
-            <div style="width:45%; border-top:1px solid #475569; padding-top:4px;">
+            <div style="width:45%; border-top:1px solid #475569; padding-top:3px;">
               <strong>Disahkan oleh Ketua Guru:</strong><br />${escapeHtml(kg)}
             </div>
           </div>
-          <div style="text-align:center; font-size:7.5pt; color:#64748b; margin-top:12px;">
-            Resit ini dijana secara rasmi oleh Sistem Yuran SAR KAFA Ubudiah Al Jariah.
+          <div style="text-align:center; font-size:7.2pt; color:#64748b; margin-top:8px;">
+            Resit rasmi ini dijana oleh Sistem Yuran SAR KAFA Ubudiah Al Jariah.
           </div>
         </div>
       `;
+    }
+
+    let lastReceiptStudentId = null;
+    let lastReceiptPdfBlob = null;
+    let lastReceiptFilename = "";
+
+    function generateReceiptPdfFirst(id, justPaidAmt, method) {
+      const s = students.find(x => x.id === id);
+      if (!s) return;
+      const t = computeStudentTotals(s);
+      const yr = schoolSettings.sesiYear || "2027";
+      lastReceiptStudentId = id;
+      lastReceiptPdfBlob = buildReceiptPdfBlob(s);
+      const safeName = (s.name || "MURID").replace(/[^A-Z0-9]+/gi, "_").slice(0, 32);
+      lastReceiptFilename = `Resit_Yuran_${safeName}_${yr}.pdf`;
+
+      downloadGeneratedReceiptPdf();
+
+      const sumEl = document.getElementById("receiptReadySummary");
+      if (sumEl) {
+        const logoImg = document.querySelector(".crest-wrap img");
+        const logoSrc = logoImg ? logoImg.src : "";
+        sumEl.innerHTML =
+          `<div style="display:flex; align-items:center; gap:10px; border-bottom:1px solid #bbf7d0; padding-bottom:8px; margin-bottom:8px;">` +
+            (logoSrc ? `<img src="${logoSrc}" style="width:42px; height:42px; border-radius:50%; object-fit:cover; border:1px solid #14532d;" />` : "") +
+            `<div><strong style="color:var(--green-900);">RESIT RASMI SAR KAFA UBUDIAH AL JARIAH</strong><div style="font-size:0.76rem; color:var(--slate-600);">Sesi ${escapeHtml(yr)} • ${escapeHtml(lastReceiptFilename)}</div></div>` +
+          `</div>` +
+          `<div><strong>Murid:</strong> ${escapeHtml(s.name)} (${escapeHtml(s.className)})</div>` +
+          `<div><strong>Bayaran Disahkan:</strong> RM ${Number(justPaidAmt || 0).toFixed(2)} (${escapeHtml(method || "Tunai")})</div>` +
+          `<div><strong>Jumlah Yuran Ditanda:</strong> RM ${t.grandTotal.toFixed(2)}</div>` +
+          `<div><strong>Jumlah Sudah Dibayar:</strong> RM ${t.paid.toFixed(2)}</div>` +
+          `<div><strong>Baki Bayaran (A+B+C):</strong> RM ${t.balance.toFixed(2)}</div>`;
+      }
+      document.getElementById("receiptReadyModal").classList.add("open");
+      showToast("Bayaran disahkan & PDF resit berjaya dijana.");
+    }
+
+    function downloadGeneratedReceiptPdf() {
+      if (!lastReceiptPdfBlob) return;
+      const url = URL.createObjectURL(lastReceiptPdfBlob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = lastReceiptFilename || "Resit_Yuran_KAFA.pdf";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    function closeReceiptReadyModal() {
+      document.getElementById("receiptReadyModal").classList.remove("open");
     }
 
     function printStudentReceipt(id) {
@@ -5214,12 +5426,13 @@
       document.getElementById("payModalTitle").textContent = `💳 ${s.name}`;
       document.getElementById("payStudentMeta").innerHTML =
         `Kelas: <strong>${escapeHtml(s.className)}</strong> &bull; No. IC: <strong>${formatIcDisplay(s.ic)}</strong> &bull; Tel: <strong>${escapeHtml(s.phone || "-")}</strong>`;
+      const pmA = document.getElementById("pmTotalA"); if (pmA) pmA.textContent = formatMoney(t.totalA);
       document.getElementById("pmTotal").textContent = formatMoney(t.grandTotal);
       document.getElementById("pmPaid").textContent = formatMoney(t.paid);
       document.getElementById("pmBalance").textContent = formatMoney(t.balance);
 
       const fullChip = document.getElementById("pmFullBalanceChip");
-      if (fullChip) fullChip.textContent = `✔ Bayar Baki A+C (RM ${t.balance.toFixed(2)})`;
+      if (fullChip) fullChip.textContent = `✔ Bayar Baki A+C (RM ${t.arrears.toFixed(2)})`;
       const grandRem = Math.max(0, Number((t.grandTotal - t.paid).toFixed(2)));
       const grandChip = document.getElementById("pmAllGrandChip");
       if (grandChip) grandChip.textContent = `✔ Bayar Semua A+B+C (RM ${grandRem.toFixed(2)})`;
@@ -5279,7 +5492,7 @@
       const secCContainer = document.getElementById("pmSectionCChecklist");
       const secCTotalEl = document.getElementById("pmSectionCTotal");
       const paidMonths = new Set(Array.isArray(s.monthlyPaid) ? s.monthlyPaid : []);
-      if (secCTotalEl) secCTotalEl.textContent = `Ditanda: ${paidMonths.size}/11 Bln (RM ${(paidMonths.size * 30).toFixed(2)}) • Jumlah C: ${formatMoney(t.totalC)}`;
+      if (secCTotalEl) secCTotalEl.textContent = `Ditanda: ${paidMonths.size}/11 Bln • ${formatMoney(t.totalC)}`;
       if (secCContainer) {
         secCContainer.innerHTML = MONTHS_2027.map(m => {
           const checked = paidMonths.has(m.code);
@@ -5296,6 +5509,8 @@
       const autoAmount = Math.max(0, Number((t.grandTotal - t.paid).toFixed(2)));
       const amtInp = document.getElementById("pmAmountInput");
       if (amtInp) amtInp.value = autoAmount.toFixed(2);
+      const editPaidInp = document.getElementById("pmEditPaidInput");
+      if (editPaidInp) editPaidInp.value = t.paid.toFixed(2);
     }
 
     function togglePayMonthItem(monthCode, isChecked) {
@@ -5345,6 +5560,22 @@
       renderAdminTable();
     }
 
+    function setAllPaySectionB(checked) {
+      const s = students.find(x => x.id === payStudentId);
+      if (!s) return;
+      const thn = Number(s.tahun) || 2;
+      const exSet = new Set(s.excluded || []);
+      FEE_CATALOG.filter(i => i.sec === "B" && Number(i.prices[thn] || 0) > 0).forEach(item => {
+        if (checked) exSet.delete(item.id);
+        else exSet.add(item.id);
+      });
+      s.excluded = Array.from(exSet);
+      saveStudents();
+      enqueueDelta("upsert", s);
+      refreshPayModalSummary(s);
+      renderAdminTable();
+    }
+
     function togglePayExtra2XL(isChecked) {
       const s = students.find(x => x.id === payStudentId);
       if (!s) return;
@@ -5363,6 +5594,35 @@
       document.getElementById("pmAmountInput").value = rem.toFixed(2);
     }
 
+
+    function saveEditedPaidAmount() {
+      const s = students.find(x => x.id === payStudentId);
+      if (!s) return;
+      const newVal = Math.max(0, parseFloat(document.getElementById("pmEditPaidInput").value) || 0);
+      s.paid = Number(newVal.toFixed(2));
+      const today = new Date().toLocaleDateString("ms-MY");
+      const editLog = `Bayaran disunting kepada RM ${s.paid.toFixed(2)} (${today})`;
+      s.note = s.note ? `${s.note} | ${editLog}` : editLog;
+      saveStudents();
+      enqueueDelta("upsert", s);
+      refreshPayModalSummary(s);
+      renderAdminTable();
+      showToast(`Jumlah bayaran ${s.name} dikemas kini kepada RM ${s.paid.toFixed(2)}.`);
+    }
+
+    function deleteStudentPayment() {
+      const s = students.find(x => x.id === payStudentId);
+      if (!s) return;
+      if (!confirm(`Padam rekod bayaran bagi ${s.name} dan tetapkan semula kepada RM 0.00?`)) return;
+      s.paid = 0;
+      s.note = "";
+      saveStudents();
+      enqueueDelta("upsert", s);
+      refreshPayModalSummary(s);
+      renderAdminTable();
+      showToast(`Rekod bayaran ${s.name} telah dipadam (RM 0.00).`);
+    }
+
     function closePayModal() {
       document.getElementById("payModal").classList.remove("open");
       payStudentId = null;
@@ -5372,7 +5632,7 @@
       const s = students.find(x => x.id === payStudentId);
       if (!s) return;
       const t = computeStudentTotals(s);
-      document.getElementById("pmAmountInput").value = t.balance.toFixed(2);
+      document.getElementById("pmAmountInput").value = t.arrears.toFixed(2);
     }
 
     function submitPaymentModal(e) {
@@ -5397,8 +5657,8 @@
       renderAdminTable();
       document.getElementById("pmAmountInput").value = "";
       document.getElementById("pmNoteInput").value = "";
-      showToast(`Bayaran RM ${addAmt.toFixed(2)} disahkan. Menjana resit rasmi...`);
-      printStudentReceipt(s.id);
+      closePayModal();
+      generateReceiptPdfFirst(s.id, addAmt, method);
     }
 
 
