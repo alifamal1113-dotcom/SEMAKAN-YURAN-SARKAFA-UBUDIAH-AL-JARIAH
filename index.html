@@ -768,14 +768,14 @@
 
       #teacherDashboard th:nth-child(1) { width: 32px; }   /* SELECT */
       #teacherDashboard th:nth-child(2) { width: 32px; }   /* # */
-      #teacherDashboard th:nth-child(3) { width: 16%; }    /* NAMA PELAJAR */
+      #teacherDashboard th:nth-child(3) { width: 23%; }    /* NAMA PELAJAR */
       #teacherDashboard th:nth-child(4) { width: 86px; }   /* KELAS */
       #teacherDashboard th:nth-child(5) { width: 122px; }  /* NO. MYKID / IC */
       #teacherDashboard th:nth-child(6) { width: 102px; }  /* NO. TELEFON */
       #teacherDashboard th:nth-child(7) { width: 68px; }   /* JUMLAH */
       #teacherDashboard th:nth-child(8) { width: 86px; }   /* DITERIMA */
       #teacherDashboard th:nth-child(9) { width: 64px; }   /* BAKI */
-      #teacherDashboard th:nth-child(10) { width: 325px; } /* TINDAKAN */
+      #teacherDashboard th:nth-child(10) { width: 170px; } /* TINDAKAN */
 
       #teacherDashboard .inline-input {
         min-height: 34px !important;
@@ -931,26 +931,18 @@
           <div id="stStatusBadge"></div>
         </div>
 
-        <div class="summary-grid">
-          <div class="stat-box">
-            <div class="stat-label">Jumlah Bahagian A</div>
-            <div class="stat-val" id="stTotalA">RM 0.00</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">Jumlah Bahagian B</div>
-            <div class="stat-val" id="stTotalB">RM 0.00</div>
-          </div>
+        <div class="summary-grid" style="grid-template-columns: repeat(3, 1fr);">
           <div class="stat-box highlight">
-            <div class="stat-label">Jumlah Perlu Dibayar</div>
+            <div class="stat-label">Jumlah Keseluruhan (A+B+Bulanan)</div>
             <div class="stat-val" id="stGrandTotal">RM 0.00</div>
           </div>
           <div class="stat-box">
             <div class="stat-label">Sudah Dibayar</div>
-            <div class="stat-val" id="stPaid" style="color:var(--green-800);">RM 0.00</div>
+            <div class="stat-val" id="stPaid">RM 0.00</div>
           </div>
           <div class="stat-box balance">
-            <div class="stat-label">Baki Tertunggak</div>
-            <div class="stat-val" id="stBalance" style="color:var(--red-700);">RM 0.00</div>
+            <div class="stat-label">Baki Perlu Dibayar</div>
+            <div class="stat-val" id="stBalance">RM 0.00</div>
           </div>
         </div>
 
@@ -966,14 +958,6 @@
             </thead>
             <tbody id="statementTableBody"></tbody>
           </table>
-        </div>
-
-        <div style="margin: 14px 0; padding: 12px 14px; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 12px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
-            <strong style="font-size:0.86rem; color:var(--green-900);">📅 Rekod Yuran Bulanan 2027 (Februari – Disember • RM 30.00 / bulan)</strong>
-            <span id="stMonthlySummary" style="font-size:0.82rem; font-weight:800; color:var(--green-800);">0/11 Bulan (RM 0.00)</span>
-          </div>
-          <div id="stMonthlyGrid" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
         </div>
 
         <div style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:12px; padding:12px; font-size:0.84rem; color:var(--slate-700);">
@@ -1315,18 +1299,18 @@
     </div>
   </div>
 
-  <!-- MODAL BAYARAN & SEMAKAN YURAN MESRA PENGGUNA -->
+  <!-- MODAL BAYARAN & SEMAKAN YURAN BERSEPADU (A + B + BULANAN) -->
   <div id="payModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box" style="max-width:560px;">
+    <div class="modal-box" style="max-width:580px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="margin:0; font-size:1.05rem; color:var(--green-900);" id="payModalTitle">💳 Rekod Bayaran &amp; Semakan Yuran</h3>
+        <h3 style="margin:0; font-size:1.05rem; color:var(--green-900);" id="payModalTitle">💳 Urus &amp; Bayar Yuran</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="closePayModal()">✕ Tutup</button>
       </div>
       <div id="payStudentMeta" style="font-size:0.84rem; color:var(--slate-600); margin-bottom:12px;"></div>
 
-      <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; margin-bottom:14px;">
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:14px;">
         <div class="stat-box">
-          <div class="stat-label">Jumlah Yuran &amp; Buku (A+B)</div>
+          <div class="stat-label">Jumlah (A+B+Bulanan)</div>
           <div class="stat-val" id="pmTotal">RM 0.00</div>
         </div>
         <div class="stat-box highlight">
@@ -1337,18 +1321,11 @@
           <div class="stat-label">Baki Tertunggak</div>
           <div class="stat-val" id="pmBalance">RM 0.00</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">Yuran Bulanan (Feb–Dis)</div>
-          <div class="stat-val" id="pmMonthly">0/11 Bln</div>
-        </div>
       </div>
 
-      <form onsubmit="submitPaymentModal(event)" style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:12px; padding:12px;">
-        <div style="font-weight:800; font-size:0.88rem; color:var(--green-900); margin-bottom:8px;">Tambah Bayaran Baharu</div>
+      <form onsubmit="submitPaymentModal(event)" style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:12px; padding:12px; margin-bottom:12px;">
+        <div style="font-weight:800; font-size:0.88rem; color:var(--green-900); margin-bottom:8px;">Rekod Bayaran Baharu</div>
         <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
-          <button type="button" class="chip" onclick="setPayAmountPreset(50)">+ RM 50</button>
-          <button type="button" class="chip" onclick="setPayAmountPreset(100)">+ RM 100</button>
-          <button type="button" class="chip" onclick="setPayAmountPreset(150)">+ RM 150</button>
           <button type="button" class="chip" id="pmFullBalanceChip" onclick="setPayFullBalance()">✔ Bayar Baki Penuh</button>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
@@ -1366,16 +1343,18 @@
           </div>
         </div>
         <div style="margin-bottom:10px;">
-          <label for="pmNoteInput">Catatan Bayaran (Pilihan)</label>
-          <input type="text" id="pmNoteInput" placeholder="Contoh: Bayaran berperingkat / resit #001" />
+          <label for="pmNoteInput">Catatan (Pilihan)</label>
+          <input type="text" id="pmNoteInput" placeholder="Contoh: Bayaran Feb & Mac / Tunai" />
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="submit" class="btn btn-primary" style="flex:1;">✅ Rekod Bayaran</button>
-          <button type="button" class="btn btn-gold" onclick="if(payStudentId) { closePayModal(); openMonthlyModal(payStudentId); }">📅 Bulanan</button>
-          <button type="button" class="btn btn-outline" onclick="if(payStudentId) printStudentReceipt(payStudentId)">🖨️ Print</button>
-          <button type="button" class="btn btn-outline" onclick="if(payStudentId) sendReceiptPdfWhatsApp(payStudentId)">📄 PDF WA</button>
-        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">✅ Rekod Bayaran</button>
       </form>
+
+      <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="if(payStudentId) { const id=payStudentId; closePayModal(); openFeeModal(id); }">📝 Edit Item Yuran (A/B/Bulanan)</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="if(payStudentId) printStudentReceipt(payStudentId)">🖨️ Print Resit</button>
+        <button type="button" class="btn btn-gold btn-sm" onclick="if(payStudentId) sendReceiptPdfWhatsApp(payStudentId)">📄 Hantar PDF Resit (WA)</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="if(payStudentId) sendArrearsReminderWhatsApp(payStudentId)">🔔 Peringatan Tunggakan (WA)</button>
+      </div>
     </div>
   </div>
 
@@ -1428,7 +1407,19 @@
       { id: "B11", sec: "B", bil: 11, name: "BUKU NOTA PADAT UPKK TAHUN 5", prices: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 23.00, 6: 0 }, note: "" },
       { id: "B12", sec: "B", bil: 12, name: "BUKU REKOD PRESTASI MURID", prices: { 1: 5.00, 2: 5.00, 3: 5.00, 4: 5.00, 5: 5.00, 6: 5.00 }, note: "" },
       { id: "B13", sec: "B", bil: 13, name: "BUKU KEM BESTARI SOLAT TAHAP 1&2", prices: { 1: 5.50, 2: 5.50, 3: 5.50, 4: 5.50, 5: 5.50, 6: 5.50 }, note: "" },
-      { id: "B14", sec: "B", bil: 14, name: "BUKU SKOR AKHYAR UPKK (1 SET)", prices: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 39.00, 6: 0 }, note: "" }
+      { id: "B14", sec: "B", bil: 14, name: "BUKU SKOR AKHYAR UPKK (1 SET)", prices: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 39.00, 6: 0 }, note: "" },
+      // YURAN BULANAN (FEBRUARI - DISEMBER 2027: RM 30.00 / BULAN)
+      { id: "M02", sec: "C", bil: 1, name: "YURAN BULANAN FEBRUARI 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
+      { id: "M03", sec: "C", bil: 2, name: "YURAN BULANAN MAC 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
+      { id: "M04", sec: "C", bil: 3, name: "YURAN BULANAN APRIL 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
+      { id: "M05", sec: "C", bil: 4, name: "YURAN BULANAN MEI 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
+      { id: "M06", sec: "C", bil: 5, name: "YURAN BULANAN JUN 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
+      { id: "M07", sec: "C", bil: 6, name: "YURAN BULANAN JULAI 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
+      { id: "M08", sec: "C", bil: 7, name: "YURAN BULANAN OGOS 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
+      { id: "M09", sec: "C", bil: 8, name: "YURAN BULANAN SEPTEMBER 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
+      { id: "M10", sec: "C", bil: 9, name: "YURAN BULANAN OKTOBER 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
+      { id: "M11", sec: "C", bil: 10, name: "YURAN BULANAN NOVEMBER 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
+      { id: "M12", sec: "C", bil: 11, name: "YURAN BULANAN DISEMBER 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" }
     ];
 
     const STORAGE_KEY = "kafa_ubudiah_students_2027_v5";
@@ -3216,6 +3207,7 @@
       const excludedSet = new Set(student.excluded || []);
       let totalA = 0;
       let totalB = 0;
+      let totalC = 0;
 
       for (const item of FEE_CATALOG) {
         const basePrice = Number(item.prices[thn] || 0);
@@ -3225,15 +3217,17 @@
           amount += 5.00;
         }
         if (item.sec === "A") totalA += amount;
-        else totalB += amount;
+        else if (item.sec === "B") totalB += amount;
+        else totalC += amount;
       }
 
-      const grandTotal = Number((totalA + totalB).toFixed(2));
+      const grandTotal = Number((totalA + totalB + totalC).toFixed(2));
       const paid = Number(Number(student.paid || 0).toFixed(2));
       const balance = Number(Math.max(0, grandTotal - paid).toFixed(2));
       return {
         totalA: Number(totalA.toFixed(2)),
         totalB: Number(totalB.toFixed(2)),
+        totalC: Number(totalC.toFixed(2)),
         grandTotal,
         paid,
         balance
@@ -3320,8 +3314,6 @@
         badgeEl.innerHTML = `<span class="badge badge-unpaid">❗ BELUM BAYAR</span>`;
       }
 
-      document.getElementById("stTotalA").textContent = formatMoney(totals.totalA);
-      document.getElementById("stTotalB").textContent = formatMoney(totals.totalB);
       document.getElementById("stGrandTotal").textContent = formatMoney(totals.grandTotal);
       document.getElementById("stPaid").textContent = formatMoney(totals.paid);
       document.getElementById("stBalance").textContent = formatMoney(totals.balance);
@@ -3375,9 +3367,30 @@
           <td colspan="2" class="text-right">JUMLAH BAHAGIAN B</td>
           <td class="text-right">${totals.totalB.toFixed(2)}</td>
           <td></td>
+        </tr>`;
+
+      html += `<tr class="section-row"><td colspan="4">YURAN BULANAN (FEBRUARI – DISEMBER 2027 • RM 30.00 / BULAN)</td></tr>`;
+      for (const item of FEE_CATALOG.filter(i => i.sec === "C")) {
+        const base = Number(item.prices[thn] || 0);
+        const active = !excludedSet.has(item.id);
+        const amt = active ? base : 0;
+        html += `
+          <tr class="${active ? "" : "item-excluded"}">
+            <td class="text-center">${item.bil}</td>
+            <td>${item.name}</td>
+            <td class="text-right">${amt.toFixed(2)}</td>
+            <td>${active ? (item.note || "") : "Dikecualikan"}</td>
+          </tr>
+        `;
+      }
+      html += `
+        <tr class="subtotal-row">
+          <td colspan="2" class="text-right">JUMLAH YURAN BULANAN (FEB – DIS)</td>
+          <td class="text-right">${totals.totalC.toFixed(2)}</td>
+          <td></td>
         </tr>
         <tr class="grandtotal-row">
-          <td colspan="2" class="text-right">JUMLAH KESELURUHAN A &amp; B</td>
+          <td colspan="2" class="text-right">JUMLAH KESELURUHAN (A + B + BULANAN)</td>
           <td class="text-right">RM ${totals.grandTotal.toFixed(2)}</td>
           <td></td>
         </tr>
@@ -3394,16 +3407,6 @@
       `;
 
       document.getElementById("statementTableBody").innerHTML = html;
-
-      const paidMonths = new Set(Array.isArray(student.monthlyPaid) ? student.monthlyPaid : []);
-      const mCount = paidMonths.size;
-      const mTotal = mCount * MONTHLY_FEE_RM;
-      document.getElementById("stMonthlySummary").textContent = `${mCount}/11 Bulan (RM ${mTotal.toFixed(2)} / RM 330.00)`;
-      saveUiState();
-      document.getElementById("stMonthlyGrid").innerHTML = MONTHS_2027.map(m => {
-        const isPaid = paidMonths.has(m.code);
-        return `<span class="month-pill-readonly ${isPaid ? "paid" : ""}">${isPaid ? "✔" : "•"} ${m.code} (RM30)</span>`;
-      }).join("");
     }
 
     async function shareStatement() {
@@ -3710,13 +3713,8 @@
               ${totals.balance.toFixed(2)}
             </td>
             <td class="text-center" style="white-space:nowrap;">
-              <button type="button" class="btn btn-primary btn-sm" onclick="openPayModal('${s.id}')" title="Rekod Bayaran & Semak Yuran">💳 Bayar</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="markFullPaid('${s.id}')" title="Tandakan Lunas">Lunas</button>
-              <button type="button" class="btn btn-gold btn-sm" onclick="openMonthlyModal('${s.id}')" title="Bayaran Bulanan RM30 (Feb–Dis)">📅 ${(Array.isArray(s.monthlyPaid) ? s.monthlyPaid.length : 0)}/11</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="openFeeModal('${s.id}')" title="Edit Yuran">Edit</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="printStudentReceipt('${s.id}')" title="Print Resit">🖨️</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="sendReceiptPdfWhatsApp('${s.id}')" title="Jana PDF Resit & Hantar WhatsApp Ibu Bapa">📄</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="sendArrearsReminderWhatsApp('${s.id}')" title="Hantar Peringatan Tunggakan Yuran ke WhatsApp">🔔</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openPayModal('${s.id}')" title="Bayar, Edit Yuran, Print & Peringatan">💳 Bayar / Urus</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="sendReceiptPdfWhatsApp('${s.id}')" title="PDF Resit & WhatsApp">📄</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')" title="Padam Murid">🗑️</button>
             </td>
           </tr>
@@ -4519,11 +4517,12 @@
         { text: `No. Telefon : ${student.phone || "-"}`, size: 10, bold: false },
         { text: `Guru Kelas  : ${gk}`, size: 10, bold: false },
         { text: "------------------------------------------------------------------------", size: 10, bold: false },
-        { text: `Jumlah Bahagian A (Yuran Pendaftaran & Tahunan) : RM ${t.totalA.toFixed(2)}`, size: 10, bold: false },
-        { text: `Jumlah Bahagian B (Buku Teks & Kelengkapan)     : RM ${t.totalB.toFixed(2)}`, size: 10, bold: false },
-        { text: `JUMLAH KESELURUHAN (A + B)                      : RM ${t.grandTotal.toFixed(2)}`, size: 11, bold: true },
+        { text: `Bahagian A (Pendaftaran & Tahunan)              : RM ${t.totalA.toFixed(2)}`, size: 10, bold: false },
+        { text: `Bahagian B (Buku Teks & Kelengkapan)            : RM ${t.totalB.toFixed(2)}`, size: 10, bold: false },
+        { text: `Yuran Bulanan (Feb-Dis, RM30/bln)               : RM ${t.totalC.toFixed(2)}`, size: 10, bold: false },
+        { text: `JUMLAH KESELURUHAN (A+B+BULANAN)                      : RM ${t.grandTotal.toFixed(2)}`, size: 11, bold: true },
         { text: `JUMLAH DITERIMA                                 : RM ${t.paid.toFixed(2)}`, size: 11, bold: true },
-        { text: `BAKI TUNGGAKAN (A + B)                          : RM ${t.balance.toFixed(2)}`, size: 11, bold: true },
+        { text: `BAKI TUNGGAKAN KESELURUHAN                          : RM ${t.balance.toFixed(2)}`, size: 11, bold: true },
         { text: `Status Bayaran                                  : ${statusText}`, size: 10, bold: true },
         { text: "------------------------------------------------------------------------", size: 10, bold: false },
         { text: `Yuran Bulanan (Feb-Dis, RM30/bln): ${paidMonths.length}/11 Bulan (RM ${(paidMonths.length * 30).toFixed(2)})`, size: 10, bold: false },
@@ -4686,14 +4685,12 @@
 
     function refreshPayModalSummary(s) {
       const t = computeStudentTotals(s);
-      const paidMonths = Array.isArray(s.monthlyPaid) ? s.monthlyPaid.length : 0;
       document.getElementById("payModalTitle").textContent = `💳 ${s.name}`;
       document.getElementById("payStudentMeta").innerHTML =
         `Kelas: <strong>${escapeHtml(s.className)}</strong> &bull; No. IC: <strong>${formatIcDisplay(s.ic)}</strong> &bull; Tel: <strong>${escapeHtml(s.phone || "-")}</strong>`;
       document.getElementById("pmTotal").textContent = formatMoney(t.grandTotal);
       document.getElementById("pmPaid").textContent = formatMoney(t.paid);
       document.getElementById("pmBalance").textContent = formatMoney(t.balance);
-      document.getElementById("pmMonthly").textContent = `${paidMonths}/11 Bln (RM ${(paidMonths * 30).toFixed(2)})`;
       const fullChip = document.getElementById("pmFullBalanceChip");
       if (fullChip) fullChip.textContent = `✔ Bayar Baki Penuh (RM ${t.balance.toFixed(2)})`;
     }
@@ -4701,12 +4698,6 @@
     function closePayModal() {
       document.getElementById("payModal").classList.remove("open");
       payStudentId = null;
-    }
-
-    function setPayAmountPreset(amt) {
-      const inp = document.getElementById("pmAmountInput");
-      const cur = parseFloat(inp.value) || 0;
-      inp.value = (cur + amt).toFixed(2);
     }
 
     function setPayFullBalance() {
