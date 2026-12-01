@@ -478,7 +478,7 @@
 
     .statement-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin-top: 14px;
     }
@@ -665,17 +665,37 @@
       display: none;
     }
 
+    #officialReceiptPrint {
+      display: none;
+    }
+
     /* Cetakan A4 Rasmi */
     @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
       body {
-        background: #ffffff;
-        padding: 0;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
       }
       .bottom-nav,
       .no-print,
+      .modal-backdrop,
+      .school-header,
       #searchCard,
-      #adminSection {
+      #adminSection,
+      #notFoundCard,
+      #statementCard {
         display: none !important;
+      }
+      #officialReceiptPrint {
+        display: block !important;
+        color: #000000;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 10pt;
+        line-height: 1.35;
       }
       .school-header {
         background: #ffffff !important;
@@ -845,6 +865,7 @@
 </head>
 <body>
 
+    <div id="officialReceiptPrint"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- HEADER RASMI SEKOLAH -->
@@ -941,7 +962,7 @@
             <div class="stat-val" id="stPaid">RM 0.00</div>
           </div>
           <div class="stat-box balance">
-            <div class="stat-label">Baki Perlu Dibayar</div>
+            <div class="stat-label">Baki Bayaran (Bhg A &amp; C)</div>
             <div class="stat-val" id="stBalance">RM 0.00</div>
           </div>
         </div>
@@ -967,7 +988,7 @@
         </div>
 
         <div class="statement-actions no-print">
-          <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Print Resit</button>
+          <button type="button" class="btn btn-primary" onclick="if(currentDisplayedStudent) printStudentReceipt(currentDisplayedStudent.id)">🖨️ Print Resit Rasmi</button>
           <button type="button" class="btn btn-gold" onclick="if(currentDisplayedStudent) sendReceiptPdfWhatsApp(currentDisplayedStudent.id)">📄 PDF &amp; WhatsApp</button>
           <a href="https://wa.me/60148229441" target="_blank" rel="noopener" class="btn btn-outline">💬 WhatsApp Sekolah</a>
           <button type="button" class="btn btn-outline" onclick="clearSearch()">🔄 Semak Lain</button>
@@ -1000,9 +1021,8 @@
               <span id="syncStatusPill" class="badge badge-paid" style="font-size:0.74rem;">⚡ Mod Pantas (Lokal)</span>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-outline btn-sm" onclick="openSettingsModal()">⚙️ Tetapan Sesi &amp; Guru</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('manage')">🏫 Urus Pelajar</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="openSyncModal()">☁️ Segerak Server</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="changeTeacherPassword()">🔑 Tukar Kata Laluan</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="lockTeacherPanel()">🔒 Kunci Panel</button>
             </div>
           </div>
@@ -1016,7 +1036,6 @@
             <button type="button" class="class-btn" data-tahun="4" onclick="selectClassFilter(4, this)">Tahun 4 (0)</button>
             <button type="button" class="class-btn" data-tahun="5" onclick="selectClassFilter(5, this)">Tahun 5 (0)</button>
             <button type="button" class="class-btn" data-tahun="6" onclick="selectClassFilter(6, this)">Tahun 6 (0)</button>
-            <button type="button" class="btn btn-outline btn-sm" style="border-radius:999px; white-space:nowrap;" onclick="openClassManagerModal()">➕ Urus / Tambah Kelas</button>
           </div>
           <div id="studentSummaryBar" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:12px; padding:7px 12px; background:var(--slate-50); border:1px solid var(--slate-200); border-radius:10px; font-size:0.8rem; color:var(--slate-700);"></div>
 
@@ -1028,28 +1047,10 @@
               placeholder="Cari nama pelajar, kelas atau No. IC..."
               oninput="debouncedAdminSearch(this.value)"
             />
-            <button type="button" class="btn btn-primary" onclick="openAddStudentModal()">+ Murid</button>
-          </div>
-
-          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;">
-            <button type="button" class="btn btn-outline btn-sm" id="unpaidFilterBtn" onclick="toggleUnpaidOnly(this)">🔔 Tunggakan Sahaja</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('csvFileInput').click()">📥 Import CSV</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="exportCsv()">📤 Eksport CSV</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="exportJsonBackup()">💾 Sandaran JSON</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('jsonFileInput').click()">♻️ Pulih JSON</button>
-            <input type="file" id="csvFileInput" accept=".csv" class="hidden" onchange="importCsvFile(event)" />
-            <input type="file" id="jsonFileInput" accept=".json" class="hidden" onchange="importJsonFile(event)" />
+            <button type="button" class="btn btn-outline btn-sm" id="unpaidFilterBtn" onclick="toggleUnpaidOnly(this)">🔔 Baki Bayaran Sahaja</button>
           </div>
 
           <div id="classTeacherBanner" style="margin-bottom:10px; padding:8px 12px; background:var(--green-50, #f0fdf4); border:1px solid var(--green-200, #bbf7d0); border-radius:8px; font-size:0.85rem; color:var(--green-900, #14532d); display:none;"></div>
-
-          <div id="bulkActionBar" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; padding:8px 12px; background:var(--slate-50); border:1px solid var(--slate-200); border-radius:10px;">
-            <span id="selectedCountLabel" style="font-size:0.83rem; font-weight:700; color:var(--slate-700);">0 murid dipilih (tanda kotak ☑ untuk pindah kelas atau padam)</span>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-gold btn-sm" id="bulkMoveBtn" onclick="openMoveClassModal()" disabled>🔀 Pindah Kelas</button>
-              <button type="button" class="btn btn-danger btn-sm" id="bulkDeleteBtn" onclick="deleteSelectedStudents()" disabled>🗑️ Padam Dipilih</button>
-            </div>
-          </div>
 
           <!-- Jadual Rekod Pelajar Boleh Diedit -->
           <div class="table-wrap">
@@ -1058,8 +1059,8 @@
                 <tr>
                   <th style="width:34px;" class="text-center"><input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAllVisible(this.checked)" title="Pilih semua murid pada halaman ini" style="width:18px; height:18px; cursor:pointer; accent-color:var(--gold-400);" /></th>
                   <th style="width:34px;">#</th>
-                  <th style="min-width:190px;">NAMA PELAJAR (EDIT)</th>
-                  <th style="min-width:130px;">KELAS (EDIT)</th>
+                  <th style="min-width:190px;">NAMA PELAJAR</th>
+                  <th style="min-width:130px;">KELAS</th>
                   <th style="min-width:145px;">NO. MYKID / IC</th>
                   <th style="min-width:130px;">NO. TELEFON</th>
                   <th class="text-right">JUMLAH</th>
@@ -1079,17 +1080,80 @@
       </div>
     </section>
 
+    <!-- ==================== SKRIN ASING: URUS PELAJAR, KELAS & TETAPAN ==================== -->
+    <section id="manageSection" class="hidden">
+      <div class="card">
+        <div class="admin-toolbar">
+          <div class="card-title" style="margin:0;">🏫 Pengurusan Pelajar, Kelas &amp; Tetapan</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="editLockToggleBtn" onclick="toggleTableEditMode(this)">🔒 Mod Selamat (Kunci Jadual)</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openSettingsModal()">⚙️ Tetapan Sesi &amp; Guru</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="changeTeacherPassword()">🔑 Tukar Kata Laluan</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="lockTeacherPanel()">🔒 Kunci Panel</button>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr auto auto; gap:8px; margin-bottom:12px;">
+          <input type="text" id="manageSearchInput" placeholder="Cari nama pelajar, kelas, No. IC atau no. telefon..." oninput="debouncedManageSearch(this.value)" />
+          <button type="button" class="btn btn-primary" onclick="openAddStudentModal()">+ Murid</button>
+          <button type="button" class="btn btn-gold" onclick="openClassManagerModal()">➕ Urus Kelas</button>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('csvFileInput').click()">📥 Import CSV</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="exportCsv()">📤 Eksport CSV</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="exportJsonBackup()">💾 Sandaran JSON</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('jsonFileInput').click()">♻️ Pulih JSON</button>
+          <input type="file" id="csvFileInput" accept=".csv" class="hidden" onchange="importCsvFile(event)" />
+          <input type="file" id="jsonFileInput" accept=".json" class="hidden" onchange="importJsonFile(event)" />
+        </div>
+
+        <div id="bulkActionBar" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; padding:8px 12px; background:var(--slate-50); border:1px solid var(--slate-200); border-radius:10px;">
+          <span id="selectedCountLabel" style="font-size:0.83rem; font-weight:700; color:var(--slate-700);">0 murid dipilih (tanda kotak ☑ untuk pindah kelas atau padam)</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold btn-sm" id="bulkMoveBtn" onclick="openMoveClassModal()" disabled>🔀 Pindah Kelas</button>
+            <button type="button" class="btn btn-danger btn-sm" id="bulkDeleteBtn" onclick="deleteSelectedStudents()" disabled>🗑️ Padam Dipilih</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:34px;" class="text-center"><input type="checkbox" id="selectAllManageCb" onchange="toggleSelectAllManage(this.checked)" style="width:18px; height:18px; cursor:pointer; accent-color:var(--gold-400);" /></th>
+                <th style="width:36px;">#</th>
+                <th>NAMA PELAJAR</th>
+                <th>KELAS</th>
+                <th>NO. MYKID / IC</th>
+                <th>NO. TELEFON</th>
+                <th class="text-center">STATUS</th>
+                <th class="text-center">TINDAKAN</th>
+              </tr>
+            </thead>
+            <tbody id="manageTableBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar">
+          <span id="managePageInfo">Menunjukkan 0 rekod</span>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- NAVIGASI BAWAH MUDAH ALIH -->
   <nav class="bottom-nav no-print" aria-label="Navigasi Utama">
     <button type="button" class="nav-tab active" id="navParentBtn" onclick="switchTab('parent')">
-      <span style="font-size:1.25rem;">🔍</span>
+      <span style="font-size:1.2rem;">🔍</span>
       <span>Semakan Ibu Bapa</span>
     </button>
     <button type="button" class="nav-tab" id="navAdminBtn" onclick="switchTab('admin')">
-      <span style="font-size:1.25rem;">👩‍🏫</span>
-      <span>Panel Guru</span>
+      <span style="font-size:1.2rem;">💳</span>
+      <span>Bayaran Yuran</span>
+    </button>
+    <button type="button" class="nav-tab" id="navManageBtn" onclick="switchTab('manage')">
+      <span style="font-size:1.2rem;">🏫</span>
+      <span>Urus Pelajar</span>
     </button>
   </nav>
 
@@ -1165,6 +1229,13 @@
             <label for="newStudentPhone">No. Telefon</label>
             <input type="text" id="newStudentPhone" inputmode="tel" placeholder="013-9954240" />
           </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label for="newStudentStatus">Status Pelajar (Pendaftaran)</label>
+          <select id="newStudentStatus">
+            <option value="BARU">Pelajar Baru (Termasuk Yuran Pendaftaran RM20 &amp; Fail RM5)</option>
+            <option value="LAMA">Pelajar Lama (Tiada Yuran Pendaftaran RM20 &amp; Fail RM5)</option>
+          </select>
         </div>
         <div style="margin-bottom:14px;">
           <label for="newStudentPaid">Jumlah Diterima (RM)</label>
@@ -1301,16 +1372,16 @@
 
   <!-- MODAL BAYARAN & SEMAKAN YURAN BERSEPADU (A + B + BULANAN) -->
   <div id="payModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box" style="max-width:580px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+    <div class="modal-box" style="max-width:620px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
         <h3 style="margin:0; font-size:1.05rem; color:var(--green-900);" id="payModalTitle">💳 Urus &amp; Bayar Yuran</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="closePayModal()">✕ Tutup</button>
       </div>
-      <div id="payStudentMeta" style="font-size:0.84rem; color:var(--slate-600); margin-bottom:12px;"></div>
+      <div id="payStudentMeta" style="font-size:0.84rem; color:var(--slate-600); margin-bottom:10px;"></div>
 
-      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:14px;">
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:12px;">
         <div class="stat-box">
-          <div class="stat-label">Jumlah (A+B+Bulanan)</div>
+          <div class="stat-label">Jumlah (A+B+C)</div>
           <div class="stat-val" id="pmTotal">RM 0.00</div>
         </div>
         <div class="stat-box highlight">
@@ -1318,15 +1389,58 @@
           <div class="stat-val" id="pmPaid">RM 0.00</div>
         </div>
         <div class="stat-box balance">
-          <div class="stat-label">Baki Tertunggak</div>
+          <div class="stat-label">Baki Bayaran (Bhg A &amp; C)</div>
           <div class="stat-val" id="pmBalance">RM 0.00</div>
         </div>
       </div>
 
+      <!-- Status Pelajar Lama / Baru -->
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px; padding:8px 12px; background:var(--slate-50); border:1px solid var(--slate-200); border-radius:10px;">
+        <span style="font-size:0.84rem; font-weight:800; color:var(--slate-700);">Status Pelajar:</span>
+        <div style="display:flex; gap:6px;">
+          <button type="button" id="pmBtnOldStudent" class="btn btn-sm btn-outline" onclick="setStudentNewStatus(false)">Pelajar Lama</button>
+          <button type="button" id="pmBtnNewStudent" class="btn btn-sm btn-outline" onclick="setStudentNewStatus(true)">Pelajar Baru</button>
+        </div>
+      </div>
+
+      <!-- Bahagian A: Item 1 & 2 Tidak Wajib (Boleh Tick) -->
+      <div style="margin-bottom:10px; padding:10px 12px; background:var(--green-50); border:1px solid #bbf7d0; border-radius:10px;">
+        <div style="font-size:0.84rem; font-weight:800; color:var(--green-900); margin-bottom:6px;">
+          Bahagian A — Item 1 &amp; 2 Tidak Wajib (Tick Jika Berkenaan)
+        </div>
+        <div id="pmSectionAChecklist" style="display:flex; flex-direction:column; gap:6px;"></div>
+        <div style="font-size:0.76rem; color:var(--slate-600); margin-top:6px;">
+          * Item A3 (Yuran Jan RM30), A4 (Yaumul Ihtifal RM20) &amp; A5 (Peperiksaan RM30) adalah wajib (RM 80.00).
+        </div>
+      </div>
+
+      <!-- Bahagian B: Setiap Butiran Boleh Tick -->
+      <div style="margin-bottom:12px; padding:10px 12px; background:#ffffff; border:1px solid var(--slate-200); border-radius:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-size:0.84rem; font-weight:800; color:var(--green-900);">Bahagian B (Pilihan) — Tick Buku &amp; Kelengkapan Diambil</span>
+          <span id="pmSectionBTotal" style="font-size:0.8rem; font-weight:800; color:var(--green-800);">RM 0.00</span>
+        </div>
+        <div id="pmSectionBChecklist" style="display:flex; flex-direction:column; gap:5px; max-height:210px; overflow-y:auto;"></div>
+        <label style="display:flex; align-items:center; gap:8px; margin-top:8px; padding-top:8px; border-top:1px dashed var(--slate-200); cursor:pointer; font-size:0.82rem;">
+          <input type="checkbox" id="pmExtra2XL" onchange="togglePayExtra2XL(this.checked)" style="width:18px; height:18px; accent-color:var(--green-700);" />
+          <span>Tambah Caj T-Shirt Koko Saiz 2XL ke atas (+RM 5.00)</span>
+        </label>
+      </div>
+
+      <!-- Bahagian C: Butang Tick Bayaran Bulanan RM 30 (FEB - DIS 2027) -->
+      <div style="margin-bottom:12px; padding:10px 12px; background:#ffffff; border:1px solid var(--slate-200); border-radius:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-size:0.84rem; font-weight:800; color:var(--green-900);">Bahagian C — Bayaran Bulanan (FEB – DIS 2027 • RM 30.00/bln)</span>
+          <span id="pmSectionCTotal" style="font-size:0.8rem; font-weight:800; color:var(--green-800);">RM 0.00</span>
+        </div>
+        <div id="pmSectionCChecklist" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:6px;"></div>
+      </div>
+
       <form onsubmit="submitPaymentModal(event)" style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:12px; padding:12px; margin-bottom:12px;">
-        <div style="font-weight:800; font-size:0.88rem; color:var(--green-900); margin-bottom:8px;">Rekod Bayaran Baharu</div>
+        <div style="font-weight:800; font-size:0.88rem; color:var(--green-900); margin-bottom:8px;">Sahkan Bayaran Baharu</div>
         <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
-          <button type="button" class="chip" id="pmFullBalanceChip" onclick="setPayFullBalance()">✔ Bayar Baki Penuh</button>
+          <button type="button" class="chip" id="pmFullBalanceChip" onclick="setPayFullBalance()">✔ Bayar Baki A+C</button>
+          <button type="button" class="chip" id="pmAllGrandChip" onclick="setPayGrandBalance()">✔ Bayar Semua A+B+C</button>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
           <div>
@@ -1344,17 +1458,71 @@
         </div>
         <div style="margin-bottom:10px;">
           <label for="pmNoteInput">Catatan (Pilihan)</label>
-          <input type="text" id="pmNoteInput" placeholder="Contoh: Bayaran Feb & Mac / Tunai" />
+          <input type="text" id="pmNoteInput" placeholder="Contoh: Bayaran Feb &amp; Mac / Tunai" />
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">✅ Rekod Bayaran</button>
+        <button type="submit" class="btn btn-primary" style="width:100%;">✅ Sahkan Bayaran</button>
       </form>
 
       <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px;">
-        <button type="button" class="btn btn-outline btn-sm" onclick="if(payStudentId) { const id=payStudentId; closePayModal(); openFeeModal(id); }">📝 Edit Item Yuran (A/B/Bulanan)</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="if(payStudentId) { const id=payStudentId; closePayModal(); openEditProfileModal(id); }">✏️ Sunting Profil Murid</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="if(payStudentId) { const id=payStudentId; closePayModal(); openFeeModal(id); }">📝 Edit Semua Item (A/B/C)</button>
         <button type="button" class="btn btn-outline btn-sm" onclick="if(payStudentId) printStudentReceipt(payStudentId)">🖨️ Print Resit</button>
         <button type="button" class="btn btn-gold btn-sm" onclick="if(payStudentId) sendReceiptPdfWhatsApp(payStudentId)">📄 Hantar PDF Resit (WA)</button>
-        <button type="button" class="btn btn-danger btn-sm" onclick="if(payStudentId) sendArrearsReminderWhatsApp(payStudentId)">🔔 Peringatan Tunggakan (WA)</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL SUNTING MAKLUMAT MURID (DILINDUNGI) -->
+  <div id="editProfileModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:480px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0; font-size:1.05rem; color:var(--green-900);">✏️ Sunting Maklumat Murid</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeEditProfileModal()">✕ Tutup</button>
+      </div>
+      <form onsubmit="saveEditProfileModal(event)">
+        <div style="margin-bottom:10px;">
+          <label for="epName">Nama Penuh Murid</label>
+          <input type="text" id="epName" required />
+        </div>
+        <div style="display:grid; grid-template-columns:100px 1fr; gap:10px; margin-bottom:10px;">
+          <div>
+            <label for="epTahun">Tahun</label>
+            <select id="epTahun">
+              <option value="1">Tahun 1</option>
+              <option value="2">Tahun 2</option>
+              <option value="3">Tahun 3</option>
+              <option value="4">Tahun 4</option>
+              <option value="5">Tahun 5</option>
+              <option value="6">Tahun 6</option>
+            </select>
+          </div>
+          <div>
+            <label for="epClassName">Nama Kelas</label>
+            <input type="text" id="epClassName" required />
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+          <div>
+            <label for="epIc">No. MyKid / IC</label>
+            <input type="text" id="epIc" inputmode="numeric" maxlength="14" oninput="formatIcInput(this)" />
+          </div>
+          <div>
+            <label for="epPhone">No. Telefon</label>
+            <input type="text" id="epPhone" inputmode="tel" />
+          </div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label for="epStatusPelajar">Status Pelajar (Pendaftaran)</label>
+          <select id="epStatusPelajar">
+            <option value="LAMA">Pelajar Lama (Tiada Yuran Pendaftaran RM20 &amp; Fail RM5)</option>
+            <option value="BARU">Pelajar Baru (Termasuk Yuran Pendaftaran RM20 &amp; Fail RM5)</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">Simpan Maklumat</button>
+          <button type="button" class="btn btn-outline" onclick="closeEditProfileModal()">Batal</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1409,17 +1577,17 @@
       { id: "B13", sec: "B", bil: 13, name: "BUKU KEM BESTARI SOLAT TAHAP 1&2", prices: { 1: 5.50, 2: 5.50, 3: 5.50, 4: 5.50, 5: 5.50, 6: 5.50 }, note: "" },
       { id: "B14", sec: "B", bil: 14, name: "BUKU SKOR AKHYAR UPKK (1 SET)", prices: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 39.00, 6: 0 }, note: "" },
       // YURAN BULANAN (FEBRUARI - DISEMBER 2027: RM 30.00 / BULAN)
-      { id: "M02", sec: "C", bil: 1, name: "YURAN BULANAN FEBRUARI 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
-      { id: "M03", sec: "C", bil: 2, name: "YURAN BULANAN MAC 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
-      { id: "M04", sec: "C", bil: 3, name: "YURAN BULANAN APRIL 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
-      { id: "M05", sec: "C", bil: 4, name: "YURAN BULANAN MEI 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
-      { id: "M06", sec: "C", bil: 5, name: "YURAN BULANAN JUN 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
-      { id: "M07", sec: "C", bil: 6, name: "YURAN BULANAN JULAI 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
-      { id: "M08", sec: "C", bil: 7, name: "YURAN BULANAN OGOS 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
-      { id: "M09", sec: "C", bil: 8, name: "YURAN BULANAN SEPTEMBER 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
-      { id: "M10", sec: "C", bil: 9, name: "YURAN BULANAN OKTOBER 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
-      { id: "M11", sec: "C", bil: 10, name: "YURAN BULANAN NOVEMBER 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
-      { id: "M12", sec: "C", bil: 11, name: "YURAN BULANAN DISEMBER 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" }
+      { id: "M02", sec: "C", monthNum: 2, bil: 1, name: "YURAN BULANAN FEBRUARI 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
+      { id: "M03", sec: "C", monthNum: 3, bil: 2, name: "YURAN BULANAN MAC 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
+      { id: "M04", sec: "C", monthNum: 4, bil: 3, name: "YURAN BULANAN APRIL 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
+      { id: "M05", sec: "C", monthNum: 5, bil: 4, name: "YURAN BULANAN MEI 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
+      { id: "M06", sec: "C", monthNum: 6, bil: 5, name: "YURAN BULANAN JUN 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
+      { id: "M07", sec: "C", monthNum: 7, bil: 6, name: "YURAN BULANAN JULAI 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
+      { id: "M08", sec: "C", monthNum: 8, bil: 7, name: "YURAN BULANAN OGOS 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
+      { id: "M09", sec: "C", monthNum: 9, bil: 8, name: "YURAN BULANAN SEPTEMBER 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
+      { id: "M10", sec: "C", monthNum: 10, bil: 9, name: "YURAN BULANAN OKTOBER 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
+      { id: "M11", sec: "C", monthNum: 11, bil: 10, name: "YURAN BULANAN NOVEMBER 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" },
+      { id: "M12", sec: "C", monthNum: 12, bil: 11, name: "YURAN BULANAN DISEMBER 2027", prices: { 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 }, note: "RM 30.00 / bulan" }
     ];
 
     const STORAGE_KEY = "kafa_ubudiah_students_2027_v5";
@@ -1499,7 +1667,8 @@
     "ic": "190323060893",
     "phone": "0139321289",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1512,7 +1681,8 @@
     "ic": "190527060676",
     "phone": "01164510422",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1525,7 +1695,8 @@
     "ic": "190313060363",
     "phone": "01110514482",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1538,7 +1709,8 @@
     "ic": "190403060527",
     "phone": "0148229441",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1551,7 +1723,8 @@
     "ic": "190714060460",
     "phone": "0182060626",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1564,7 +1737,8 @@
     "ic": "191217060026",
     "phone": "01123016578",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1577,7 +1751,8 @@
     "ic": "190408060120",
     "phone": "01169554155",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1590,7 +1765,8 @@
     "ic": "191212060246",
     "phone": "0179338706",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1603,7 +1779,8 @@
     "ic": "200101080297",
     "phone": "0149094604",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1616,7 +1793,8 @@
     "ic": "191227060265",
     "phone": "0175569593",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1629,7 +1807,8 @@
     "ic": "190406102753",
     "phone": "0137788391",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1642,7 +1821,8 @@
     "ic": "190122060117",
     "phone": "0143197749",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1655,7 +1835,8 @@
     "ic": "190630060359",
     "phone": "01159610343",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1668,7 +1849,8 @@
     "ic": "190314060453",
     "phone": "0179806787",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1681,7 +1863,8 @@
     "ic": "190724060755",
     "phone": "0199105929",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1694,7 +1877,8 @@
     "ic": "201029060105",
     "phone": "0134508384",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1707,7 +1891,8 @@
     "ic": "190509060197",
     "phone": "0134503384",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1720,7 +1905,8 @@
     "ic": "190925060065",
     "phone": "0148032209",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1733,7 +1919,8 @@
     "ic": "190510060039",
     "phone": "0199093505",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1746,7 +1933,8 @@
     "ic": "191030060819",
     "phone": "01126967053",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1759,7 +1947,8 @@
     "ic": "191024060230",
     "phone": "0199006977",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1772,7 +1961,8 @@
     "ic": "190823060486",
     "phone": "0132113459",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1785,7 +1975,8 @@
     "ic": "190617060418",
     "phone": "01163696113",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1798,7 +1989,8 @@
     "ic": "190507060054",
     "phone": "0199938832",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1811,7 +2003,8 @@
     "ic": "190519060692",
     "phone": "0169203393",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1824,7 +2017,8 @@
     "ic": "191113060750",
     "phone": "01124000474",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1837,7 +2031,8 @@
     "ic": "190508080540",
     "phone": "0177263036",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1850,7 +2045,8 @@
     "ic": "190207060482",
     "phone": "01123093530",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1863,7 +2059,8 @@
     "ic": "191203060324",
     "phone": "0169541462",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "HUSNAL HUDA BINTI MUHAMMAD ZIN"
@@ -1876,7 +2073,8 @@
     "ic": "180220060410",
     "phone": "017-8227472",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -1889,7 +2087,8 @@
     "ic": "180815110069",
     "phone": "0189096983",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -1902,7 +2101,8 @@
     "ic": "181220060036",
     "phone": "013-3532553",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -1915,7 +2115,8 @@
     "ic": "180729060480",
     "phone": "0148182081",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -1928,7 +2129,8 @@
     "ic": "181119060680",
     "phone": "01131214171",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -1941,7 +2143,8 @@
     "ic": "180829060330",
     "phone": "016-9305675",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -1954,7 +2157,8 @@
     "ic": "180815060807",
     "phone": "019-9298343",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -1967,7 +2171,8 @@
     "ic": "181119060621",
     "phone": "0148130106",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -1980,7 +2185,8 @@
     "ic": "180710060720",
     "phone": "01110021525",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -1993,7 +2199,8 @@
     "ic": "180226060526",
     "phone": "011-18574041",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2006,7 +2213,8 @@
     "ic": "190208060302",
     "phone": "0129687590",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2019,7 +2227,8 @@
     "ic": "181110060510",
     "phone": "019-9692682",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2032,7 +2241,8 @@
     "ic": "180612011095",
     "phone": "01125605870",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2045,7 +2255,8 @@
     "ic": "181006060393",
     "phone": "011-10104290",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2058,7 +2269,8 @@
     "ic": "180509060577",
     "phone": "011-19900377",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2071,7 +2283,8 @@
     "ic": "180308060669",
     "phone": "0122244837",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2084,7 +2297,8 @@
     "ic": "180422060275",
     "phone": "011-25635057",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2097,7 +2311,8 @@
     "ic": "180120080633",
     "phone": "01115115106",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2110,7 +2325,8 @@
     "ic": "180120080641",
     "phone": "01115115106",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2123,7 +2339,8 @@
     "ic": "180510060507",
     "phone": "016-4213447",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2136,7 +2353,8 @@
     "ic": "180310060609",
     "phone": "01112969822",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2149,7 +2367,8 @@
     "ic": "180608060783",
     "phone": "013-9361715",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2162,7 +2381,8 @@
     "ic": "181123060229",
     "phone": "011-94299378",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2175,7 +2395,8 @@
     "ic": "180512060033",
     "phone": "0109693963",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2188,7 +2409,8 @@
     "ic": "180414060048",
     "phone": "011-36783844",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2201,7 +2423,8 @@
     "ic": "180920060438",
     "phone": "0107003536",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2214,7 +2437,8 @@
     "ic": "180226060382",
     "phone": "0179716623",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2227,7 +2451,8 @@
     "ic": "180519010880",
     "phone": "0177126797",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2240,7 +2465,8 @@
     "ic": "180309060468",
     "phone": "017-9487870",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2253,7 +2479,8 @@
     "ic": "181218060344",
     "phone": "0164176890",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2266,7 +2493,8 @@
     "ic": "181009060460",
     "phone": "01137463995",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2279,7 +2507,8 @@
     "ic": "180403110580",
     "phone": "011-69348329",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2292,7 +2521,8 @@
     "ic": "180621060147",
     "phone": "014-5006822",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2305,7 +2535,8 @@
     "ic": "181205060687",
     "phone": "017-2966867",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2318,7 +2549,8 @@
     "ic": "180507060151",
     "phone": "0179024551",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "ASANAH BINTI MOHAMMED RASHID"
@@ -2331,7 +2563,8 @@
     "ic": "171128060042",
     "phone": "017-9433098",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2344,7 +2577,8 @@
     "ic": "170504060173",
     "phone": "0193945698",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2357,7 +2591,8 @@
     "ic": "120423060408",
     "phone": "0139054598",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2370,7 +2605,8 @@
     "ic": "171220060328",
     "phone": "0129298786",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2383,7 +2619,8 @@
     "ic": "171002080750",
     "phone": "0149094604",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2396,7 +2633,8 @@
     "ic": "170330060279",
     "phone": "0143853176",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2409,7 +2647,8 @@
     "ic": "171001060491",
     "phone": "0166071182",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2422,7 +2661,8 @@
     "ic": "170906060723",
     "phone": "0123768670",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2435,7 +2675,8 @@
     "ic": "170906060715",
     "phone": "0123768670",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2448,7 +2689,8 @@
     "ic": "170701060105",
     "phone": "0175569593",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2461,7 +2703,8 @@
     "ic": "170822110359",
     "phone": "011-39220426",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2474,7 +2717,8 @@
     "ic": "170409060327",
     "phone": "0148032209",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2487,7 +2731,8 @@
     "ic": "170214060837",
     "phone": "0199938832",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2500,7 +2745,8 @@
     "ic": "171219060291",
     "phone": "0139152740",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2513,7 +2759,8 @@
     "ic": "170802060593",
     "phone": "0169203393",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2526,7 +2773,8 @@
     "ic": "170729060465",
     "phone": "0139277109",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2539,7 +2787,8 @@
     "ic": "170123060145",
     "phone": "0169213326",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2552,7 +2801,8 @@
     "ic": "170722060091",
     "phone": "0139022066",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2565,7 +2815,8 @@
     "ic": "171110060060",
     "phone": "0179987986",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2578,7 +2829,8 @@
     "ic": "170429060324",
     "phone": "0107660087",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2591,7 +2843,8 @@
     "ic": "170803060106",
     "phone": "0139514198",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2604,7 +2857,8 @@
     "ic": "171021060026",
     "phone": "0169326096",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2617,7 +2871,8 @@
     "ic": "170813060142",
     "phone": "0179230345",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2630,7 +2885,8 @@
     "ic": "170517060770",
     "phone": "0132379133",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2643,7 +2899,8 @@
     "ic": "170526060238",
     "phone": "01126081027",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2656,7 +2913,8 @@
     "ic": "170329060108",
     "phone": "0182124900",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2669,7 +2927,8 @@
     "ic": "170720011202",
     "phone": "0169541462",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2682,7 +2941,8 @@
     "ic": "171014060458",
     "phone": "0139495600",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "NUR AUNI SYAMIMI BINTI MOHD TAIB"
@@ -2695,7 +2955,8 @@
     "ic": "160828060162",
     "phone": "0108308441",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2708,7 +2969,8 @@
     "ic": "160214060408",
     "phone": "0199252597",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2721,7 +2983,8 @@
     "ic": "161211060140",
     "phone": "0163167842",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2734,7 +2997,8 @@
     "ic": "160317060240",
     "phone": "0129537071",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2747,7 +3011,8 @@
     "ic": "160914140142",
     "phone": "016-9353656",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2760,7 +3025,8 @@
     "ic": "160122060427",
     "phone": "0139321289",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2773,7 +3039,8 @@
     "ic": "160406060357",
     "phone": "0123130704",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2786,7 +3053,8 @@
     "ic": "160604060294",
     "phone": "0137778785",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2799,7 +3067,8 @@
     "ic": "160805060530",
     "phone": "01139929015",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2812,7 +3081,8 @@
     "ic": "161110060846",
     "phone": "0148182081",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2825,7 +3095,8 @@
     "ic": "161125060224",
     "phone": "0139202176",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2838,7 +3109,8 @@
     "ic": "160801060402",
     "phone": "0129295675",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2851,7 +3123,8 @@
     "ic": "160227060044",
     "phone": "0167074671",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2864,7 +3137,8 @@
     "ic": "160713060824",
     "phone": "0192139577",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2877,7 +3151,8 @@
     "ic": "160613060771",
     "phone": "0139935136",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2890,7 +3165,8 @@
     "ic": "160304060233",
     "phone": "0178237023",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2903,7 +3179,8 @@
     "ic": "160715060377",
     "phone": "0199006977",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2916,7 +3193,8 @@
     "ic": "160213060887",
     "phone": "01124000474",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2929,7 +3207,8 @@
     "ic": "161207060025",
     "phone": "0178221341",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2942,7 +3221,8 @@
     "ic": "160903060251",
     "phone": "0179524470",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2955,7 +3235,8 @@
     "ic": "160208060049",
     "phone": "0177126797",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2968,7 +3249,8 @@
     "ic": "",
     "phone": "0145050983",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2981,7 +3263,8 @@
     "ic": "161211060263",
     "phone": "0199222127",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -2994,7 +3277,8 @@
     "ic": "160404110365",
     "phone": "0199976085",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -3007,7 +3291,8 @@
     "ic": "161110060379",
     "phone": "0179136959",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -3020,7 +3305,8 @@
     "ic": "160323060335",
     "phone": "0148182648",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -3033,7 +3319,8 @@
     "ic": "160206060475",
     "phone": "0187902115",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -3046,7 +3333,8 @@
     "ic": "160330060413",
     "phone": "01112969822",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -3059,7 +3347,8 @@
     "ic": "161207060084",
     "phone": "0199869692",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -3072,7 +3361,8 @@
     "ic": "161005060430",
     "phone": "0129906122",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -3085,7 +3375,8 @@
     "ic": "161229060210",
     "phone": "0145124534",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -3098,7 +3389,8 @@
     "ic": "161113060446",
     "phone": "01137463995",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -3111,7 +3403,8 @@
     "ic": "160930080282",
     "phone": "010-2399947",
     "paid": 0.0,
-    "excluded": [],
+    "isNewStudent": false,
+    "excluded": ["A1", "B10"],
     "extra2XL": false,
     "note": "",
     "teacherSign": "SAIDATUL NAIM BINTI ABDUL SANI"
@@ -3122,6 +3415,8 @@
     let icIndexMap = new Map();
     let currentClassFilter = "ALL";
     let unpaidOnlyFilter = false;
+    let isTableEditUnlocked = false;
+    let editProfileId = null;
     let adminSearchQuery = "";
     let adminPage = 1;
     let isTeacherUnlocked = false;
@@ -3202,6 +3497,17 @@
       }
     }
 
+    function isMonthPassed(monthNum) {
+      const sesiYr = parseInt(schoolSettings.sesiYear, 10) || 2027;
+      const now = new Date();
+      const curYr = now.getFullYear();
+      const curMo = now.getMonth() + 1; // 1..12
+      if (curYr > sesiYr) return true;
+      if (curYr < sesiYr) return false;
+      // Melepasi bulan tersebut (contoh: Mac melihat yuran Feb)
+      return curMo > monthNum;
+    }
+
     function computeStudentTotals(student) {
       const thn = Number(student.tahun) || 1;
       const excludedSet = new Set(student.excluded || []);
@@ -3221,20 +3527,24 @@
         else totalC += amount;
       }
 
-      const grandTotal = Number((totalA + totalB + totalC).toFixed(2));
       const paid = Number(Number(student.paid || 0).toFixed(2));
-      const balance = Number(Math.max(0, grandTotal - paid).toFixed(2));
+      // Baki Bayaran (Bhg A & C): Bahagian A + Bahagian C (RM30 x 11 = RM330.00) ditolak Sudah Dibayar
+      const mandatoryTotal = Number((totalA + totalC).toFixed(2));
+      const arrears = Number(Math.max(0, mandatoryTotal - paid).toFixed(2));
+      const grandTotal = Number((totalA + totalB + totalC).toFixed(2));
+      const balance = arrears;
       return {
         totalA: Number(totalA.toFixed(2)),
         totalB: Number(totalB.toFixed(2)),
         totalC: Number(totalC.toFixed(2)),
+        mandatoryTotal,
+        arrears,
         grandTotal,
         paid,
         balance
       };
     }
 
-    // ==================== SEMAKAN IBU BAPA ====================
     function handleParentSearch(e) {
       if (e) e.preventDefault();
       const raw = document.getElementById("icSearchInput").value;
@@ -3342,7 +3652,7 @@
         </tr>
       `;
 
-      html += `<tr class="section-row"><td colspan="4">BAHAGIAN B — BUKU TEKS, AKTIVITI &amp; KELENGKAPAN</td></tr>`;
+      html += `<tr class="section-row"><td colspan="4">BAHAGIAN B (PILIHAN) — BUKU TEKS, AKTIVITI &amp; KELENGKAPAN</td></tr>`;
       for (const item of FEE_CATALOG.filter(i => i.sec === "B")) {
         const base = Number(item.prices[thn] || 0);
         const active = !excludedSet.has(item.id);
@@ -3369,26 +3679,30 @@
           <td></td>
         </tr>`;
 
-      html += `<tr class="section-row"><td colspan="4">YURAN BULANAN (FEBRUARI – DISEMBER 2027 • RM 30.00 / BULAN)</td></tr>`;
-      for (const item of FEE_CATALOG.filter(i => i.sec === "C")) {
-        const base = Number(item.prices[thn] || 0);
-        const active = !excludedSet.has(item.id);
-        const amt = active ? base : 0;
+      const dueCItems = FEE_CATALOG.filter(i => i.sec === "C");
+      if (dueCItems.length > 0) {
+        html += `<tr class="section-row"><td colspan="4">BAHAGIAN C — YURAN BULANAN (FEBRUARI – DISEMBER • RM 30.00 / BULAN)</td></tr>`;
+        for (const item of dueCItems) {
+          const base = Number(item.prices[thn] || 0);
+          const active = !excludedSet.has(item.id);
+          const amt = active ? base : 0;
+          html += `
+            <tr class="${active ? "" : "item-excluded"}">
+              <td class="text-center">${item.bil}</td>
+              <td>${item.name}</td>
+              <td class="text-right">${amt.toFixed(2)}</td>
+              <td>${active ? (item.note || "") : "Dikecualikan"}</td>
+            </tr>
+          `;
+        }
         html += `
-          <tr class="${active ? "" : "item-excluded"}">
-            <td class="text-center">${item.bil}</td>
-            <td>${item.name}</td>
-            <td class="text-right">${amt.toFixed(2)}</td>
-            <td>${active ? (item.note || "") : "Dikecualikan"}</td>
-          </tr>
-        `;
+          <tr class="subtotal-row">
+            <td colspan="2" class="text-right">JUMLAH BAHAGIAN C (BULANAN TERKINI)</td>
+            <td class="text-right">${totals.totalC.toFixed(2)}</td>
+            <td></td>
+          </tr>`;
       }
       html += `
-        <tr class="subtotal-row">
-          <td colspan="2" class="text-right">JUMLAH YURAN BULANAN (FEB – DIS)</td>
-          <td class="text-right">${totals.totalC.toFixed(2)}</td>
-          <td></td>
-        </tr>
         <tr class="grandtotal-row">
           <td colspan="2" class="text-right">JUMLAH KESELURUHAN (A + B + BULANAN)</td>
           <td class="text-right">RM ${totals.grandTotal.toFixed(2)}</td>
@@ -3400,7 +3714,7 @@
           <td></td>
         </tr>
         <tr class="grandtotal-row">
-          <td colspan="2" class="text-right">BAKI BAYARAN</td>
+          <td colspan="2" class="text-right">BAKI BAYARAN (BAHAGIAN A &amp; C)</td>
           <td class="text-right">RM ${totals.balance.toFixed(2)}</td>
           <td></td>
         </tr>
@@ -3434,18 +3748,35 @@
       activeTabName = tab;
       const parentSec = document.getElementById("parentSection");
       const adminSec = document.getElementById("adminSection");
+      const manageSec = document.getElementById("manageSection");
       const navP = document.getElementById("navParentBtn");
       const navA = document.getElementById("navAdminBtn");
+      const navM = document.getElementById("navManageBtn");
+
+      parentSec.classList.add("hidden");
+      adminSec.classList.add("hidden");
+      manageSec.classList.add("hidden");
+      navP.classList.remove("active");
+      navA.classList.remove("active");
+      if (navM) navM.classList.remove("active");
 
       if (tab === "parent") {
         parentSec.classList.remove("hidden");
-        adminSec.classList.add("hidden");
         navP.classList.add("active");
-        navA.classList.remove("active");
+      } else if (tab === "manage") {
+        if (navM) navM.classList.add("active");
+        if (isTeacherUnlocked) {
+          manageSec.classList.remove("hidden");
+          renderManageTable();
+        } else {
+          adminSec.classList.remove("hidden");
+          document.getElementById("teacherLoginCard").classList.remove("hidden");
+          document.getElementById("teacherDashboard").classList.add("hidden");
+      document.getElementById("manageSection").classList.add("hidden");
+      document.getElementById("adminSection").classList.remove("hidden");
+        }
       } else {
-        parentSec.classList.add("hidden");
         adminSec.classList.remove("hidden");
-        navP.classList.remove("active");
         navA.classList.add("active");
         if (isTeacherUnlocked) {
           document.getElementById("teacherLoginCard").classList.add("hidden");
@@ -3480,9 +3811,15 @@
       if (isAuthorized) {
         isTeacherUnlocked = true;
         document.getElementById("teacherPassInput").value = "";
-        document.getElementById("teacherLoginCard").classList.add("hidden");
-        document.getElementById("teacherDashboard").classList.remove("hidden");
-        renderAdminTable();
+        if (activeTabName === "manage") {
+          document.getElementById("adminSection").classList.add("hidden");
+          document.getElementById("manageSection").classList.remove("hidden");
+          renderManageTable();
+        } else {
+          document.getElementById("teacherLoginCard").classList.add("hidden");
+          document.getElementById("teacherDashboard").classList.remove("hidden");
+          renderAdminTable();
+        }
         saveUiState();
         showToast(teacherName ? `Selamat datang, ${teacherName}.` : "Log masuk Panel Guru berjaya.");
       } else {
@@ -3684,31 +4021,27 @@
                 style="width:18px; height:18px; cursor:pointer; accent-color:var(--green-700);" />
             </td>
             <td class="text-center">${startIdx + idx + 1}</td>
-            <td>
-              <input type="text" class="inline-input" value="${escapeHtml(s.name)}"
-                onchange="updateStudentField('${s.id}', 'name', this.value)" />
-            </td>
-            <td>
-              <input type="text" class="inline-input" value="${escapeHtml(s.className)}"
-                onchange="updateStudentField('${s.id}', 'className', this.value)" />
-            </td>
-            <td>
-              <input type="text" class="inline-input" inputmode="numeric" maxlength="14"
-                value="${formatIcDisplay(s.ic)}"
-                oninput="formatIcInput(this)"
-                onchange="updateStudentField('${s.id}', 'ic', this.value)" />
-            </td>
-            <td>
-              <input type="text" class="inline-input" inputmode="tel"
-                value="${escapeHtml(s.phone || "")}"
-                onchange="updateStudentField('${s.id}', 'phone', this.value)" />
-            </td>
+            <td>${isTableEditUnlocked
+              ? `<input type="text" class="inline-input" value="${escapeHtml(s.name)}" onchange="updateStudentField('${s.id}', 'name', this.value)" />`
+              : `<strong style="font-size:0.8rem; color:var(--slate-900);">${escapeHtml(s.name)}</strong>`
+            }</td>
+            <td>${isTableEditUnlocked
+              ? `<input type="text" class="inline-input" value="${escapeHtml(s.className)}" onchange="updateStudentField('${s.id}', 'className', this.value)" />`
+              : `<span>${escapeHtml(s.className)}</span>`
+            }</td>
+            <td>${isTableEditUnlocked
+              ? `<input type="text" class="inline-input" inputmode="numeric" maxlength="14" value="${formatIcDisplay(s.ic)}" oninput="formatIcInput(this)" onchange="updateStudentField('${s.id}', 'ic', this.value)" />`
+              : `<span style="font-family:monospace; font-size:0.79rem;">${formatIcDisplay(s.ic)}</span>`
+            }</td>
+            <td>${isTableEditUnlocked
+              ? `<input type="text" class="inline-input" inputmode="tel" value="${escapeHtml(s.phone || "")}" onchange="updateStudentField('${s.id}', 'phone', this.value)" />`
+              : `<span>${escapeHtml(s.phone || "-")}</span>`
+            }</td>
             <td class="text-right"><strong>${totals.grandTotal.toFixed(2)}</strong></td>
-            <td>
-              <input type="number" step="0.01" min="0" class="inline-input text-right"
-                value="${Number(s.paid || 0).toFixed(2)}"
-                onchange="updateStudentField('${s.id}', 'paid', this.value)" />
-            </td>
+            <td class="text-right">${isTableEditUnlocked
+              ? `<input type="number" step="0.01" min="0" class="inline-input text-right" value="${Number(s.paid || 0).toFixed(2)}" onchange="updateStudentField('${s.id}', 'paid', this.value)" />`
+              : `<strong>${Number(s.paid || 0).toFixed(2)}</strong>`
+            }</td>
             <td class="text-right" style="font-weight:800; color:${totals.balance > 0 ? "var(--red-700)" : "var(--green-800)"};">
               ${totals.balance.toFixed(2)}
             </td>
@@ -3794,6 +4127,7 @@
       saveStudents();
       enqueueDelta("delete", { id });
       renderAdminTable();
+      renderManageTable();
       showToast("Rekod pelajar dipadam.");
     }
 
@@ -3932,6 +4266,8 @@
         return;
       }
 
+      const newStat = (document.getElementById("newStudentStatus") || {}).value || "BARU";
+      const isNewStu = newStat === "BARU";
       students.unshift({
         id: "S" + Date.now(),
         name,
@@ -3940,7 +4276,8 @@
         ic,
         phone,
         paid,
-        excluded: [],
+        isNewStudent: isNewStu,
+        excluded: isNewStu ? [] : ["A1", "B10"],
         extra2XL: false,
         note: "",
         teacherSign: CLASS_TEACHERS[tahun] || "-"
@@ -3950,6 +4287,7 @@
       closeAddStudentModal();
       e.target.reset();
       renderAdminTable();
+      renderManageTable();
       showToast("Pelajar baharu berjaya ditambah.");
     }
 
@@ -4396,6 +4734,7 @@
       selectedStudentIds.clear();
       closeMoveClassModal();
       renderAdminTable();
+      renderManageTable();
       showToast(`${moved.length} murid dipindahkan ke ${targetClass}.`);
     }
 
@@ -4409,6 +4748,7 @@
       saveStudents();
       ids.forEach(id => enqueueDelta("delete", { id }));
       renderAdminTable();
+      renderManageTable();
       showToast(`${count} rekod murid telah dipadam.`);
     }
 
@@ -4451,8 +4791,8 @@
           b.classList.toggle("active", String(val) === String(currentClassFilter));
         });
 
-        if (st.activeTab === "admin") {
-          switchTab("admin");
+        if (st.activeTab === "admin" || st.activeTab === "manage") {
+          switchTab(st.activeTab);
         } else if (st.lastIc) {
           const icInp = document.getElementById("icSearchInput");
           if (icInp) {
@@ -4518,14 +4858,14 @@
         { text: `Guru Kelas  : ${gk}`, size: 10, bold: false },
         { text: "------------------------------------------------------------------------", size: 10, bold: false },
         { text: `Bahagian A (Pendaftaran & Tahunan)              : RM ${t.totalA.toFixed(2)}`, size: 10, bold: false },
-        { text: `Bahagian B (Buku Teks & Kelengkapan)            : RM ${t.totalB.toFixed(2)}`, size: 10, bold: false },
-        { text: `Yuran Bulanan (Feb-Dis, RM30/bln)               : RM ${t.totalC.toFixed(2)}`, size: 10, bold: false },
+        { text: `Bahagian B [Pilihan] (Buku & Kelengkapan)            : RM ${t.totalB.toFixed(2)}`, size: 10, bold: false },
+        { text: `Bahagian C (Bulanan Terkini, RM30/bln)               : RM ${t.totalC.toFixed(2)}`, size: 10, bold: false },
         { text: `JUMLAH KESELURUHAN (A+B+BULANAN)                      : RM ${t.grandTotal.toFixed(2)}`, size: 11, bold: true },
         { text: `JUMLAH DITERIMA                                 : RM ${t.paid.toFixed(2)}`, size: 11, bold: true },
-        { text: `BAKI TUNGGAKAN KESELURUHAN                          : RM ${t.balance.toFixed(2)}`, size: 11, bold: true },
+        { text: `BAKI BAYARAN KESELURUHAN                          : RM ${t.balance.toFixed(2)}`, size: 11, bold: true },
         { text: `Status Bayaran                                  : ${statusText}`, size: 10, bold: true },
         { text: "------------------------------------------------------------------------", size: 10, bold: false },
-        { text: `Yuran Bulanan (Feb-Dis, RM30/bln): ${paidMonths.length}/11 Bulan (RM ${(paidMonths.length * 30).toFixed(2)})`, size: 10, bold: false },
+        { text: `Bahagian C (Bulanan Terkini, RM30/bln): ${paidMonths.length}/11 Bulan (RM ${(paidMonths.length * 30).toFixed(2)})`, size: 10, bold: false },
         { text: `Bulan Dibayar: ${paidMonths.length ? paidMonths.join(", ") : "Tiada"}`, size: 9, bold: false },
         { text: `Catatan: ${student.note || "-"}`, size: 9, bold: false },
         { text: "------------------------------------------------------------------------", size: 10, bold: false },
@@ -4616,18 +4956,194 @@
       showToast("PDF resit dimuat turun & WhatsApp ibu bapa dibuka.");
     }
 
+    function buildOfficialReceiptHtml(s) {
+      const thn = Number(s.tahun) || 2;
+      const t = computeStudentTotals(s);
+      const yr = schoolSettings.sesiYear || "2027";
+      const kg = schoolSettings.ketuaGuru || "USTAZAH ASANAH BINTI MOHAMED RASHID";
+      const gk = (s.teacherSign && s.teacherSign !== "-") ? s.teacherSign : (CLASS_TEACHERS[thn] || "-");
+      const receiptNo = `RES-UBD-${yr}-${String(s.id || "0").replace(/[^A-Z0-9]/gi, "")}`;
+      const todayStr = new Date().toLocaleDateString("ms-MY", { day: "2-digit", month: "2-digit", year: "numeric" });
+      const statusText = (t.balance <= 0 && t.grandTotal > 0) ? "LUNAS / SELESAI" : (t.paid > 0 ? "BAYARAN SEBAHAGIAN" : "BELUM BAYAR");
+      const logoImg = document.querySelector(".crest-wrap img");
+      const logoSrc = logoImg ? logoImg.src : "";
+
+      const excludedSet = new Set(s.excluded || []);
+      let rowsHtml = "";
+      let rcptBil = 0;
+      FEE_CATALOG.forEach((item) => {
+
+        const base = Number(item.prices[thn] || 0);
+        const active = !excludedSet.has(item.id);
+        let amt = active ? base : 0;
+        if (item.id === "B9" && active && s.extra2XL) amt += 5.00;
+        if (base === 0 && amt === 0) return;
+        rcptBil++;
+        const tag = item.sec === "B" ? " [Pilihan]" : (item.sec === "C" ? " [Bhg C]" : " [Bhg A]");
+        rowsHtml += `
+          <tr>
+            <td style="text-align:center; padding:4px 6px; border:1px solid #cbd5e1;">${rcptBil}</td>
+            <td style="padding:4px 6px; border:1px solid #cbd5e1;">${escapeHtml(item.name)}${tag}${active ? "" : " (Dikecualikan)"}</td>
+            <td style="text-align:right; padding:4px 6px; border:1px solid #cbd5e1;">RM ${amt.toFixed(2)}</td>
+          </tr>
+        `;
+      });
+
+      return `
+        <div style="border:2px solid #14532d; padding:18px; border-radius:6px; max-width:740px; margin:0 auto;">
+          <div style="display:flex; align-items:center; gap:14px; border-bottom:2px solid #14532d; padding-bottom:10px; margin-bottom:12px;">
+            ${logoSrc ? `<img src="${logoSrc}" style="width:62px; height:62px; border-radius:50%; object-fit:cover; border:1px solid #14532d;" />` : ""}
+            <div style="flex:1;">
+              <div style="font-size:14pt; font-weight:bold; color:#14532d;">SAR KAFA UBUDIAH AL JARIAH (CYQ4009)</div>
+              <div style="font-size:8.5pt; color:#334155;">LORONG KARYAWAN 20, TAMAN GURU 25150, KUANTAN, PAHANG DARUL MAKMUR</div>
+              <div style="font-size:8.5pt; color:#334155;">Tel: 014-8229441 / 019-9509137 &bull; E-mel: sarkafa.alubudiahaljariah@gmail.com</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:11pt; font-weight:bold; background:#14532d; color:#fff; padding:4px 10px; border-radius:4px;">RESIT RASMI</div>
+              <div style="font-size:8.5pt; margin-top:4px;"><strong>No:</strong> ${receiptNo}</div>
+              <div style="font-size:8.5pt;"><strong>Tarikh:</strong> ${todayStr}</div>
+            </div>
+          </div>
+
+          <table style="width:100%; border-collapse:collapse; margin-bottom:12px; font-size:9.5pt;">
+            <tr>
+              <td style="padding:3px 6px; width:18%;"><strong>Nama Murid</strong></td>
+              <td style="padding:3px 6px; width:42%;">: ${escapeHtml(s.name)}</td>
+              <td style="padding:3px 6px; width:16%;"><strong>Kelas</strong></td>
+              <td style="padding:3px 6px; width:24%;">: ${escapeHtml(s.className)} (Tahun ${thn})</td>
+            </tr>
+            <tr>
+              <td style="padding:3px 6px;"><strong>No. MyKid/IC</strong></td>
+              <td style="padding:3px 6px;">: ${formatIcDisplay(s.ic)}</td>
+              <td style="padding:3px 6px;"><strong>No. Telefon</strong></td>
+              <td style="padding:3px 6px;">: ${escapeHtml(s.phone || "-")}</td>
+            </tr>
+            <tr>
+              <td style="padding:3px 6px;"><strong>Sesi</strong></td>
+              <td style="padding:3px 6px;">: ${yr}</td>
+              <td style="padding:3px 6px;"><strong>Status</strong></td>
+              <td style="padding:3px 6px;">: <strong>${statusText}</strong></td>
+            </tr>
+          </table>
+
+          <table style="width:100%; border-collapse:collapse; margin-bottom:12px; font-size:8.5pt;">
+            <thead>
+              <tr style="background:#f1f5f9;">
+                <th style="width:36px; text-align:center; padding:5px 6px; border:1px solid #94a3b8; color:#000; background:#e2e8f0;">BIL</th>
+                <th style="text-align:left; padding:5px 6px; border:1px solid #94a3b8; color:#000; background:#e2e8f0;">BUTIRAN YURAN &amp; BUKU (A + B + BULANAN)</th>
+                <th style="width:110px; text-align:right; padding:5px 6px; border:1px solid #94a3b8; color:#000; background:#e2e8f0;">AMAUN (RM)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+              <tr>
+                <td colspan="2" style="text-align:right; padding:5px 8px; border:1px solid #94a3b8; font-weight:bold;">JUMLAH KESELURUHAN (A + B + BULANAN)</td>
+                <td style="text-align:right; padding:5px 8px; border:1px solid #94a3b8; font-weight:bold;">RM ${t.grandTotal.toFixed(2)}</td>
+              </tr>
+              <tr>
+                <td colspan="2" style="text-align:right; padding:5px 8px; border:1px solid #94a3b8; font-weight:bold; background:#f0fdf4;">JUMLAH DITERIMA / DIBAYAR</td>
+                <td style="text-align:right; padding:5px 8px; border:1px solid #94a3b8; font-weight:bold; background:#f0fdf4;">RM ${t.paid.toFixed(2)}</td>
+              </tr>
+              <tr>
+                <td colspan="2" style="text-align:right; padding:5px 8px; border:1px solid #94a3b8; font-weight:bold; background:#fef3c7;">BAKI BAYARAN (BAHAGIAN A &amp; C)</td>
+                <td style="text-align:right; padding:5px 8px; border:1px solid #94a3b8; font-weight:bold; background:#fef3c7;">RM ${t.balance.toFixed(2)}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="font-size:8.5pt; margin-bottom:16px;">
+            <strong>Catatan:</strong> ${escapeHtml(s.note || "-")}
+          </div>
+
+          <div style="display:flex; justify-content:space-between; gap:20px; margin-top:22px; font-size:8.5pt;">
+            <div style="width:45%; border-top:1px solid #475569; padding-top:4px;">
+              <strong>Guru Kelas:</strong><br />${escapeHtml(gk)}
+            </div>
+            <div style="width:45%; border-top:1px solid #475569; padding-top:4px;">
+              <strong>Disahkan oleh Ketua Guru:</strong><br />${escapeHtml(kg)}
+            </div>
+          </div>
+          <div style="text-align:center; font-size:7.5pt; color:#64748b; margin-top:12px;">
+            Resit ini dijana secara rasmi oleh Sistem Yuran SAR KAFA Ubudiah Al Jariah.
+          </div>
+        </div>
+      `;
+    }
+
     function printStudentReceipt(id) {
       const s = students.find(x => x.id === id);
       if (!s) return;
-      renderStudentStatement(s);
-      document.getElementById("statementCard").classList.remove("hidden");
-      document.getElementById("parentSection").classList.remove("hidden");
+      closePayModal();
+      document.getElementById("officialReceiptPrint").innerHTML = buildOfficialReceiptHtml(s);
       setTimeout(() => {
         window.print();
-        if (activeTabName === "admin") {
-          document.getElementById("parentSection").classList.add("hidden");
-        }
-      }, 150);
+      }, 100);
+    }
+
+    function toggleTableEditMode(btn) {
+      if (!isTableEditUnlocked) {
+        if (!confirm("Buka Mod Sunting Jadual? Maklumat murid boleh diubah secara terus apabila dibuka.")) return;
+        isTableEditUnlocked = true;
+        btn.textContent = "🔓 Mod Sunting Aktif (Kunci Semula)";
+        btn.classList.remove("btn-outline");
+        btn.classList.add("btn-gold");
+      } else {
+        isTableEditUnlocked = false;
+        btn.textContent = "🔒 Mod Selamat (Kunci Jadual)";
+        btn.classList.remove("btn-gold");
+        btn.classList.add("btn-outline");
+      }
+      renderAdminTable();
+      renderManageTable();
+    }
+
+    function openEditProfileModal(id) {
+      const s = students.find(x => x.id === id);
+      if (!s) return;
+      editProfileId = id;
+      document.getElementById("epName").value = s.name || "";
+      document.getElementById("epTahun").value = String(s.tahun || 2);
+      document.getElementById("epClassName").value = s.className || "";
+      document.getElementById("epIc").value = formatIcDisplay(s.ic);
+      document.getElementById("epPhone").value = s.phone || "";
+      const epStat = document.getElementById("epStatusPelajar");
+      if (epStat) epStat.value = isStudentNew(s) ? "BARU" : "LAMA";
+      document.getElementById("editProfileModal").classList.add("open");
+    }
+
+    function closeEditProfileModal() {
+      document.getElementById("editProfileModal").classList.remove("open");
+      editProfileId = null;
+    }
+
+    function saveEditProfileModal(e) {
+      e.preventDefault();
+      const s = students.find(x => x.id === editProfileId);
+      if (!s) return;
+      s.name = document.getElementById("epName").value.trim().toUpperCase();
+      s.tahun = Number(document.getElementById("epTahun").value) || 2;
+      s.className = document.getElementById("epClassName").value.trim().toUpperCase();
+      s.ic = normalizeIc(document.getElementById("epIc").value);
+      s.phone = document.getElementById("epPhone").value.trim();
+      s.teacherSign = CLASS_TEACHERS[s.tahun] || s.teacherSign;
+      const epStatVal = (document.getElementById("epStatusPelajar") || {}).value || "LAMA";
+      const isNew = epStatVal === "BARU";
+      s.isNewStudent = isNew;
+      const exSet = new Set(s.excluded || []);
+      if (isNew) {
+        exSet.delete("A1");
+        exSet.delete("B10");
+      } else {
+        exSet.add("A1");
+        exSet.add("B10");
+      }
+      s.excluded = Array.from(exSet);
+      saveStudents();
+      enqueueDelta("upsert", s);
+      closeEditProfileModal();
+      renderAdminTable();
+      renderManageTable();
+      showToast(`Maklumat ${s.name} dikemas kini dengan selamat.`);
     }
 
     function sendArrearsReminderWhatsApp(id) {
@@ -4643,20 +5159,20 @@
 
       const msg =
         `Assalamualaikum wbt. Tuan/Puan,\n\n` +
-        `*PERINGATAN BAYARAN TUNGGAKAN YURAN SAR KAFA UBUDIAH AL JARIAH (SESI ${yr})*\n\n` +
+        `*PERINGATAN BAKI BAYARAN YURAN SAR KAFA UBUDIAH AL JARIAH (SESI ${yr})*\n\n` +
         `Nama Murid: *${s.name}*\n` +
         `Kelas: ${s.className}\n` +
         `Jumlah Yuran & Buku (A+B): RM ${t.grandTotal.toFixed(2)}\n` +
         `Telah Dibayar: RM ${t.paid.toFixed(2)}\n` +
-        `*Baki Tunggakan (A+B): RM ${t.balance.toFixed(2)}*\n` +
+        `*Baki Bayaran: RM ${t.balance.toFixed(2)}*\n` +
         (unpaidMonths.length > 0 ? `Yuran Bulanan Belum Dijelaskan (RM30/bln): ${unpaidMonths.join(", ")}\n` : "") +
-        `\nMohon kerjasama pihak Tuan/Puan untuk menjelaskan tunggakan tersebut kepada Guru Kelas (${gk}) atau pihak sekolah. Terima kasih.`;
+        `\nMohon kerjasama pihak Tuan/Puan untuk menjelaskan baki bayaran tersebut kepada Guru Kelas (${gk}) atau pihak sekolah. Terima kasih.`;
 
       const waUrl = waPhone
         ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`
         : `https://wa.me/?text=${encodeURIComponent(msg)}`;
       window.open(waUrl, "_blank", "noopener");
-      showToast(`Membuka WhatsApp peringatan tunggakan untuk ${s.name}.`);
+      showToast(`Membuka WhatsApp peringatan baki bayaran untuk ${s.name}.`);
     }
 
     function toggleUnpaidOnly(btn) {
@@ -4664,7 +5180,7 @@
       if (btn) {
         btn.classList.toggle("btn-danger", unpaidOnlyFilter);
         btn.classList.toggle("btn-outline", !unpaidOnlyFilter);
-        btn.textContent = unpaidOnlyFilter ? "🔔 Tunggakan Aktif (Tunjuk Semua)" : "🔔 Tunggakan Sahaja";
+        btn.textContent = unpaidOnlyFilter ? "🔔 Baki Bayaran Aktif (Tunjuk Semua)" : "🔔 Baki Bayaran Sahaja";
       }
       renderAdminTable();
     }
@@ -4683,16 +5199,168 @@
       document.getElementById("payModal").classList.add("open");
     }
 
+    function isStudentNew(s) {
+      if (typeof s.isNewStudent === "boolean") return s.isNewStudent;
+      const ex = new Set(s.excluded || []);
+      return !ex.has("A1");
+    }
+
     function refreshPayModalSummary(s) {
+      const thn = Number(s.tahun) || 2;
       const t = computeStudentTotals(s);
+      const exSet = new Set(s.excluded || []);
+      const isNew = isStudentNew(s);
+
       document.getElementById("payModalTitle").textContent = `💳 ${s.name}`;
       document.getElementById("payStudentMeta").innerHTML =
         `Kelas: <strong>${escapeHtml(s.className)}</strong> &bull; No. IC: <strong>${formatIcDisplay(s.ic)}</strong> &bull; Tel: <strong>${escapeHtml(s.phone || "-")}</strong>`;
       document.getElementById("pmTotal").textContent = formatMoney(t.grandTotal);
       document.getElementById("pmPaid").textContent = formatMoney(t.paid);
       document.getElementById("pmBalance").textContent = formatMoney(t.balance);
+
       const fullChip = document.getElementById("pmFullBalanceChip");
-      if (fullChip) fullChip.textContent = `✔ Bayar Baki Penuh (RM ${t.balance.toFixed(2)})`;
+      if (fullChip) fullChip.textContent = `✔ Bayar Baki A+C (RM ${t.balance.toFixed(2)})`;
+      const grandRem = Math.max(0, Number((t.grandTotal - t.paid).toFixed(2)));
+      const grandChip = document.getElementById("pmAllGrandChip");
+      if (grandChip) grandChip.textContent = `✔ Bayar Semua A+B+C (RM ${grandRem.toFixed(2)})`;
+
+      // Status Pelajar Lama / Baru buttons
+      const btnOld = document.getElementById("pmBtnOldStudent");
+      const btnNew = document.getElementById("pmBtnNewStudent");
+      if (btnOld && btnNew) {
+        btnOld.className = `btn btn-sm ${!isNew ? "btn-primary" : "btn-outline"}`;
+        btnNew.className = `btn btn-sm ${isNew ? "btn-primary" : "btn-outline"}`;
+      }
+
+      // Bahagian A: Item 1 & 2 (Tidak Wajib)
+      const secAContainer = document.getElementById("pmSectionAChecklist");
+      if (secAContainer) {
+        const aOpt = FEE_CATALOG.filter(i => i.id === "A1" || i.id === "A2");
+        secAContainer.innerHTML = aOpt.map(item => {
+          const price = Number(item.prices[thn] || 0);
+          const checked = !exSet.has(item.id);
+          return `
+            <label style="display:flex; align-items:center; justify-content:space-between; gap:8px; cursor:pointer; font-size:0.82rem; background:#fff; padding:6px 10px; border-radius:8px; border:1px solid #dcfce7;">
+              <span style="display:flex; align-items:center; gap:8px;">
+                <input type="checkbox" ${checked ? "checked" : ""} onchange="togglePayFeeItem('${item.id}', this.checked)" style="width:18px; height:18px; accent-color:var(--green-700);" />
+                <span><strong>[A${item.bil}]</strong> ${escapeHtml(item.name)}</span>
+              </span>
+              <strong>RM ${price.toFixed(2)}</strong>
+            </label>
+          `;
+        }).join("");
+      }
+
+      // Bahagian B: Semua butiran boleh tick
+      const secBContainer = document.getElementById("pmSectionBChecklist");
+      const secBTotalEl = document.getElementById("pmSectionBTotal");
+      if (secBTotalEl) secBTotalEl.textContent = formatMoney(t.totalB);
+      if (secBContainer) {
+        const bItems = FEE_CATALOG.filter(i => i.sec === "B" && Number(i.prices[thn] || 0) > 0);
+        secBContainer.innerHTML = bItems.map(item => {
+          const price = Number(item.prices[thn] || 0);
+          const checked = !exSet.has(item.id);
+          return `
+            <label style="display:flex; align-items:center; justify-content:space-between; gap:8px; cursor:pointer; font-size:0.81rem; padding:5px 8px; border-radius:8px; border:1px solid var(--slate-200); background:${checked ? "#f0fdf4" : "#fff"};">
+              <span style="display:flex; align-items:center; gap:8px;">
+                <input type="checkbox" ${checked ? "checked" : ""} onchange="togglePayFeeItem('${item.id}', this.checked)" style="width:18px; height:18px; accent-color:var(--green-700);" />
+                <span><strong>[B${item.bil}]</strong> ${escapeHtml(item.name)}</span>
+              </span>
+              <strong style="white-space:nowrap;">RM ${price.toFixed(2)}</strong>
+            </label>
+          `;
+        }).join("");
+      }
+
+      const cb2xl = document.getElementById("pmExtra2XL");
+      if (cb2xl) cb2xl.checked = Boolean(s.extra2XL);
+
+      // Bahagian C: 11 bulan FEB - DIS 2027 (RM 30.00 / bulan)
+      const secCContainer = document.getElementById("pmSectionCChecklist");
+      const secCTotalEl = document.getElementById("pmSectionCTotal");
+      const paidMonths = new Set(Array.isArray(s.monthlyPaid) ? s.monthlyPaid : []);
+      if (secCTotalEl) secCTotalEl.textContent = `Ditanda: ${paidMonths.size}/11 Bln (RM ${(paidMonths.size * 30).toFixed(2)}) • Jumlah C: ${formatMoney(t.totalC)}`;
+      if (secCContainer) {
+        secCContainer.innerHTML = MONTHS_2027.map(m => {
+          const checked = paidMonths.has(m.code);
+          return `
+            <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-size:0.78rem; font-weight:800; padding:6px 7px; border-radius:8px; border:1.5px solid ${checked ? "var(--green-700)" : "var(--slate-200)"}; background:${checked ? "#dcfce7" : "#fff"}; color:${checked ? "var(--green-900)" : "var(--slate-700)"};">
+              <input type="checkbox" ${checked ? "checked" : ""} onchange="togglePayMonthItem('${m.code}', this.checked)" style="width:16px; height:16px; accent-color:var(--green-700);" />
+              <span>${m.code}<br/><small style="font-weight:700;">RM30</small></span>
+            </label>
+          `;
+        }).join("");
+      }
+
+      // Terus totalkan jumlah baki bayaran yang dipilih ke dalam ruang Amaun Bayaran
+      const autoAmount = Math.max(0, Number((t.grandTotal - t.paid).toFixed(2)));
+      const amtInp = document.getElementById("pmAmountInput");
+      if (amtInp) amtInp.value = autoAmount.toFixed(2);
+    }
+
+    function togglePayMonthItem(monthCode, isChecked) {
+      const s = students.find(x => x.id === payStudentId);
+      if (!s) return;
+      const set = new Set(Array.isArray(s.monthlyPaid) ? s.monthlyPaid : []);
+      if (isChecked) set.add(monthCode);
+      else set.delete(monthCode);
+      s.monthlyPaid = MONTHS_2027.map(m => m.code).filter(c => set.has(c));
+      saveStudents();
+      enqueueDelta("upsert", s);
+      refreshPayModalSummary(s);
+      renderAdminTable();
+    }
+
+    function setStudentNewStatus(isNew) {
+      const s = students.find(x => x.id === payStudentId);
+      if (!s) return;
+      s.isNewStudent = isNew;
+      const exSet = new Set(s.excluded || []);
+      if (isNew) {
+        exSet.delete("A1");
+        exSet.delete("B10");
+      } else {
+        exSet.add("A1");
+        exSet.add("B10");
+      }
+      s.excluded = Array.from(exSet);
+      saveStudents();
+      enqueueDelta("upsert", s);
+      refreshPayModalSummary(s);
+      renderAdminTable();
+      showToast(`${s.name} ditetapkan sebagai ${isNew ? "Pelajar Baru" : "Pelajar Lama"}.`);
+    }
+
+    function togglePayFeeItem(itemId, isChecked) {
+      const s = students.find(x => x.id === payStudentId);
+      if (!s) return;
+      const exSet = new Set(s.excluded || []);
+      if (isChecked) exSet.delete(itemId);
+      else exSet.add(itemId);
+      if (itemId === "A1") s.isNewStudent = isChecked;
+      s.excluded = Array.from(exSet);
+      saveStudents();
+      enqueueDelta("upsert", s);
+      refreshPayModalSummary(s);
+      renderAdminTable();
+    }
+
+    function togglePayExtra2XL(isChecked) {
+      const s = students.find(x => x.id === payStudentId);
+      if (!s) return;
+      s.extra2XL = isChecked;
+      saveStudents();
+      enqueueDelta("upsert", s);
+      refreshPayModalSummary(s);
+      renderAdminTable();
+    }
+
+    function setPayGrandBalance() {
+      const s = students.find(x => x.id === payStudentId);
+      if (!s) return;
+      const t = computeStudentTotals(s);
+      const rem = Math.max(0, Number((t.grandTotal - t.paid).toFixed(2)));
+      document.getElementById("pmAmountInput").value = rem.toFixed(2);
     }
 
     function closePayModal() {
@@ -4726,11 +5394,116 @@
 
       saveStudents();
       enqueueDelta("upsert", s);
-      refreshPayModalSummary(s);
       renderAdminTable();
       document.getElementById("pmAmountInput").value = "";
       document.getElementById("pmNoteInput").value = "";
-      showToast(`Bayaran RM ${addAmt.toFixed(2)} untuk ${s.name} berjaya direkod.`);
+      showToast(`Bayaran RM ${addAmt.toFixed(2)} disahkan. Menjana resit rasmi...`);
+      printStudentReceipt(s.id);
+    }
+
+
+    // ==================== SKRIN URUS PELAJAR ====================
+    let manageSearchQuery = "";
+    let manageSearchTimer = null;
+
+    function debouncedManageSearch(val) {
+      clearTimeout(manageSearchTimer);
+      manageSearchTimer = setTimeout(() => {
+        manageSearchQuery = val.trim().toLowerCase();
+        renderManageTable();
+      }, 150);
+    }
+
+    function getManageFilteredStudents() {
+      if (!manageSearchQuery) return students;
+      return students.filter(s => {
+        const hay = `${s.name} ${s.className} ${s.ic} ${formatIcDisplay(s.ic)} ${s.phone || ""}`.toLowerCase();
+        return hay.includes(manageSearchQuery);
+      });
+    }
+
+    function renderManageTable() {
+      const tbody = document.getElementById("manageTableBody");
+      if (!tbody) return;
+      const list = getManageFilteredStudents();
+      let html = "";
+      list.forEach((s, idx) => {
+        const isChecked = selectedStudentIds.has(s.id);
+        html += `
+          <tr>
+            <td class="text-center">
+              <input type="checkbox" ${isChecked ? "checked" : ""} onchange="toggleSelectStudent('${s.id}', this.checked)"
+                style="width:18px; height:18px; cursor:pointer; accent-color:var(--green-700);" />
+            </td>
+            <td class="text-center">${idx + 1}</td>
+            <td>${isTableEditUnlocked
+              ? `<input type="text" class="inline-input" value="${escapeHtml(s.name)}" onchange="updateStudentField('${s.id}', 'name', this.value)" />`
+              : `<strong style="font-size:0.82rem;">${escapeHtml(s.name)}</strong>`
+            }</td>
+            <td>${isTableEditUnlocked
+              ? `<input type="text" class="inline-input" value="${escapeHtml(s.className)}" onchange="updateStudentField('${s.id}', 'className', this.value)" />`
+              : `<span>${escapeHtml(s.className)}</span>`
+            }</td>
+            <td>${isTableEditUnlocked
+              ? `<input type="text" class="inline-input" inputmode="numeric" maxlength="14" value="${formatIcDisplay(s.ic)}" oninput="formatIcInput(this)" onchange="updateStudentField('${s.id}', 'ic', this.value)" />`
+              : `<span style="font-family:monospace; font-size:0.8rem;">${formatIcDisplay(s.ic)}</span>`
+            }</td>
+            <td>${isTableEditUnlocked
+              ? `<input type="text" class="inline-input" inputmode="tel" value="${escapeHtml(s.phone || "")}" onchange="updateStudentField('${s.id}', 'phone', this.value)" />`
+              : `<span>${escapeHtml(s.phone || "-")}</span>`
+            }</td>
+            <td class="text-center" style="white-space:nowrap;">
+              <button type="button" onclick="toggleManageStudentStatus('${s.id}')" title="Klik untuk tukar Pelajar Lama / Baru"
+                class="badge ${isStudentNew(s) ? "badge-partial" : "badge-paid"}" style="border:none; cursor:pointer; font-family:inherit;">
+                ${isStudentNew(s) ? "Pelajar Baru" : "Pelajar Lama"}
+              </button>
+            </td>
+            <td class="text-center" style="white-space:nowrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openEditProfileModal('${s.id}')">✏️ Sunting</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')">🗑️</button>
+            </td>
+          </tr>
+        `;
+      });
+      if (!html) {
+        html = `<tr><td colspan="8" class="text-center" style="padding:20px; color:var(--slate-500);">Tiada rekod pelajar ditemui.</td></tr>`;
+      }
+      tbody.innerHTML = html;
+      const info = document.getElementById("managePageInfo");
+      if (info) info.textContent = `Menunjukkan ${list.length} daripada ${students.length} rekod pelajar`;
+      updateBulkBar(list);
+      const allCb = document.getElementById("selectAllManageCb");
+      if (allCb) allCb.checked = list.length > 0 && list.every(s => selectedStudentIds.has(s.id));
+    }
+
+    function toggleManageStudentStatus(id) {
+      const s = students.find(x => x.id === id);
+      if (!s) return;
+      const nextIsNew = !isStudentNew(s);
+      s.isNewStudent = nextIsNew;
+      const exSet = new Set(s.excluded || []);
+      if (nextIsNew) {
+        exSet.delete("A1");
+        exSet.delete("B10");
+      } else {
+        exSet.add("A1");
+        exSet.add("B10");
+      }
+      s.excluded = Array.from(exSet);
+      saveStudents();
+      enqueueDelta("upsert", s);
+      renderManageTable();
+      renderAdminTable();
+      showToast(`${s.name} ditukar kepada ${nextIsNew ? "Pelajar Baru" : "Pelajar Lama"}.`);
+    }
+
+    function toggleSelectAllManage(checked) {
+      const list = getManageFilteredStudents();
+      list.forEach(s => {
+        if (checked) selectedStudentIds.add(s.id);
+        else selectedStudentIds.delete(s.id);
+      });
+      renderManageTable();
     }
 
     // Mula
