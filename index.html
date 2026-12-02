@@ -708,6 +708,9 @@
     }
 
     /* Cetakan A4 Rasmi */
+    @media (max-width: 900px) {
+      .dash-charts-grid, .dash-two-col { grid-template-columns: 1fr !important; }
+    }
     @media print {
       @page {
         size: A4 portrait;
@@ -1244,93 +1247,140 @@
 
     <!-- ==================== SKRIN PAPAN PEMUKA DETAIL BAYARAN (GAYA SK SG SOI) ==================== -->
     <section id="dashboardSection" class="hidden">
-      <div class="card">
-        <div class="admin-toolbar">
-          <div class="card-title" style="margin:0;">📊 Papan Pemuka Detail Bayaran Yuran</div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="printFeeDashboard()">🖨️ Print Laporan Papan Pemuka</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('admin')">💳 Bayaran &amp; Semakan</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="lockTeacherPanel()">🔒 Kunci Panel</button>
+      <!-- Bar Atas: Ringkasan Kutipan & Penyata Kewangan KAFA -->
+      <div class="card" style="padding:14px 18px; margin-bottom:14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+        <div>
+          <div style="font-size:1.05rem; font-weight:800; color:var(--slate-900);">Ringkasan Kutipan &amp; Penyata Kewangan KAFA</div>
+          <div style="font-size:0.78rem; color:var(--slate-500);">Jana dan cetak penyata kutipan bulanan atau tahunan secara pantas</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="printMonthlyAnnualStatement()">🖨️ Penyata Bulanan</button>
+          <button type="button" class="btn btn-outline btn-sm" style="border-color:#0f766e; color:#0f766e; background:#f0fdfa;" onclick="printFeeDashboard()">📊 Penyata Tahunan</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="lockTeacherPanel()">🔒 Kunci Panel</button>
+        </div>
+      </div>
+
+      <!-- 4 Kad KPI Utama (Gaya SK Sungai Soi) -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:14px; margin-bottom:14px;">
+        <div class="card" style="padding:16px; margin-bottom:0;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--slate-500);">JUMLAH KUTIPAN</span>
+            <span style="width:34px; height:34px; border-radius:10px; background:#ecfdf5; color:#059669; display:flex; align-items:center; justify-content:center; font-size:1rem;">💳</span>
+          </div>
+          <div id="kpiCollected" style="margin-top:8px; font-size:1.55rem; font-weight:800; color:var(--slate-900);">RM 0.00</div>
+          <div id="kpiCollectedSub" style="margin-top:4px; font-size:0.74rem; color:#059669; font-weight:600;">0 transaksi direkodkan</div>
+        </div>
+
+        <div class="card" style="padding:16px; margin-bottom:0;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--slate-500);">TUNGGAKAN SEMASA</span>
+            <span style="width:34px; height:34px; border-radius:10px; background:#fff1f2; color:#e11d48; display:flex; align-items:center; justify-content:center; font-size:1rem;">⚠️</span>
+          </div>
+          <div id="kpiOutstanding" style="margin-top:8px; font-size:1.55rem; font-weight:800; color:var(--slate-900);">RM 0.00</div>
+          <div id="kpiOutstandingSub" style="margin-top:4px; font-size:0.74rem; color:#e11d48; font-weight:600;">0 murid mempunyai baki</div>
+        </div>
+
+        <div class="card" style="padding:16px; margin-bottom:0;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--slate-500);">KADAR KUTIPAN</span>
+            <span style="width:34px; height:34px; border-radius:10px; background:#fffbeb; color:#d97706; display:flex; align-items:center; justify-content:center; font-size:1rem;">📈</span>
+          </div>
+          <div id="kpiRate" style="margin-top:8px; font-size:1.55rem; font-weight:800; color:var(--slate-900);">0%</div>
+          <div style="margin-top:10px; width:100%; height:8px; background:var(--slate-100); border-radius:999px; overflow:hidden;">
+            <div id="kpiRateBar" style="height:100%; width:0%; background:#059669; border-radius:999px; transition:width 0.4s ease;"></div>
           </div>
         </div>
 
-        <!-- 4 Kad KPI Utama -->
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:16px;">
-          <div class="stat-box highlight" style="padding:14px;">
-            <div class="stat-label">Jumlah Kutipan Diterima</div>
-            <div class="stat-val" style="font-size:1.45rem;" id="kpiCollected">RM 0.00</div>
-            <div style="font-size:0.76rem; color:var(--green-800); font-weight:700; margin-top:3px;" id="kpiCollectedSub">0 murid telah membayar</div>
+        <div class="card" style="padding:16px; margin-bottom:0;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--slate-500);">MURID KAFA AKTIF</span>
+            <span style="width:34px; height:34px; border-radius:10px; background:#f0f9ff; color:#0284c7; display:flex; align-items:center; justify-content:center; font-size:1rem;">🎓</span>
           </div>
-          <div class="stat-box balance" style="padding:14px;">
-            <div class="stat-label">Baki Bayaran (Bhg C)</div>
-            <div class="stat-val" style="font-size:1.45rem;" id="kpiOutstanding">RM 0.00</div>
-            <div style="font-size:0.76rem; color:var(--amber-800); font-weight:700; margin-top:3px;" id="kpiOutstandingSub">0 murid mempunyai baki</div>
+          <div id="kpiStudents" style="margin-top:8px; font-size:1.55rem; font-weight:800; color:var(--slate-900);">0</div>
+          <div id="kpiStudentsSub" style="margin-top:4px; font-size:0.74rem; color:var(--slate-500); font-weight:600;">Tahun 2 hingga Tahun 5</div>
+          <div id="kpiTickedTotal" style="margin-top:4px; font-size:0.72rem; font-weight:800; color:#065f46;"></div>
+          <div id="kpiTickedSub" style="font-size:0.68rem; color:var(--slate-500);"></div>
+        </div>
+      </div>
+
+      <!-- Baris Carta: Kutipan Yuran Bulanan (2/3) & Kutipan Mengikut Tahun (1/3) -->
+      <div class="dash-charts-grid" style="display:grid; grid-template-columns:2fr 1fr; gap:14px; margin-bottom:14px;">
+        <div class="card" style="padding:16px; margin-bottom:0;">
+          <div style="margin-bottom:10px;">
+            <div style="font-size:0.95rem; font-weight:800; color:var(--slate-900);">Kutipan Yuran Bulanan (<span id="dashChartYearLbl">2027</span>)</div>
+            <div style="font-size:0.75rem; color:var(--slate-500);">Perbandingan kutipan sebenar berbanding sasaran bulanan (RM)</div>
           </div>
-          <div class="stat-box" style="padding:14px;">
-            <div class="stat-label">Kadar Kutipan (Bulanan C)</div>
-            <div class="stat-val" style="font-size:1.45rem;" id="kpiRate">0%</div>
-            <div style="margin-top:6px; width:100%; height:8px; background:var(--slate-200); border-radius:999px; overflow:hidden;">
-              <div id="kpiRateBar" style="height:100%; width:0%; background:var(--green-700); border-radius:999px; transition:width 0.4s ease;"></div>
-            </div>
+          <div id="dashChartWrap" style="position:relative; height:250px;">
+            <canvas id="dashMonthlyChartCanvas"></canvas>
           </div>
-          <div class="stat-box" style="padding:14px;">
-            <div class="stat-label">Murid KAFA Aktif</div>
-            <div class="stat-val" style="font-size:1.45rem;" id="kpiStudents">0</div>
-            <div style="font-size:0.76rem; color:var(--slate-600); font-weight:700; margin-top:3px;" id="kpiStudentsSub">Tahun 2 hingga Tahun 5</div>
-          </div>
-          <div class="stat-box highlight" style="padding:14px;">
-            <div class="stat-label">Jumlah (A+B+C)</div>
-            <div class="stat-val" style="font-size:1.45rem;" id="kpiTickedTotal">RM 0.00</div>
-            <div style="font-size:0.74rem; color:var(--green-800); font-weight:700; margin-top:3px;" id="kpiTickedSub">Bhg A + Bhg B + Bhg C</div>
-          </div>
+          <div id="dashMonthlyBars" class="hidden" style="display:flex; flex-direction:column; gap:7px; margin-top:8px;"></div>
         </div>
 
-        <!-- Bar Chart Kutipan Bulanan + Transaksi Terkini -->
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; margin-bottom:16px;">
-          <div style="background:#ffffff; border:1px solid var(--slate-200); border-radius:14px; padding:14px; box-shadow:var(--shadow-sm);">
-            <div style="font-weight:800; font-size:0.92rem; color:var(--slate-900); margin-bottom:2px;">Kutipan Yuran Bulanan (Februari – Disember 2027)</div>
-            <div style="font-size:0.76rem; color:var(--slate-500); margin-bottom:10px;">Perbandingan kutipan sebenar (RM) berbanding sasaran bulanan</div>
-            <div id="dashChartWrap" style="position:relative; height:220px; margin-bottom:8px; display:none;">
-              <canvas id="dashMonthlyChartCanvas"></canvas>
-            </div>
-            <div id="dashMonthlyBars" style="display:flex; flex-direction:column; gap:7px;"></div>
+        <div class="card" style="padding:16px; margin-bottom:0;">
+          <div style="margin-bottom:10px;">
+            <div style="font-size:0.95rem; font-weight:800; color:var(--slate-900);">Kutipan Mengikut Tahun</div>
+            <div style="font-size:0.75rem; color:var(--slate-500);">Jumlah kutipan bagi setiap aliran Tahun 1–5</div>
           </div>
-
-          <div style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:14px; padding:14px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <strong style="font-size:0.92rem; color:var(--slate-900);">Transaksi Bayaran Terkini</strong>
-              <button type="button" class="btn btn-outline btn-sm admin-only-ctrl" style="min-height:28px; padding:2px 8px; font-size:0.72rem;" onclick="openHistoryModal()">Lihat Semua</button>
-            </div>
-            <div id="dashRecentTxList" style="display:flex; flex-direction:column; gap:7px;"></div>
+          <div style="position:relative; height:250px;">
+            <canvas id="dashYearChartCanvas"></canvas>
           </div>
         </div>
+      </div>
 
-        <!-- Penyata Bulanan & Tahunan (Direkod Automatik) -->
-        <div style="background:#ffffff; border:1px solid var(--slate-200); border-radius:14px; padding:14px; margin-bottom:16px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <div>
-              <strong style="font-size:0.94rem; color:var(--green-900);">📑 Penyata Kutipan Bulanan &amp; Tahunan (Direkod Automatik)</strong>
-              <div style="font-size:0.76rem; color:var(--slate-500);">Ringkasan rasmi yuran tahunan (Bhg A &amp; B) serta bulanan (Bhg C) yang telah direkodkan</div>
-            </div>
-            <button type="button" class="btn btn-primary btn-sm" onclick="printMonthlyAnnualStatement()">🖨️ Print Penyata</button>
+      <!-- Baris Transaksi Terkini & Tunggakan Tertinggi -->
+      <div class="dash-two-col" style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+        <div class="card" style="padding:16px; margin-bottom:0;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <div style="font-size:0.95rem; font-weight:800; color:var(--slate-900);">Transaksi Terkini</div>
+            <button type="button" onclick="isFullAdmin() ? openHistoryModal() : switchTab('admin')" style="background:none; border:none; color:#047857; font-size:0.76rem; font-weight:700; cursor:pointer; padding:0;">Lihat semua &rarr;</button>
           </div>
-          <div id="dashStatementSummaryGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:12px;"></div>
-          <div class="table-wrap" style="overflow-x:auto; margin-bottom:0;">
-            <table>
-              <thead>
-                <tr>
-                  <th>BULAN (BAHAGIAN C • RM 30/BLN)</th>
-                  <th class="text-center">MURID BAYAR</th>
-                  <th class="text-right">KUTIPAN (RM)</th>
-                  <th class="text-right">BAKI SASARAN (RM)</th>
-                </tr>
-              </thead>
-              <tbody id="dashMonthlyStmtBody"></tbody>
-            </table>
-          </div>
+          <div id="dashRecentTxList" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
 
-        <!-- Jadual Detail Mengikut Kelas -->
+        <div class="card" style="padding:16px; margin-bottom:0;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <div style="font-size:0.95rem; font-weight:800; color:var(--slate-900);">Tunggakan Tertinggi</div>
+            <button type="button" onclick="switchTab('admin')" style="background:none; border:none; color:#047857; font-size:0.76rem; font-weight:700; cursor:pointer; padding:0;">Urus bayaran &rarr;</button>
+          </div>
+          <div id="dashTopArrearsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+      </div>
+
+      <!-- Sejarah Rekod Perubahan -->
+      <div class="card" style="padding:16px; margin-bottom:14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+          <div>
+            <div style="font-size:0.95rem; font-weight:800; color:var(--slate-900);">Sejarah Rekod Perubahan</div>
+            <div style="font-size:0.75rem; color:var(--slate-500);">Log aktiviti terkini (bayaran, murid, guru kelas, dan struktur yuran)</div>
+          </div>
+          <span id="dashAuditCountBadge" style="padding:4px 10px; border-radius:999px; font-size:0.74rem; font-weight:700; background:var(--slate-100); color:var(--slate-600);">0 rekod</span>
+        </div>
+        <div id="dashAuditLogList" style="max-height:240px; overflow-y:auto;"></div>
+      </div>
+
+      <!-- Penyata Bulanan & Tahunan (Direkod Automatik) & Ringkasan Kelas -->
+      <div class="card" style="padding:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div>
+            <strong style="font-size:0.94rem; color:var(--green-900);">📑 Penyata Kutipan Bulanan &amp; Tahunan (Direkod Automatik)</strong>
+            <div style="font-size:0.76rem; color:var(--slate-500);">Ringkasan rasmi yuran tahunan (Bhg A &amp; B) serta bulanan (Bhg C)</div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="printMonthlyAnnualStatement()">🖨️ Print Penyata</button>
+        </div>
+        <div id="dashStatementSummaryGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:12px;"></div>
+        <div class="table-wrap" style="overflow-x:auto; margin-bottom:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>BULAN (BAHAGIAN C &bull; RM 30/BLN)</th>
+                <th class="text-center">MURID BAYAR</th>
+                <th class="text-right">KUTIPAN (RM)</th>
+                <th class="text-right">BAKI SASARAN (RM)</th>
+              </tr>
+            </thead>
+            <tbody id="dashMonthlyStmtBody"></tbody>
+          </table>
+        </div>
         <div style="font-weight:800; font-size:0.92rem; color:var(--green-900); margin-bottom:8px;">Ringkasan Detail Kutipan Mengikut Kelas</div>
         <div class="table-wrap" style="overflow-x:auto;">
           <table>
@@ -1343,7 +1393,7 @@
                 <th class="text-right">BULANAN (C)</th>
                 <th class="text-right">DITERIMA (RM)</th>
                 <th class="text-right">BAKI BHG C (RM)</th>
-                <th class="text-center">KADAR (%)</th>
+                <th class="text-center">% BULANAN</th>
               </tr>
             </thead>
             <tbody id="dashClassTableBody"></tbody>
@@ -6086,6 +6136,19 @@
     }
 
 
+    function purgeStudentPaymentHistory(studentName) {
+      if (!studentName) return;
+      const target = String(studentName).trim().toUpperCase();
+      const filtered = getChangeHistory().filter(h => {
+        if (!/Bayaran/i.test(h.action || "")) return true;
+        const d = String(h.detail || "").trim().toUpperCase();
+        return !d.startsWith(target + ":") && !d.startsWith(target + " (");
+      });
+      try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(filtered));
+      } catch (e) {}
+    }
+
     function saveEditedPaidAmount() {
       if (!isFullAdmin()) { showToast("Akses ditolak."); return; }
       const s = students.find(x => x.id === payStudentId);
@@ -6097,15 +6160,22 @@
         return;
       }
       s.paid = Number(raw.toFixed(2));
-      const today = new Date().toLocaleDateString("ms-MY");
-      const editLog = `Bayaran dikemaskini kepada RM ${s.paid.toFixed(2)} (${today})`;
-      s.note = editLog;
+      if (s.paid <= 0) {
+        s.paid = 0;
+        s.monthlyPaid = [];
+        s.note = "";
+        purgeStudentPaymentHistory(s.name);
+      } else {
+        const today = new Date().toLocaleDateString("ms-MY");
+        s.note = `Bayaran dikemaskini kepada RM ${s.paid.toFixed(2)} (${today})`;
+        logChange("Edit Bayaran", `${s.name}: Jumlah dibayar dikemaskini kepada RM ${s.paid.toFixed(2)}`);
+      }
       saveStudents();
       enqueueDelta("upsert", s);
       refreshPayModalSummary(s);
       renderAdminTable();
-      logChange("Edit Bayaran", `${s.name}: Jumlah dibayar dikemaskini kepada RM ${s.paid.toFixed(2)}`);
-      showToast(`✔ Jumlah bayaran ${s.name} dikemaskini kepada RM ${s.paid.toFixed(2)}.`);
+      updateFeeDashboardUI();
+      showToast(s.paid <= 0 ? `Rekod bayaran ${s.name} telah dipadam (RM 0.00).` : `✔ Jumlah bayaran ${s.name} dikemaskini kepada RM ${s.paid.toFixed(2)}.`);
     }
 
     let pmDelConfirmArmed = false;
@@ -6132,11 +6202,12 @@
       s.paid = 0;
       s.monthlyPaid = [];
       s.note = "";
+      purgeStudentPaymentHistory(s.name);
       saveStudents();
       enqueueDelta("upsert", s);
       refreshPayModalSummary(s);
       renderAdminTable();
-      logChange("Padam Bayaran", `${s.name}: Rekod bayaran dipadam (RM 0.00)`);
+      updateFeeDashboardUI();
       showToast(`Rekod bayaran ${s.name} telah dipadam (RM 0.00).`);
     }
 
@@ -6387,13 +6458,14 @@
 
       students.forEach(s => {
         const t = computeStudentTotals(s);
-        totalCollected += t.paid;
+        const paidAmt = t.paid > 0 ? t.paid : 0;
+        totalCollected += paidAmt;
         totalBalance += t.balance;
         totalAnnual += (t.totalA + t.totalB);
         totalMonthly += t.totalC;
 
-        if (t.balance <= 0 && t.grandTotal > 0) paidFullCount++;
-        else if (t.paid > 0) partialCount++;
+        if (paidAmt > 0 && t.balance <= 0) paidFullCount++;
+        else if (paidAmt > 0) partialCount++;
         else unpaidCount++;
 
         const pm = Array.isArray(s.monthlyPaid) ? s.monthlyPaid : [];
@@ -6454,10 +6526,11 @@
       const kpiCol = document.getElementById("kpiCollected");
       if (kpiCol) {
         kpiCol.textContent = formatMoney(st.totalCollected);
-        document.getElementById("kpiCollectedSub").textContent = `${st.paidFullCount + st.partialCount} daripada ${st.totalStudents} murid telah membayar`;
+        const paidCount = st.paidFullCount + st.partialCount;
+        document.getElementById("kpiCollectedSub").textContent = `${paidCount} daripada ${st.totalStudents} murid telah membayar`;
         document.getElementById("kpiOutstanding").textContent = formatMoney(st.totalBalance);
         const withBal = students.filter(x => computeStudentTotals(x).balance > 0).length;
-        document.getElementById("kpiOutstandingSub").textContent = `${withBal} murid masih mempunyai baki Bhg C`;
+        document.getElementById("kpiOutstandingSub").textContent = `${withBal} murid mempunyai baki`;
 
         const targetC = st.totalStudents * MONTHS_2027.length * MONTHLY_FEE_RM;
         const rate = targetC > 0 ? Math.min(100, Math.round((st.totalMonthly / targetC) * 100)) : 0;
@@ -6465,12 +6538,15 @@
         document.getElementById("kpiRateBar").style.width = `${rate}%`;
         document.getElementById("kpiStudents").textContent = st.totalStudents;
         document.getElementById("kpiStudentsSub").textContent = `${st.classStats.length} kelas aktif (Sesi ${schoolSettings.sesiYear || "2027"})`;
+        const yrLbl = document.getElementById("dashChartYearLbl");
+        if (yrLbl) yrLbl.textContent = schoolSettings.sesiYear || "2027";
         const kpiTick = document.getElementById("kpiTickedTotal");
         if (kpiTick) {
-          let sumA = 0, sumB = 0, sumC = 0;
-          students.forEach(x => { const tt = computeStudentTotals(x); sumA += tt.totalA; sumB += tt.totalB; sumC += tt.totalC; });
-          kpiTick.textContent = formatMoney(sumA + sumB + sumC);
-          document.getElementById("kpiTickedSub").textContent = `A: RM ${sumA.toFixed(0)} • B: RM ${sumB.toFixed(0)} • C: RM ${sumC.toFixed(0)}`;
+          let sumA = 0, sumB = 0;
+          students.forEach(x => { const tt = computeStudentTotals(x); sumA += tt.totalA; sumB += tt.totalB; });
+          const totalAnnualC = st.totalStudents * MONTHS_2027.length * MONTHLY_FEE_RM;
+          kpiTick.textContent = `Jumlah (A+B+C): ${formatMoney(sumA + sumB + totalAnnualC)}`;
+          document.getElementById("kpiTickedSub").textContent = `A: RM ${sumA.toFixed(0)} • B: RM ${sumB.toFixed(0)} • C: RM ${totalAnnualC.toFixed(0)}`;
         }
 
         // Render Chart.js (gaya SK Sungai Soi) jika tersedia
@@ -6491,17 +6567,105 @@
               data: {
                 labels,
                 datasets: [
-                  { label: "Kutipan Sebenar (RM)", data: collectedData, backgroundColor: "#059669", borderRadius: 6 },
-                  { label: "Sasaran Penuh (RM)", data: targetData, backgroundColor: "#e2e8f0", borderRadius: 6 }
+                  { label: "Kutipan (RM)", data: collectedData, backgroundColor: "#059669", borderRadius: 6 },
+                  { label: "Sasaran Bulanan (RM)", data: targetData, backgroundColor: "#e2e8f0", borderRadius: 6 }
                 ]
               },
               options: {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } },
-                scales: { y: { beginAtZero: true } }
+                scales: { y: { beginAtZero: true, grid: { color: "#f1f5f9" } }, x: { grid: { display: false } } }
               }
             });
+          }
+        }
+
+        // Carta Donat: Kutipan Mengikut Tahun (Tahun 1-5)
+        const yearCanvas = document.getElementById("dashYearChartCanvas");
+        if (window.Chart && yearCanvas) {
+          const yearTotals = [1, 2, 3, 4, 5].map(yr =>
+            students.filter(x => Number(x.tahun) === yr).reduce((s, x) => s + Math.max(0, Number(x.paid || 0)), 0)
+          );
+          const hasAnyYearPaid = yearTotals.some(v => v > 0);
+          const chartLabels = hasAnyYearPaid
+            ? ["Tahun 1", "Tahun 2", "Tahun 3", "Tahun 4", "Tahun 5"]
+            : ["Belum Ada Kutipan"];
+          const chartValues = hasAnyYearPaid ? yearTotals : [1];
+          const chartColors = hasAnyYearPaid
+            ? ["#047857", "#10b981", "#34d399", "#f59e0b", "#0284c7"]
+            : ["#e2e8f0"];
+          if (window._ubdYearChart) {
+            window._ubdYearChart.data.labels = chartLabels;
+            window._ubdYearChart.data.datasets[0].data = chartValues;
+            window._ubdYearChart.data.datasets[0].backgroundColor = chartColors;
+            window._ubdYearChart.update();
+          } else {
+            window._ubdYearChart = new Chart(yearCanvas.getContext("2d"), {
+              type: "doughnut",
+              data: {
+                labels: chartLabels,
+                datasets: [{ data: chartValues, backgroundColor: chartColors, borderWidth: 2, borderColor: "#ffffff" }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: "62%",
+                plugins: { legend: { position: "bottom", labels: { boxWidth: 11, font: { size: 11 } } } }
+              }
+            });
+          }
+        }
+
+        // Tunggakan Tertinggi (Top 5 murid dengan baki tertinggi)
+        const arrearsEl = document.getElementById("dashTopArrearsList");
+        if (arrearsEl) {
+          const topArrears = students
+            .map(x => ({ s: x, t: computeStudentTotals(x) }))
+            .filter(item => item.t.balance > 0)
+            .sort((a, b) => b.t.balance - a.t.balance)
+            .slice(0, 5);
+          arrearsEl.innerHTML = topArrears.length
+            ? topArrears.map(item => `
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid var(--slate-100);">
+                  <div style="min-width:0;">
+                    <div style="font-weight:700; font-size:0.82rem; color:var(--slate-900); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(item.s.name)}</div>
+                    <div style="font-size:0.72rem; color:var(--slate-500);">${escapeHtml(item.s.className)} &bull; Tel: ${isFullAdmin() ? escapeHtml(item.s.phone || "-") : maskPhoneDisplay(item.s.phone)}</div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                    <strong style="font-size:0.82rem; color:#dc2626;">RM ${item.t.balance.toFixed(2)}</strong>
+                    <button type="button" class="btn btn-sm" style="background:#0f172a; color:#fff; min-height:28px; padding:3px 10px; font-size:0.74rem; border-radius:8px;" onclick="openPayModal('${item.s.id}')">Bayar</button>
+                  </div>
+                </div>
+              `).join("")
+            : `<div style="padding:18px; text-align:center; color:var(--slate-500); font-size:0.82rem;">Tiada tunggakan buat masa ini.</div>`;
+        }
+
+        // Sejarah Rekod Perubahan (Privasi: Terkunci untuk bukan Admin)
+        const auditBadge = document.getElementById("dashAuditCountBadge");
+        const auditListEl = document.getElementById("dashAuditLogList");
+        if (auditListEl) {
+          const hist = getChangeHistory();
+          if (auditBadge) auditBadge.textContent = `${hist.length} rekod`;
+          if (!isFullAdmin()) {
+            auditListEl.innerHTML = `
+              <div style="padding:18px; text-align:center;">
+                <div style="font-size:0.82rem; color:var(--slate-500); margin-bottom:10px;">Sejarah Rekod Perubahan dilindungi privasi. Hanya guru dengan akses khas boleh melihat log sistem.</div>
+                <button type="button" class="btn btn-sm" style="background:#0f172a; color:#fff; border-radius:8px; padding:6px 14px;" onclick="lockTeacherPanel(); setTimeout(() => { const el=document.getElementById('teacherPassInput'); if(el) el.focus(); }, 100);">🔒 Buka Akses Data Penting</button>
+              </div>
+            `;
+          } else {
+            auditListEl.innerHTML = hist.length
+              ? hist.slice(0, 25).map(h => `
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding:7px 4px; border-bottom:1px solid var(--slate-100); font-size:0.78rem;">
+                    <div>
+                      <strong style="color:var(--green-900);">${escapeHtml(h.action)}</strong>
+                      <span style="color:var(--slate-700);"> — ${escapeHtml(h.detail)}</span>
+                    </div>
+                    <span style="color:var(--slate-400); font-size:0.71rem; white-space:nowrap;">${escapeHtml(h.time)}</span>
+                  </div>
+                `).join("")
+              : `<div style="padding:18px; text-align:center; color:var(--slate-500); font-size:0.82rem;">Belum ada rekod perubahan.</div>`;
           }
         }
 
@@ -6542,18 +6706,45 @@
 
         const txEl = document.getElementById("dashRecentTxList");
         if (txEl) {
-          const txs = getChangeHistory().filter(h => /Bayaran/i.test(h.action)).slice(0, 6);
-          txEl.innerHTML = txs.length
-            ? txs.map(tx => `
-                <div style="padding:8px 10px; background:#fff; border:1px solid var(--slate-200); border-radius:10px; font-size:0.78rem;">
+          const paidStudents = students.filter(x => Number(x.paid || 0) > 0);
+          const paidByName = new Map(paidStudents.map(x => [String(x.name || "").trim().toUpperCase(), x]));
+          const activeTxs = getChangeHistory().filter(h => {
+            if (!/^(Sahkan Bayaran|Edit Bayaran)$/i.test(h.action || "")) return false;
+            const d = String(h.detail || "").trim().toUpperCase();
+            return Array.from(paidByName.keys()).some(n => d.startsWith(n + ":") || d.startsWith(n + " ("));
+          }).slice(0, 6);
+
+          let txCardsHtml = "";
+          if (activeTxs.length) {
+            txCardsHtml = activeTxs.map(tx => {
+              const d = String(tx.detail || "").trim().toUpperCase();
+              const matched = paidStudents.find(x => {
+                const n = String(x.name || "").trim().toUpperCase();
+                return d.startsWith(n + ":") || d.startsWith(n + " (");
+              });
+              const clickAttr = matched ? `onclick="openPayModal('${matched.id}')" style="cursor:pointer; padding:8px 10px; background:#fff; border:1px solid var(--slate-200); border-radius:10px; font-size:0.78rem;"` : `style="padding:8px 10px; background:#fff; border:1px solid var(--slate-200); border-radius:10px; font-size:0.78rem;"`;
+              return `
+                <div ${clickAttr}>
                   <div style="display:flex; justify-content:space-between; gap:6px;">
                     <strong style="color:var(--green-900);">${escapeHtml(tx.action)}</strong>
                     <span style="color:var(--slate-500); font-size:0.72rem;">${escapeHtml(tx.time)}</span>
                   </div>
                   <div style="color:var(--slate-700); margin-top:2px;">${escapeHtml(tx.detail)}</div>
                 </div>
-              `).join("")
-            : `<div style="padding:18px; text-align:center; color:var(--slate-500); font-size:0.82rem;">Belum ada transaksi bayaran direkodkan.</div>`;
+              `;
+            }).join("");
+          } else if (paidStudents.length) {
+            txCardsHtml = paidStudents.slice(0, 6).map(ps => `
+              <div onclick="openPayModal('${ps.id}')" style="cursor:pointer; padding:8px 10px; background:#fff; border:1px solid var(--slate-200); border-radius:10px; font-size:0.78rem;">
+                <div style="display:flex; justify-content:space-between; gap:6px;">
+                  <strong style="color:var(--green-900);">Rekod Bayaran Aktif</strong>
+                  <strong style="color:var(--green-800);">RM ${Number(ps.paid || 0).toFixed(2)}</strong>
+                </div>
+                <div style="color:var(--slate-700); margin-top:2px;">${escapeHtml(ps.name)} (${escapeHtml(ps.className)})</div>
+              </div>
+            `).join("");
+          }
+          txEl.innerHTML = txCardsHtml || `<div style="padding:18px; text-align:center; color:var(--slate-500); font-size:0.82rem;">Belum ada transaksi bayaran direkodkan.</div>`;
         }
 
         const stmtGrid = document.getElementById("dashStatementSummaryGrid");
@@ -6571,9 +6762,9 @@
               <div style="font-size:0.76rem; color:var(--slate-600);">Bhg A: RM ${totalAAll.toFixed(2)} &bull; Bhg B: RM ${totalBAll.toFixed(2)}</div>
             </div>
             <div style="padding:10px 12px; border:1px solid var(--slate-200); border-radius:10px; background:var(--green-50);">
-              <div style="font-size:0.74rem; font-weight:700; color:var(--green-800); text-transform:uppercase;">Penyata Bulanan (Bhg C • RM 30/bln)</div>
-              <div style="font-size:1.15rem; font-weight:900; color:var(--green-900); margin:3px 0;">RM ${st.totalMonthly.toFixed(2)}</div>
-              <div style="font-size:0.76rem; color:var(--green-800);">Baki Bhg C Keseluruhan: RM ${st.totalBalance.toFixed(2)}</div>
+              <div style="font-size:0.74rem; font-weight:700; color:var(--green-800); text-transform:uppercase;">Penyata Bulanan Setahun (Bhg C • RM 330/murid)</div>
+              <div style="font-size:1.15rem; font-weight:900; color:var(--green-900); margin:3px 0;">RM ${(st.totalStudents * MONTHS_2027.length * MONTHLY_FEE_RM).toFixed(2)}</div>
+              <div style="font-size:0.76rem; color:var(--green-800);">Sudah Direkod: RM ${st.totalMonthly.toFixed(2)} &bull; Baki: RM ${st.totalBalance.toFixed(2)}</div>
             </div>
             <div style="padding:10px 12px; border:1px solid var(--slate-200); border-radius:10px; background:#fff;">
               <div style="font-size:0.74rem; font-weight:700; color:var(--slate-600); text-transform:uppercase;">Jumlah Kutipan Direkodkan</div>
@@ -6636,7 +6827,12 @@
         `;
       }).join("");
 
-      const txRows = getChangeHistory().filter(h => /Bayaran/i.test(h.action)).slice(0, 12).map((tx, i) => `
+      const paidNameSet = new Set(students.filter(x => Number(x.paid || 0) > 0).map(x => String(x.name || "").trim().toUpperCase()));
+      const txRows = getChangeHistory().filter(h => {
+        if (!/^(Sahkan Bayaran|Edit Bayaran)$/i.test(h.action || "")) return false;
+        const d = String(h.detail || "").trim().toUpperCase();
+        return Array.from(paidNameSet).some(n => d.startsWith(n + ":") || d.startsWith(n + " ("));
+      }).slice(0, 12).map((tx, i) => `
         <tr>
           <td style="padding:2px 5px; border:1px solid #cbd5e1; text-align:center;">${i + 1}</td>
           <td style="padding:2px 5px; border:1px solid #cbd5e1;">${escapeHtml(tx.time)}</td>
