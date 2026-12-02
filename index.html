@@ -1299,7 +1299,7 @@
           <div style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:14px; padding:14px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
               <strong style="font-size:0.92rem; color:var(--slate-900);">Transaksi Bayaran Terkini</strong>
-              <button type="button" class="btn btn-outline btn-sm" style="min-height:28px; padding:2px 8px; font-size:0.72rem;" onclick="openHistoryModal()">Lihat Semua</button>
+              <button type="button" class="btn btn-outline btn-sm admin-only-ctrl" style="min-height:28px; padding:2px 8px; font-size:0.72rem;" onclick="openHistoryModal()">Lihat Semua</button>
             </div>
             <div id="dashRecentTxList" style="display:flex; flex-direction:column; gap:7px;"></div>
           </div>
@@ -1359,8 +1359,8 @@
           <div class="card-title" style="margin:0;">🏫 Pengurusan Pelajar, Kelas &amp; Tetapan</div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button type="button" class="btn btn-outline btn-sm" id="editLockToggleBtn" onclick="toggleTableEditMode(this)">🔒 Mod Selamat (Kunci Jadual)</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="openHistoryModal()">📜 Sejarah Perubahan</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="openSettingsModal()">⚙️ Tetapan Sesi &amp; Guru</button>
+            <button type="button" class="btn btn-outline btn-sm admin-only-ctrl" onclick="openHistoryModal()">📜 Sejarah Perubahan</button>
+            <button type="button" class="btn btn-outline btn-sm admin-only-ctrl" onclick="openSettingsModal()">⚙️ Tetapan Sesi &amp; Guru</button>
             <button type="button" class="btn btn-danger btn-sm" onclick="lockTeacherPanel()">🔒 Kunci Panel</button>
           </div>
         </div>
@@ -1372,10 +1372,10 @@
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
-          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('csvFileInput').click()">📥 Import CSV</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="exportCsv()">📤 Eksport CSV</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="exportJsonBackup()">💾 Sandaran JSON</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('jsonFileInput').click()">♻️ Pulih JSON</button>
+          <button type="button" class="btn btn-outline btn-sm admin-only-ctrl" onclick="document.getElementById('csvFileInput').click()">📥 Import CSV</button>
+          <button type="button" class="btn btn-outline btn-sm admin-only-ctrl" onclick="exportCsv()">📤 Eksport CSV</button>
+          <button type="button" class="btn btn-outline btn-sm admin-only-ctrl" onclick="exportJsonBackup()">💾 Sandaran JSON</button>
+          <button type="button" class="btn btn-outline btn-sm admin-only-ctrl" onclick="document.getElementById('jsonFileInput').click()">♻️ Pulih JSON</button>
           <input type="file" id="csvFileInput" accept=".csv" class="hidden" onchange="importCsvFile(event)" />
           <input type="file" id="jsonFileInput" accept=".json" class="hidden" onchange="importJsonFile(event)" />
         </div>
@@ -4835,6 +4835,7 @@
     }
 
     function importCsvFile(e) {
+      if (!isFullAdmin()) { showToast("Akses terhad kepada Pentadbir (871027035670 / 871115035398) sahaja."); return; }
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -4877,6 +4878,7 @@
     }
 
     function importJsonFile(e) {
+      if (!isFullAdmin()) { showToast("Akses terhad kepada Pentadbir (871027035670 / 871115035398) sahaja."); return; }
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -5144,6 +5146,7 @@
 
     // ==================== TETAPAN SESI, KETUA GURU & GURU KELAS ====================
     function openSettingsModal() {
+      if (!isFullAdmin()) { showToast("Akses terhad kepada Pentadbir (871027035670 / 871115035398) sahaja."); return; }
       document.getElementById("setSesiYear").value = schoolSettings.sesiYear || "2027";
       document.getElementById("setKetuaGuru").value = schoolSettings.ketuaGuru || "";
       document.getElementById("setBankName").value = schoolSettings.bankName || "";
@@ -6298,6 +6301,7 @@
     }
 
     function clearChangeHistory() {
+      if (!isFullAdmin()) { showToast("Akses terhad kepada Pentadbir (871027035670 / 871115035398) sahaja."); return; }
       if (!confirm("Kosongkan semua rekod sejarah perubahan?")) return;
       localStorage.removeItem(HISTORY_KEY);
       renderHistoryModal();
@@ -6305,6 +6309,7 @@
     }
 
     function exportHistoryCsv() {
+      if (!isFullAdmin()) { showToast("Akses terhad kepada Pentadbir (871027035670 / 871115035398) sahaja."); return; }
       const arr = getChangeHistory();
       const header = ["MASA", "PENGGUNA", "TINDAKAN", "BUTIRAN"];
       const rows = arr.map(h => [
