@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <title>SEMAKAN YURAN DAN HARGA BUKU 2027 - SAR KAFA UBUDIAH AL JARIAH</title>
   <style>
     :root {
@@ -922,6 +923,19 @@
     #statementCard td.text-right {
       white-space: nowrap;
     }
+
+    .modal-box select {
+      padding: 10px 26px 10px 10px;
+      font-size: 14px;
+      min-height: 44px;
+    }
+    .modal-box input[type="text"],
+    .modal-box input[type="number"],
+    .modal-box input[type="password"] {
+      padding: 10px 12px;
+      font-size: 14.5px;
+      min-height: 44px;
+    }
   </style>
 </head>
 <body>
@@ -1117,12 +1131,12 @@
       <div id="teacherLoginCard" class="card" style="max-width:440px; margin:16px auto;">
         <div class="card-title">🔒 Log Masuk Panel Guru</div>
         <p style="font-size:0.86rem; color:var(--slate-600); margin:0 0 14px;">
-          Sila masukkan <strong>No. Kad Pengenalan Guru</strong> yang berdaftar untuk mengurus senarai kelas, nama pelajar, No. IC, dan rekod bayaran yuran 2027.
+          Akses terhad kepada pentadbir yang diberi kuasa sahaja.
         </p>
         <form onsubmit="handleTeacherLogin(event)">
-          <label for="teacherPassInput">No. Kad Pengenalan Guru (Kata Laluan)</label>
-          <input type="password" id="teacherPassInput" inputmode="numeric" autocomplete="off" placeholder="Masukkan No. Kad Pengenalan Guru" required />
-          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:14px;">Buka Panel Guru</button>
+          <label for="teacherPassInput">Kata Laluan</label>
+          <input type="password" id="teacherPassInput" inputmode="numeric" autocomplete="off" placeholder="Masukkan kata laluan" required />
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:14px;">Log Masuk</button>
         </form>
       </div>
 
@@ -1135,8 +1149,8 @@
               <span id="syncStatusPill" class="badge badge-paid" style="font-size:0.74rem;">⚡ Mod Pantas (Lokal)</span>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('manage')">👥 Murid &amp; Kelas</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="openSyncModal()">☁️ Segerak Server</button>
+              <button type="button" class="btn btn-outline btn-sm admin-only-ctrl" onclick="switchTab('manage')">👥 Murid &amp; Kelas</button>
+              <button type="button" class="btn btn-outline btn-sm admin-only-ctrl" onclick="openSyncModal()">☁️ Segerak Server</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="lockTeacherPanel()">🔒 Kunci Panel</button>
             </div>
           </div>
@@ -1273,9 +1287,12 @@
 
         <!-- Bar Chart Kutipan Bulanan + Transaksi Terkini -->
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; margin-bottom:16px;">
-          <div style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:14px; padding:14px;">
-            <div style="font-weight:800; font-size:0.92rem; color:var(--slate-900); margin-bottom:2px;">Kutipan Yuran Bulanan (Februari – Disember)</div>
-            <div style="font-size:0.76rem; color:var(--slate-500); margin-bottom:10px;">Peratusan murid yang telah menjelaskan yuran RM 30.00 setiap bulan</div>
+          <div style="background:#ffffff; border:1px solid var(--slate-200); border-radius:14px; padding:14px; box-shadow:var(--shadow-sm);">
+            <div style="font-weight:800; font-size:0.92rem; color:var(--slate-900); margin-bottom:2px;">Kutipan Yuran Bulanan (Februari – Disember 2027)</div>
+            <div style="font-size:0.76rem; color:var(--slate-500); margin-bottom:10px;">Perbandingan kutipan sebenar (RM) berbanding sasaran bulanan</div>
+            <div id="dashChartWrap" style="position:relative; height:220px; margin-bottom:8px; display:none;">
+              <canvas id="dashMonthlyChartCanvas"></canvas>
+            </div>
             <div id="dashMonthlyBars" style="display:flex; flex-direction:column; gap:7px;"></div>
           </div>
 
@@ -1297,7 +1314,20 @@
             </div>
             <button type="button" class="btn btn-primary btn-sm" onclick="printMonthlyAnnualStatement()">🖨️ Print Penyata</button>
           </div>
-          <div id="dashStatementSummaryGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px;"></div>
+          <div id="dashStatementSummaryGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:12px;"></div>
+          <div class="table-wrap" style="overflow-x:auto; margin-bottom:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>BULAN (BAHAGIAN C • RM 30/BLN)</th>
+                  <th class="text-center">MURID BAYAR</th>
+                  <th class="text-right">KUTIPAN (RM)</th>
+                  <th class="text-right">BAKI SASARAN (RM)</th>
+                </tr>
+              </thead>
+              <tbody id="dashMonthlyStmtBody"></tbody>
+            </table>
+          </div>
         </div>
 
         <!-- Jadual Detail Mengikut Kelas -->
@@ -1331,7 +1361,6 @@
             <button type="button" class="btn btn-outline btn-sm" id="editLockToggleBtn" onclick="toggleTableEditMode(this)">🔒 Mod Selamat (Kunci Jadual)</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="openHistoryModal()">📜 Sejarah Perubahan</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="openSettingsModal()">⚙️ Tetapan Sesi &amp; Guru</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="changeTeacherPassword()">🔑 Tukar Kata Laluan</button>
             <button type="button" class="btn btn-danger btn-sm" onclick="lockTeacherPanel()">🔒 Kunci Panel</button>
           </div>
         </div>
@@ -1501,8 +1530,8 @@
         <div style="margin-bottom:10px;">
           <label for="newStudentStatus">Status Pelajar (Pendaftaran)</label>
           <select id="newStudentStatus">
-            <option value="BARU">Pelajar Baru (Termasuk Yuran Pendaftaran RM20 &amp; Fail RM5)</option>
-            <option value="LAMA">Pelajar Lama (Tiada Yuran Pendaftaran RM20 &amp; Fail RM5)</option>
+            <option value="BARU">Pelajar Baru (Termasuk Daftar RM20)</option>
+            <option value="LAMA">Pelajar Lama (Tiada Yuran Daftar)</option>
           </select>
         </div>
         <div style="margin-bottom:14px;">
@@ -1625,7 +1654,7 @@
         <h3 style="margin:0; font-size:1.05rem; color:var(--green-900);">🏫 Urus, Tambah &amp; Edit Kelas</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="closeClassManagerModal()">✕ Tutup</button>
       </div>
-      <form onsubmit="addNewClassItem(event)" style="display:grid; grid-template-columns:110px 1fr auto; gap:8px; margin-bottom:14px; align-items:end;">
+      <form onsubmit="addNewClassItem(event)" style="display:grid; grid-template-columns:132px 1fr auto; gap:8px; margin-bottom:14px; align-items:end;">
         <div>
           <label for="cmTahun">Tahun</label>
           <select id="cmTahun" style="min-height:42px; padding:8px;">
@@ -1749,8 +1778,8 @@
         <button type="submit" class="btn btn-primary" style="width:100%;">✅ Sahkan Bayaran</button>
       </form>
 
-      <!-- Edit atau Padam Rekod Bayaran Sedia Ada -->
-      <div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:12px; padding:10px 12px; margin-bottom:12px;">
+      <!-- Edit atau Padam Rekod Bayaran Sedia Ada (Pentadbir Sahaja) -->
+      <div class="admin-only-ctrl" style="background:#fff7ed; border:1px solid #fed7aa; border-radius:12px; padding:10px 12px; margin-bottom:12px;">
         <div style="font-weight:800; font-size:0.84rem; color:#9a3412; margin-bottom:6px;">✏️ Edit atau Padam Jumlah Sudah Dibayar</div>
         <div style="display:grid; grid-template-columns:1fr auto auto; gap:6px; align-items:center;">
           <input type="number" id="pmEditPaidInput" step="0.01" min="0" placeholder="0.00" style="min-height:38px; padding:6px 10px; font-size:0.9rem;" />
@@ -1780,7 +1809,7 @@
           <label for="epName">Nama Penuh Murid</label>
           <input type="text" id="epName" required />
         </div>
-        <div style="display:grid; grid-template-columns:100px 1fr; gap:10px; margin-bottom:10px;">
+        <div style="display:grid; grid-template-columns:132px 1fr; gap:10px; margin-bottom:10px;">
           <div>
             <label for="epTahun">Tahun</label>
             <select id="epTahun">
@@ -1810,8 +1839,8 @@
         <div style="margin-bottom:14px;">
           <label for="epStatusPelajar">Status Pelajar (Pendaftaran)</label>
           <select id="epStatusPelajar">
-            <option value="LAMA">Pelajar Lama (Tiada Yuran Pendaftaran RM20 &amp; Fail RM5)</option>
-            <option value="BARU">Pelajar Baru (Termasuk Yuran Pendaftaran RM20 &amp; Fail RM5)</option>
+            <option value="LAMA">Pelajar Lama (Tiada Yuran Daftar)</option>
+            <option value="BARU">Pelajar Baru (Termasuk Daftar RM20)</option>
           </select>
         </div>
         <div style="display:flex; gap:8px;">
@@ -4187,6 +4216,7 @@
           document.getElementById("teacherDashboard").classList.add("hidden");
         }
       } else if (tab === "fees") {
+        if (isTeacherUnlocked && !isFullAdmin()) { showToast("Akses terhad kepada Pentadbir sahaja."); switchTab("admin"); return; }
         if (navF) navF.classList.add("active");
         if (isTeacherUnlocked) {
           if (feesSec) feesSec.classList.remove("hidden");
@@ -4197,6 +4227,7 @@
           document.getElementById("teacherDashboard").classList.add("hidden");
         }
       } else if (tab === "manage") {
+        if (isTeacherUnlocked && !isFullAdmin()) { showToast("Akses terhad kepada Pentadbir sahaja."); switchTab("admin"); return; }
         if (navM) navM.classList.add("active");
         if (isTeacherUnlocked) {
           manageSec.classList.remove("hidden");
@@ -4225,8 +4256,11 @@
       saveUiState();
     }
 
-    const TEACHER_ICS = {
-      "871027035670": "Pentadbir / Guru",
+    const AUTHORIZED_ADMIN_ICS = new Set([
+      "871027035670",
+      "871115035398"
+    ]);
+    const AUTHORIZED_TEACHER_ICS = {
       "950203065496": "ASANAH",
       "841023065090": "NUR AUNI SYAMIMI",
       "920105065444": "HUSNAL HUDA",
@@ -4234,28 +4268,57 @@
       "950607065740": "NOR LAILA",
       "861219335441": "NOR HAYATI"
     };
+    let currentUserRole = "NONE"; // "ADMIN" | "TEACHER" | "NONE"
+
+    function isFullAdmin() {
+      return isTeacherUnlocked && currentUserRole === "ADMIN";
+    }
+
+    function maskPhoneDisplay(raw) {
+      const d = String(raw || "").replace(/\D/g, "");
+      if (d.length < 5) return "-";
+      return `${d.slice(0, 3)}-XXXX${d.slice(-3)}`;
+    }
+
+    function applyRoleVisibility() {
+      const adminOnly = isFullAdmin();
+      const navM = document.getElementById("navManageBtn");
+      const navF = document.getElementById("navFeesBtn");
+      if (navM) navM.style.display = (!isTeacherUnlocked || adminOnly) ? "" : "none";
+      if (navF) navF.style.display = (!isTeacherUnlocked || adminOnly) ? "" : "none";
+
+      document.querySelectorAll(".admin-only-ctrl").forEach(el => {
+        el.style.display = adminOnly ? "" : "none";
+      });
+    }
 
     function handleTeacherLogin(e) {
       e.preventDefault();
       const raw = document.getElementById("teacherPassInput").value.trim();
       const icNorm = normalizeIc(raw);
-      const customPass = localStorage.getItem(PASS_KEY);
-      const teacherName = TEACHER_ICS[icNorm];
-      const isSpecialPass = (raw === "0707");
-      const isAuthorized = isSpecialPass || Boolean(teacherName) || (customPass && raw === customPass);
+      const isAdmin = AUTHORIZED_ADMIN_ICS.has(icNorm);
+      const teacherName = AUTHORIZED_TEACHER_ICS[icNorm];
 
-      if (isAuthorized) {
+      if (isAdmin || teacherName) {
         isTeacherUnlocked = true;
+        currentUserRole = isAdmin ? "ADMIN" : "TEACHER";
         document.getElementById("teacherPassInput").value = "";
+        applyRoleVisibility();
+
+        if (!isAdmin && (activeTabName === "manage" || activeTabName === "fees")) {
+          activeTabName = "admin";
+          showToast("Mod Guru: Akses ke data sulit disekat.");
+        }
+
         if (activeTabName === "dashboard") {
           document.getElementById("adminSection").classList.add("hidden");
           document.getElementById("dashboardSection").classList.remove("hidden");
           updateFeeDashboardUI();
-        } else if (activeTabName === "fees") {
+        } else if (activeTabName === "fees" && isAdmin) {
           document.getElementById("adminSection").classList.add("hidden");
           document.getElementById("feesSection").classList.remove("hidden");
           renderFeesTable();
-        } else if (activeTabName === "manage") {
+        } else if (activeTabName === "manage" && isAdmin) {
           document.getElementById("adminSection").classList.add("hidden");
           document.getElementById("manageSection").classList.remove("hidden");
           renderManageTable();
@@ -4264,17 +4327,20 @@
           document.getElementById("teacherDashboard").classList.remove("hidden");
           renderAdminTable();
         }
+        currentTeacherActor = isAdmin ? `Pentadbir (${icNorm.slice(-4)})` : `Guru (${teacherName})`;
+        logChange("Log Masuk", `${currentTeacherActor} mengakses sistem`);
         saveUiState();
-        currentTeacherActor = isSpecialPass ? "Pentadbir Khas (0707)" : (teacherName || "Guru");
-        logChange("Log Masuk Guru", `${currentTeacherActor} membuka panel guru`);
-        showToast(teacherName ? `Selamat datang, ${teacherName}.` : "Log masuk Panel Guru berjaya.");
+        showToast(isAdmin ? "Log masuk Pentadbir berjaya." : `Log masuk Guru (${teacherName}) berjaya.`);
       } else {
-        showToast("No. Kad Pengenalan guru tidak sah. Sila cuba lagi.");
+        showToast("Akses ditolak. Kata laluan tidak sah.");
       }
     }
 
     function lockTeacherPanel() {
       isTeacherUnlocked = false;
+      currentUserRole = "NONE";
+      isTableEditUnlocked = false;
+      applyRoleVisibility();
       document.getElementById("teacherDashboard").classList.add("hidden");
       document.getElementById("teacherLoginCard").classList.remove("hidden");
       saveUiState();
@@ -4478,11 +4544,11 @@
             }</td>
             <td>${isTableEditUnlocked
               ? `<input type="text" class="inline-input" inputmode="numeric" maxlength="14" value="${formatIcDisplay(s.ic)}" oninput="formatIcInput(this)" onchange="updateStudentField('${s.id}', 'ic', this.value)" />`
-              : `<span style="font-family:monospace; font-size:0.79rem;">${formatIcDisplay(s.ic)}</span>`
+              : `<span style="font-family:monospace; font-size:0.79rem;">${isFullAdmin() ? formatIcDisplay(s.ic) : maskIcDisplay(s.ic)}</span>`
             }</td>
-            <td>${isTableEditUnlocked
+            <td>${(isTableEditUnlocked && isFullAdmin())
               ? `<input type="text" class="inline-input" inputmode="tel" value="${escapeHtml(s.phone || "")}" onchange="updateStudentField('${s.id}', 'phone', this.value)" />`
-              : `<span>${escapeHtml(s.phone || "-")}</span>`
+              : `<span>${isFullAdmin() ? escapeHtml(s.phone || "-") : maskPhoneDisplay(s.phone)}</span>`
             }</td>
             <td class="text-right"><strong>${totals.grandTotal.toFixed(2)}</strong></td>
             <td class="text-right">${isTableEditUnlocked
@@ -4495,7 +4561,7 @@
             <td class="text-center" style="white-space:nowrap;">
               <button type="button" class="btn btn-primary btn-sm" onclick="openPayModal('${s.id}')" title="Bayar, Edit Yuran, Print & Peringatan">💳 Bayar / Urus</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="sendReceiptPdfWhatsApp('${s.id}')" title="PDF Resit & WhatsApp">📄</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')" title="Padam Murid">🗑️</button>
+              ${isFullAdmin() ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')" title="Padam Murid">🗑️</button>` : ""}
             </td>
           </tr>
         `;
@@ -4533,6 +4599,7 @@
     }
 
     function updateStudentField(id, field, value) {
+      if (!isFullAdmin()) { showToast("Akses ditolak."); return; }
       const s = students.find(x => x.id === id);
       if (!s) return;
       if (field === "name") {
@@ -4558,6 +4625,7 @@
     }
 
     function markFullPaid(id) {
+      if (!isTeacherUnlocked) { showToast("Akses ditolak."); return; }
       const s = students.find(x => x.id === id);
       if (!s) return;
       const totals = computeStudentTotals(s);
@@ -4569,6 +4637,7 @@
     }
 
     function deleteStudent(id) {
+      if (!isFullAdmin()) { showToast("Akses ditolak."); return; }
       if (!confirm("Padam rekod pelajar ini?")) return;
       students = students.filter(s => s.id !== id);
       saveStudents();
@@ -4669,6 +4738,7 @@
     }
 
     function saveFeeModal() {
+      if (!isTeacherUnlocked) { showToast("Akses ditolak."); return; }
       const s = students.find(x => x.id === editingStudentId);
       if (!s) return;
       const excluded = [];
@@ -4701,6 +4771,7 @@
     }
 
     function submitNewStudent(e) {
+      if (!isFullAdmin()) { showToast("Akses ditolak."); return; }
       e.preventDefault();
       const name = document.getElementById("newStudentName").value.trim().toUpperCase();
       const tahun = Number(document.getElementById("newStudentTahun").value);
@@ -4742,6 +4813,7 @@
 
     // Import / Eksport CSV & JSON
     function exportCsv() {
+      if (!isFullAdmin()) { showToast("Akses terhad kepada Pentadbir sahaja."); return; }
       const header = ["NAMA", "TAHUN", "KELAS", "NO_IC", "NO_TELEFON", "JUMLAH_A", "JUMLAH_B", "JUMLAH_KESELURUHAN", "DITERIMA", "BAKI", "CATATAN"];
       const rows = students.map(s => {
         const t = computeStudentTotals(s);
@@ -4800,6 +4872,7 @@
     }
 
     function exportJsonBackup() {
+      if (!isFullAdmin()) { showToast("Akses terhad kepada Pentadbir sahaja."); return; }
       downloadBlob(JSON.stringify(students, null, 2), "sandaran-yuran-kafa-2027.json", "application/json");
     }
 
@@ -5012,6 +5085,7 @@
     }
 
     function openSyncModal() {
+      if (!isFullAdmin()) { showToast("Akses terhad kepada Pentadbir sahaja."); return; }
       document.getElementById("syncEndpointInput").value = getSyncUrl();
       const qLen = getSyncQueue().length;
       document.getElementById("syncQueueInfo").textContent =
@@ -5085,6 +5159,7 @@
     }
 
     function saveSettingsModal(e) {
+      if (!isFullAdmin()) { showToast("Akses ditolak."); return; }
       e.preventDefault();
       schoolSettings.sesiYear = document.getElementById("setSesiYear").value.trim() || "2027";
       schoolSettings.ketuaGuru = document.getElementById("setKetuaGuru").value.trim().toUpperCase();
@@ -5168,6 +5243,7 @@
     }
 
     function confirmMoveClass(e) {
+      if (!isFullAdmin()) { showToast("Akses ditolak."); return; }
       e.preventDefault();
       const targetTahun = Number(document.getElementById("moveTargetTahun").value) || 2;
       const targetClass = document.getElementById("moveTargetClassName").value.trim().toUpperCase();
@@ -5194,6 +5270,7 @@
     }
 
     function deleteSelectedStudents() {
+      if (!isFullAdmin()) { showToast("Akses ditolak."); return; }
       const count = selectedStudentIds.size;
       if (count === 0) return;
       if (!confirm(`Padam ${count} rekod murid yang dipilih?`)) return;
@@ -5218,6 +5295,7 @@
         const state = {
           activeTab: activeTabName,
           isTeacherUnlocked: Boolean(isTeacherUnlocked),
+          currentUserRole,
           currentClassFilter,
           adminPage,
           adminSearchQuery,
@@ -5240,7 +5318,7 @@
           const inp = document.getElementById("adminSearchInput");
           if (inp) inp.value = st.adminSearchQuery;
         }
-        if (st.isTeacherUnlocked) isTeacherUnlocked = true;
+        if (st.isTeacherUnlocked) { isTeacherUnlocked = true; currentUserRole = st.currentUserRole || "TEACHER"; applyRoleVisibility(); }
 
         document.querySelectorAll(".class-btn").forEach(b => {
           const val = b.getAttribute("data-tahun");
@@ -5671,6 +5749,7 @@
     }
 
     function saveEditProfileModal(e) {
+      if (!isFullAdmin()) { showToast("Akses ditolak."); return; }
       e.preventDefault();
       const s = students.find(x => x.id === editProfileId);
       if (!s) return;
@@ -5743,6 +5822,7 @@
     let payStudentId = null;
 
     function openPayModal(id) {
+      applyRoleVisibility();
       const s = students.find(x => x.id === id);
       if (!s) return;
       payStudentId = id;
@@ -5766,7 +5846,7 @@
 
       document.getElementById("payModalTitle").textContent = `💳 ${s.name}`;
       document.getElementById("payStudentMeta").innerHTML =
-        `Kelas: <strong>${escapeHtml(s.className)}</strong> &bull; No. IC: <strong>${formatIcDisplay(s.ic)}</strong> &bull; Tel: <strong>${escapeHtml(s.phone || "-")}</strong>`;
+        `Kelas: <strong>${escapeHtml(s.className)}</strong> &bull; No. IC: <strong>${isFullAdmin() ? formatIcDisplay(s.ic) : maskIcDisplay(s.ic)}</strong> &bull; Tel: <strong>${isFullAdmin() ? escapeHtml(s.phone || "-") : maskPhoneDisplay(s.phone)}</strong>`;
       const pmA = document.getElementById("pmTotalA"); if (pmA) pmA.textContent = formatMoney(t.totalA);
       document.getElementById("pmTotal").textContent = formatMoney(t.grandTotal);
       document.getElementById("pmPaid").textContent = formatMoney(t.paid);
@@ -5906,6 +5986,7 @@
     }
 
     function saveFeeSelectionChanges() {
+      if (!isTeacherUnlocked) { showToast("Akses ditolak."); return; }
       const s = students.find(x => x.id === payStudentId);
       if (!s) return;
       const t = computeStudentTotals(s);
@@ -5953,6 +6034,7 @@
 
 
     function saveEditedPaidAmount() {
+      if (!isFullAdmin()) { showToast("Akses ditolak."); return; }
       const s = students.find(x => x.id === payStudentId);
       if (!s) return;
       const inp = document.getElementById("pmEditPaidInput");
@@ -5977,6 +6059,7 @@
     let pmDelConfirmTimer = null;
 
     function deleteStudentPayment(btn) {
+      if (!isFullAdmin()) { showToast("Akses ditolak."); return; }
       const s = students.find(x => x.id === payStudentId);
       if (!s) return;
       if (!pmDelConfirmArmed) {
@@ -6017,6 +6100,7 @@
     }
 
     function submitPaymentModal(e) {
+      if (!isTeacherUnlocked) { showToast("Akses ditolak."); return; }
       e.preventDefault();
       const s = students.find(x => x.id === payStudentId);
       if (!s) return;
@@ -6183,6 +6267,7 @@
     }
 
     function openHistoryModal() {
+      if (!isFullAdmin()) { showToast("Akses terhad kepada Pentadbir sahaja."); return; }
       renderHistoryModal();
       document.getElementById("historyModal").classList.add("open");
     }
@@ -6331,6 +6416,56 @@
           students.forEach(x => { const tt = computeStudentTotals(x); sumA += tt.totalA; sumB += tt.totalB; sumC += tt.totalC; });
           kpiTick.textContent = formatMoney(sumA + sumB + sumC);
           document.getElementById("kpiTickedSub").textContent = `A: RM ${sumA.toFixed(0)} • B: RM ${sumB.toFixed(0)} • C: RM ${sumC.toFixed(0)}`;
+        }
+
+        // Render Chart.js (gaya SK Sungai Soi) jika tersedia
+        const chartWrap = document.getElementById("dashChartWrap");
+        const canvasEl = document.getElementById("dashMonthlyChartCanvas");
+        if (window.Chart && canvasEl && chartWrap) {
+          chartWrap.style.display = "block";
+          const labels = MONTHS_2027.map(m => m.code);
+          const collectedData = MONTHS_2027.map(m => (st.monthCounts[m.code] || 0) * MONTHLY_FEE_RM);
+          const targetData = MONTHS_2027.map(() => st.totalStudents * MONTHLY_FEE_RM);
+          if (window._ubdMonthlyChart) {
+            window._ubdMonthlyChart.data.datasets[0].data = collectedData;
+            window._ubdMonthlyChart.data.datasets[1].data = targetData;
+            window._ubdMonthlyChart.update();
+          } else {
+            window._ubdMonthlyChart = new Chart(canvasEl.getContext("2d"), {
+              type: "bar",
+              data: {
+                labels,
+                datasets: [
+                  { label: "Kutipan Sebenar (RM)", data: collectedData, backgroundColor: "#059669", borderRadius: 6 },
+                  { label: "Sasaran Penuh (RM)", data: targetData, backgroundColor: "#e2e8f0", borderRadius: 6 }
+                ]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } },
+                scales: { y: { beginAtZero: true } }
+              }
+            });
+          }
+        }
+
+        const mStmtBody = document.getElementById("dashMonthlyStmtBody");
+        if (mStmtBody) {
+          const targetPerMonth = st.totalStudents * MONTHLY_FEE_RM;
+          mStmtBody.innerHTML = MONTHS_2027.map(m => {
+            const c = st.monthCounts[m.code] || 0;
+            const amt = c * MONTHLY_FEE_RM;
+            const rem = Math.max(0, targetPerMonth - amt);
+            return `
+              <tr>
+                <td><strong>${m.label} (${m.code})</strong></td>
+                <td class="text-center">${c} / ${st.totalStudents}</td>
+                <td class="text-right" style="color:var(--green-800); font-weight:800;">RM ${amt.toFixed(2)}</td>
+                <td class="text-right" style="color:${rem > 0 ? "var(--amber-800)" : "var(--green-800)"}; font-weight:700;">RM ${rem.toFixed(2)}</td>
+              </tr>
+            `;
+          }).join("");
         }
 
         const barsEl = document.getElementById("dashMonthlyBars");
@@ -6668,6 +6803,7 @@
     }
 
     function updateFeeItemName(id, val) {
+      if (!isFullAdmin()) { showToast("Akses ditolak."); return; }
       const it = FEE_CATALOG.find(x => x.id === id);
       if (!it) return;
       it.name = val.trim().toUpperCase() || it.name;
@@ -6677,6 +6813,7 @@
     }
 
     function updateFeeItemPrice(id, yr, val) {
+      if (!isFullAdmin()) { showToast("Akses ditolak."); return; }
       const it = FEE_CATALOG.find(x => x.id === id);
       if (!it) return;
       if (!it.prices) it.prices = {};
@@ -6687,6 +6824,7 @@
     }
 
     function deleteFeeItem(id) {
+      if (!isFullAdmin()) { showToast("Akses ditolak."); return; }
       const it = FEE_CATALOG.find(x => x.id === id);
       if (!it) return;
       FEE_CATALOG = FEE_CATALOG.filter(x => x.id !== id);
@@ -6705,6 +6843,7 @@
     }
 
     function submitNewFeeItem(e) {
+      if (!isFullAdmin()) { showToast("Akses ditolak."); return; }
       e.preventDefault();
       const sec = document.getElementById("newFeeSec").value;
       const name = document.getElementById("newFeeName").value.trim().toUpperCase();
@@ -6724,6 +6863,7 @@
     }
 
     function resetFeeCatalogDefaults() {
+      if (!isFullAdmin()) { showToast("Akses ditolak."); return; }
       FEE_CATALOG = JSON.parse(JSON.stringify(DEFAULT_FEE_CATALOG));
       saveFeeCatalog();
       renderFeesTable();
